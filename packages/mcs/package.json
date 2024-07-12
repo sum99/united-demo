@@ -1,0 +1,15 @@
+{
+  "name": "msc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GAC Mastercard Main Website",
+  "author": "Supun Praneeth <spmsupun@gmail.com>",
+  "homepage": "",
+  "license": "ISC",
+  "directories": {
+    "lib": "src"
+  },
+  "dependencies": {
+    "gac": "file:../gac"
+  }
+}

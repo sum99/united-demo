@@ -1,0 +1,121 @@
+{
+  "gac": "Global Airport Concierge",
+  "header": {
+    "home": "Home",
+    "about_us": "About Us",
+    "services": "Services",
+    "corporate_signup": "Corporate Signup",
+    "contact_us": "Contact Us"
+  },
+  "flight_info": {
+    "placeholder": "Enter Your Flight Number e.g. EK1",
+    "departure_date": "Departure Date",
+    "departure_date_info": "Original flight departure date"
+  },
+  "adult": "Adult",
+  "child": "Child",
+  "infant": "Infant",
+  "bags": "Bags",
+  "search": "Search",
+  "learn_more": "Learn More",
+  "arrival": "Arrival",
+  "departure": "Departure",
+  "terminal": "Terminal",
+  "connection": "Connection",
+  "booking": "Booking",
+  "cart": "Cart",
+  "flight": "FLIGHT",
+   "home": {
+    "welcome": "Welcome to Global Airport Concierge",
+    "service_tips": "If you require more than one service type you can easily add these on the next step. Please just select the first service type you require for now and you can add additional services on the next page. If you require any further assistance, please contact us from the top menu.",
+    "headline": {
+      "one": "Your Passport",
+      "two": "To Effortless And",
+      "three": "Luxurious Travel"
+    },
+    "cta": "Book Today",
+    "need_more_tips": "Need more than one service type?",
+    "quote_section": "WELCOME! GET AN INSTANT QUOTE FOR YOUR NEXT TRIP IN JUST A FEW CLICKS.",
+    "why_choose_us": {
+      "title": "Why Choose GAC",
+      "seamless_travel": "SEAMLESS TRAVEL DEFINED",
+      "seamless_travel_description": "Welcome to the VIP world of Global Airport Concierge. With concierge services available at over 35 Indian airports and 1000 international airports.",
+      "deals": "DEALS FOR EVERY BUDGET",
+      "deals_description": "Incredible prices on VIP Meet and Assist, Lounge, Chauffeur and other passenger services worldwide.",
+      "personalized_services": "PERSONALISED SERVICES",
+      "personalized_services_description": "Personalise each service to your specific needs. Choose from a selection of additional services and custom branding options. Let us know your preferences and we will do our best to accommodate them!",
+      "support": "24/7 WORLDWIDE SUPPORT",
+      "support_description": "Our Customer Service Support team is available 24 hours a day, 365 days a year! Reach us on:"
+    },
+    "support": {
+      "availability": "24/7 WORLDWIDE SUPPORT",
+      "description": "Our Customer Service Support team is available 24 hours a day, 365 days a year! Reach us on:"
+    },
+    "company_info": {
+      "description": "Global Airport Concierge has been offering airport passenger services for over ten years, with an experienced team of aviation and travel professionals dedicated to making travel seamless and stress-free. During this time, we have transformed airport experiences across the globe, with offices in the US and Europe, and a network of over 1000 airports worldwide."
+    },
+    "core_services": "Core Services",
+    "featured_services": "Featured Services",
+    "ancillary_services": "Ancillary Services",
+    "vision": {
+      "headline": "Our Vision",
+      "offer": "Explore All That GAC Has To Offer",
+      "description": "Seamless innovation in passenger services",
+      "details": "GAC aims to change the travel landscape to ensure customers are offered relevant products and have a personalised travel experience. Access a wide range of products and optimisation services through our various technology services, all powered by a state-of-the-art recommendation engine and complemented with advanced machine-learning and merchandising features.",
+      "cta": "START YOUR JOURNEY",
+      "book": "Book Our Services"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "OMNI API",
+        "description": "Dynamic product and content recommendation for booking flow integrated offers System response time ≤600ms"
+      },
+      "agent_portal": {
+        "title": "AGENT PORTAL",
+        "description": "Access-controlled UI for travel agent purchases"
+      },
+      "white_label": {
+        "title": "WHITE LABEL",
+        "description": "Device-responsive website for standalone purchases Facilitates post booking upsell strategies"
+      },
+      "sales_dashboard":{
+        "title": "SALES DASHBOARD",
+        "description": "View sales across multiple sales channels in real-time"
+      }
+    }
+  },
+  "copyright": "© {{year}} Global Airport Concierge",
+  "hint": {
+    "book_pax": "Please ensure the number of passengers and bags is correct to get an accurate quotation"
+  },
+  "headings": {
+    "service_box": "Add {{type}} Services For {{airportName}}",
+    "discover_services": "Discover Services",
+    "itinerary": "GAC Service Itinerary",
+    "journey_ticket": "Services For {{flight}}",
+    "order_summary": "Order Summary"
+  },
+  "buttons": {
+    "add_service_cart": "Add Services To Cart",
+    "explore": "Explore",
+    "remove": "Remove",
+    "apply": "Apply",
+    "checkout": "Checkout"
+  },
+  "error": {
+    "invalid_flight": "Invalid flight number or date!"
+  },
+  "billing": {
+    "fare_summary": "Fare Summary",
+    "ad_hour_charge": "Additional Hour Charge",
+    "surcharge": "Surcharge",
+    "total": "TOTAL"
+  },
+  "placeholders": {
+    "promo": "Promo Code"
+  },
+  "passenger": {
+    "title": "Choose Passengers",
+    "below": "Below {{value}}"
+  }
+}
