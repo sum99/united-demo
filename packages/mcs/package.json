@@ -18,7 +18,11 @@
   },
   "dependencies": {
     "dotenv-cli": "^7.4.2",
-    "gac": "latest"
+    "gac": "latest",
+    "sharp": "^0.33.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",

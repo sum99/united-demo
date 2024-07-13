@@ -9,6 +9,9 @@
   "directories": {
     "lib": "src"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "dotenv -c -- next dev",
     "build": "dotenv -c -- next build",
