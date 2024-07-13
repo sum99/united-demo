@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [ GAC, MCS ]
+        project: [ gac, mcs ]
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -22,7 +22,7 @@ jobs:
           node-version: '18.x'
       - name: Build the app
         env:
-          ENV_CONTENT: ${{ vars['DEV_ENV_GAC'] }}
+          ENV_CONTENT: ${{ vars['DEV_ENV_gac'] }}
           BASE_PATH: /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web
         run: |
           cd packages/${{ matrix.project }}
