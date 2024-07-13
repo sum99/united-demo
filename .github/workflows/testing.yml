@@ -50,6 +50,7 @@ jobs:
       - uses: actions/download-artifact@master
         with:
           name: gac-web-monorepo
+          run-id: ${{ github.event.workflow_run.id }}
           path: /home/runner/work/gac-web-monorepo
 
       - name: preview
