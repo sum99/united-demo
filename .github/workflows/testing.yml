@@ -32,7 +32,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    needs: create-deployment-artifacts
+    needs: set-envs
 
     steps:
       - name: Checkout code
