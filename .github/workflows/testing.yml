@@ -34,9 +34,7 @@ jobs:
           name: gac-web-monorepo
           path: /home/runner/work/gac-web-monorepo/gac-web-monorepo/packages/gac/test.txt
           retention-days: 1
-        run: |
-          ls
-          pwd
+
 
   build:
     runs-on: ubuntu-latest
