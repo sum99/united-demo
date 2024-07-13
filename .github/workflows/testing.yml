@@ -9,7 +9,6 @@ jobs:
   set-envs:
     name: Create deployment artifacts
     runs-on: ubuntu-latest
-    defaults:
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
