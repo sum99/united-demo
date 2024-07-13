@@ -17,112 +17,39 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: '20.x'
-      - name: ENV Process
+      - name: Build the app ${{ matrix.project.name }}
         env:
           ENV_CONTENT: ${{ vars[matrix.project.env] }}
         run: |
           cd packages/${{ matrix.project.name }}
           touch .env.local
           echo $ENV_CONTENT >> .env.local
-      - name: Store artifact
-        uses: actions/upload-artifact@v2
+          yarn && yarn build
+
+      - name: Upload ${{matrix.project.name }} to the Server ${{ vars.DEV_HOST }}
+        uses: appleboy/scp-action@master
         with:
-          name: gac-web-monorepo
-          path: packages/${{ matrix.project.name }}/.env.local
-          retention-days: 1
-          if-no-files-found: error
-
-  build:
-    runs-on: ubuntu-latest
-    needs: set-envs
-
-    steps:
-      - uses: actions/download-artifact@v2
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          source: packages/${{matrix.project.name }}.tar.gz
+          target: /home/${{ vars.DEV_USER }}/${{ matrix.project.name }}-web/upload
+      - name: Extract files to release
+        uses: appleboy/ssh-action@master
+        env:
+          BASE_PATH: /home/${{ vars.DEV_USER }}/${{ matrix.project.name }}-web
         with:
-          name: gac-web-monorepo
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          envs: BASE_PATH
+          script: |
+            mkdir -p "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/${{ matrix.project.name }}.tar.gz -C "${BASE_PATH}"/release
 
-      - name: Checkout code
-        uses: actions/checkout@v3
 
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20.x'
-
-      - name: preview
-        run: |
-          pwd
-          ls
-          pwd
-          ls /home/runner/work/gac-web-monorepo/gac-web-monorepo/packages/gac
-
-#      - name: Checkout code
-#        uses: actions/checkout@v2
-#
-#      - name: Install dependencies
-#        run: yarn
-#
-#      - name: Build packages with Lerna
-#        run: npx lerna run build --stream
-
-#  compress:
-#    runs-on: ubuntu-latest
-#    needs: build
-#    strategy:
-#      matrix:
-#        project: [ GAC, MCS ]
-#    steps:
-#      - uses: actions/download-artifact@v3
-#        with:
-#          name: ${{ matrix.project }}-build
-#
-#      - name: Create deployment artifact
-#        run: |
-#          cd packages/${{ matrix.project }}
-#          rm -f .env
-#          tar -czf ../${{ matrix.project }}.tar.gz --exclude=*.git .
-#
-#      - name: Store artifact
-#        uses: actions/upload-artifact@v3
-#        with:
-#          name: ${{ matrix.project }}-build
-#          path: packages/${{ matrix.project }}.tar.gz
-#          retention-days: 1
-#
-#  prepare-release-on-servers:
-#    runs-on: ubuntu-latest
-#    needs: compress
-#    strategy:
-#      matrix:
-#        project: [ GAC, MCS ]
-#    steps:
-#      - uses: actions/download-artifact@v3
-#        with:
-#          name: ${{ matrix.project }}-build
-#      - name: Upload
-#        uses: appleboy/scp-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          source: packages/${{ matrix.project }}.tar.gz
-#          target: /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
-#      - name: Extract files to release
-#        uses: appleboy/ssh-action@master
-#        env:
-#          BASE_PATH: /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          envs: BASE_PATH
-#          script: |
-#            mkdir -p "${BASE_PATH}"/release
-#            tar xzf ${BASE_PATH}/upload/${{ matrix.project }}.tar.gz -C "${BASE_PATH}"/release
-#
-#
 #  active-release:
 #    name: Active release
 #    runs-on: ubuntu-latest
