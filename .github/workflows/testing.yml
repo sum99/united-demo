@@ -32,8 +32,11 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: test.txt
+          path: /home/runner/work/gac-web-monorepo/gac-web-monorepo/packages/gac/test.txt
           retention-days: 1
+        run: |
+          ls
+          pwd
 
   build:
     runs-on: ubuntu-latest
