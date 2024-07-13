@@ -29,7 +29,7 @@ jobs:
           yarn --ignore-scripts && npx lerna run build --stream --scope ${{ matrix.project.name }}
       - name: Create Archive
         run: |
-          tar -czf ${{ matrix.project.name }}.tar.gz --exclude=*.git packages/${{ matrix.project.name }} || [[ $? -eq 1 ]]
+          tar -czf ${{ matrix.project.name }}.tar.gz  -C packages/${{ matrix.project.name }} . || [[ $? -eq 1 ]]
       - name: Upload to the Server ${{ vars.DEV_HOST }}
         uses: appleboy/scp-action@master
         with:
