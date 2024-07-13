@@ -34,6 +34,12 @@ jobs:
     needs: set-envs
 
     steps:
+      - name: preview
+        run: |
+          cd packages/gac 
+          ls
+          cat .env.local
+
       - name: Checkout code
         uses: actions/checkout@v2
 
