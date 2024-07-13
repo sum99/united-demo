@@ -24,13 +24,15 @@ jobs:
           cd packages/gac
           touch .env.local
           echo $ENV_CONTENT >> .env.local
+          touch test.txt
+          echo $ENV_CONTENT >> test.txt
           ls
           pwd
       - name: Store artifact
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: .env.local
+          path: ./.env.local
           retention-days: 1
 
   build:
