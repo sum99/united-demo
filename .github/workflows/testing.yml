@@ -18,13 +18,13 @@ jobs:
         with:
           node-version: '20.x'
           cache: 'yarn'
-      - name: Build the app ${{ matrix.project.name }}
+      - name: Build the app
         env:
           ENV_CONTENT: ${{ vars[matrix.project.env] }}
         run: |
           cd packages/${{ matrix.project.name }}
           touch .env.local
-          echo ${{ vars[matrix.project.env] }} >> .env.local
+          echo '${{ vars[matrix.project.env] }}' >> .env.local
       - name: Upload build artifact
         uses: actions/upload-artifact@v3
         continue-on-error: false
