@@ -6,8 +6,8 @@ on:
       - dev
 
 jobs:
-  set-envs:
-    name: Create deployment artifacts
+  build-push:
+    name: Build and Push to Server
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -53,12 +53,12 @@ jobs:
             mkdir -p "${BASE_PATH}"/release
             tar xzf ${BASE_PATH}/upload/${{ matrix.project.name }}.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release 
-            pm2 delete ${{ matrix.project }}-web
-            pm2 start "yarn start" --name '${{ matrix.project }}-web'
-  nginx:
-    name: Nginx Configs
+            pm2 delete ${{ matrix.project.name }}-web
+            pm2 start "yarn start" --name '${{ matrix.project.name }}-web'
+  config:
+    name: Check config status
     runs-on: ubuntu-latest
-    needs: set-envs
+    needs: build-push
     steps:
       - name: Restart
         uses: appleboy/ssh-action@master
@@ -69,16 +69,17 @@ jobs:
           key: ${{ vars.DEV_PRIVATE_KEY }}
           script: |
             sudo service nginx restart
+            pm2 ps
   clean-up:
     name: Run clean up
     runs-on: ubuntu-latest
-    needs: nginx
+    needs: config
     if: ${{ always() }}
     strategy:
       matrix:
         project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
     steps:
-      - name: Remove old versions
+      - name: Remove temp files
         uses: appleboy/ssh-action@master
         with:
           host: ${{ vars.DEV_HOST }}
