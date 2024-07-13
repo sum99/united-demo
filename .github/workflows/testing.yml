@@ -37,6 +37,7 @@ jobs:
     steps:
       - name: preview
         run: | 
+          cd /home/runner/work/gac-web-monorepo/gac-web-monorepo/packages/gac
           ls
           pwd
 
