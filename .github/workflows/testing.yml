@@ -20,6 +20,7 @@ jobs:
       - name: ENV Process
         env:
           ENV_CONTENT: ${{ vars.DEV_ENV_GAC }}
+          BASE_PATH: /var/www/gac
         run: |
           cd packages/gac
           touch .env.local
@@ -32,7 +33,7 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: /home/runner/work/gac-web-monorepo/gac-web-monorepo/packages/gac/test.txt
+          path: .env.local
           retention-days: 1
 
 
