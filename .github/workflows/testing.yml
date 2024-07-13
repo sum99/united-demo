@@ -30,7 +30,7 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: gac/.env.local
+          path: .env.local
           retention-days: 1
 
   build:
