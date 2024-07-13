@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [gac, mcs]
+        project: [ GAC, MCS ]
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -55,7 +55,7 @@ jobs:
     needs: build
     strategy:
       matrix:
-        project: [gac, mcs]
+        project: [ GAC, MCS ]
     steps:
       - uses: actions/download-artifact@v3
         with:
@@ -79,7 +79,7 @@ jobs:
     needs: compress
     strategy:
       matrix:
-        project: [gac, mcs]
+        project: [ GAC, MCS ]
     steps:
       - uses: actions/download-artifact@v3
         with:
@@ -114,7 +114,7 @@ jobs:
     needs: prepare-release-on-servers
     strategy:
       matrix:
-        project: [ gac, mcs ]
+        project: [ GAC, MCS ]
     steps:
       - name: Set environment variables
         id: set-env
@@ -146,7 +146,7 @@ jobs:
     needs: active-release
     strategy:
       matrix:
-        project: [gac, mcs]
+        project: [ GAC, MCS ]
     steps:
       - name: Remove old versions
         uses: appleboy/ssh-action@master
