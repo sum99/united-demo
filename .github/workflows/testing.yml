@@ -32,10 +32,36 @@ jobs:
           cd packages/${{ matrix.project }}
           touch .env
           echo $ENV_CONTENT >> .env
-          yarn && yarn build
         env:
           ENV_CONTENT: ${{ env.ENV_CONTENT }}
           BASE_PATH: ${{ env.BASE_PATH }}
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Bootstrap packages with Lerna
+        run: npx lerna bootstrap
+
+      - name: Build packages with Lerna
+        run: npx lerna run build --stream
+
+  compress:
+    runs-on: ubuntu-latest
+    needs: create-deployment-artifacts
+    strategy:
+      matrix:
+        project: [gac, mcs]
+    steps:
+      - uses: actions/download-artifact@v3
+        with:
+          name: ${{ matrix.project }}-build
 
       - name: Create deployment artifact
         run: |
