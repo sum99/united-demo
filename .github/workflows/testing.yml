@@ -29,7 +29,7 @@ jobs:
           yarn --ignore-scripts && npx lerna run build --stream --scope ${{ matrix.project.name }}
       - name: Create Archive
         run: |
-          tar -czf ${{ matrix.project.name }}.tar.gz --exclude=*.git . || [[ $? -eq 1 ]]
+          tar -czf ${{ matrix.project.name }}.tar.gz --exclude=*.git packages/${{ matrix.project.name }} || [[ $? -eq 1 ]]
       - name: Upload to the Server ${{ vars.DEV_HOST }}
         uses: appleboy/scp-action@master
         with:
@@ -86,20 +86,22 @@ jobs:
 #            pm2 delete ${{ matrix.project }}-web
 #            pm2 start "yarn start" --name '${{ matrix.project }}-web'
 #            sudo service nginx restart
-#  clean-up:
-#    name: Run clean up
-#    runs-on: ubuntu-latest
-#    needs: active-release
-#    strategy:
-#      matrix:
-#        project: [ GAC, MCS ]
-#    steps:
-#      - name: Remove old versions
-#        uses: appleboy/ssh-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          script: |
-#            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
+  clean-up:
+    name: Run clean up
+    runs-on: ubuntu-latest
+    needs: set-envs
+    if: ${{ always() }}
+    strategy:
+      matrix:
+        project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
+    steps:
+      - name: Remove old versions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          script: |
+            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
+            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/release/${{ matrix.project.name }}.tar.gz
