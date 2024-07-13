@@ -10,20 +10,14 @@ jobs:
     name: Create deployment artifacts
     runs-on: ubuntu-latest
     defaults:
-      run:
-        working-directory: /app
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
         with:
           node-version: '20.x'
       - name: ENV Process
         env:
           ENV_CONTENT: ${{ vars.DEV_ENV_GAC }}
-          BASE_PATH: /var/www/gac
         run: |
           cd packages/gac
           touch .env.local
@@ -36,7 +30,7 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: test.txt
+          path: packages/gac/test.txt
           retention-days: 1
           if-no-files-found: error
 
