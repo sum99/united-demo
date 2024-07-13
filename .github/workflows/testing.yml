@@ -9,6 +9,9 @@ jobs:
   set-envs:
     name: Create deployment artifacts
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: /app
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -35,7 +38,7 @@ jobs:
           name: gac-web-monorepo
           path: test.txt
           retention-days: 1
-
+          if-no-files-found: error
 
   build:
     runs-on: ubuntu-latest
