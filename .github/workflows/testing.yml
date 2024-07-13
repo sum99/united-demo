@@ -1,0 +1,135 @@
+name: Deploy to Testing
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  create-deployment-artifacts:
+    name: Create deployment artifacts
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [gac, mcs]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18.x'
+
+      - name: Set up environment variables
+        id: env-setup
+        run: |
+          echo "ENV_CONTENT=$(eval echo \$DEV_ENV_${{ matrix.project }})" >> $GITHUB_ENV
+          echo "BASE_PATH=/home/${{ secrets.DEV_USER }}/${{ matrix.project }}-web" >> $GITHUB_ENV
+
+      - name: Build the app
+        run: |
+          cd packages/${{ matrix.project }}
+          touch .env
+          echo $ENV_CONTENT >> .env
+          yarn && yarn build
+        env:
+          ENV_CONTENT: ${{ env.ENV_CONTENT }}
+          BASE_PATH: ${{ env.BASE_PATH }}
+
+      - name: Create deployment artifact
+        run: |
+          cd packages/${{ matrix.project }}
+          rm -f .env
+          tar -czf ../${{ matrix.project }}.tar.gz --exclude=*.git .
+
+      - name: Store artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: ${{ matrix.project }}-build
+          path: packages/${{ matrix.project }}.tar.gz
+          retention-days: 1
+
+  prepare-release-on-servers:
+    runs-on: ubuntu-latest
+    needs: create-deployment-artifacts
+    strategy:
+      matrix:
+        project: [gac, mcs]
+    steps:
+      - uses: actions/download-artifact@v3
+        with:
+          name: ${{ matrix.project }}-build
+      - name: Upload
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ secrets.DEV_PRIVATE_KEY }}
+          source: packages/${{ matrix.project }}.tar.gz
+          target: /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
+      - name: Extract files to release
+        uses: appleboy/ssh-action@master
+        env:
+          BASE_PATH: /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ secrets.DEV_PRIVATE_KEY }}
+          envs: BASE_PATH
+          script: |
+            mkdir -p "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/${{ matrix.project }}.tar.gz -C "${BASE_PATH}"/release
+
+
+  active-release:
+    name: Active release
+    runs-on: ubuntu-latest
+    needs: prepare-release-on-servers
+    strategy:
+      matrix:
+        project: [ gac, mcs ]
+    steps:
+      - name: Set environment variables
+        id: set-env
+        run: |
+          echo "ENV_CONTENT=$(echo $DEV_ENV_${{ matrix.project }})" >> $GITHUB_ENV
+          echo "BASE_PATH=/home/${DEV_USER}/${{ matrix.project }}-web" >> $GITHUB_ENV
+        env:
+          DEV_ENV_gac: ${{ secrets.DEV_ENV_gac }}
+          DEV_ENV_mcs: ${{ secrets.DEV_ENV_mcs }}
+          DEV_USER: ${{ secrets.DEV_USER }}
+
+      - name: Run active release
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.DEV_HOST }}
+          username: ${{ secrets.DEV_USER }}
+          port: ${{ secrets.DEV_PORT }}
+          key: ${{ secrets.DEV_PRIVATE_KEY }}
+          envs: BASE_PATH,ENV_CONTENT
+          script: |
+            cd $BASE_PATH/release
+            echo "$ENV_CONTENT" > .env.local
+            pm2 delete ${{ matrix.project }}-web
+            pm2 start "yarn start" --name '${{ matrix.project }}-web'
+            sudo service nginx restart
+  clean-up:
+    name: Run clean up
+    runs-on: ubuntu-latest
+    needs: active-release
+    strategy:
+      matrix:
+        project: [gac, mcs]
+    steps:
+      - name: Remove old versions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ secrets.DEV_PRIVATE_KEY }}
+          script: |
+            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
