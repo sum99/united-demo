@@ -30,7 +30,7 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: gac-web-monorepo
-          path: .env.local
+          path: package.json
           retention-days: 1
 
   build:
@@ -38,6 +38,10 @@ jobs:
     needs: set-envs
 
     steps:
+      - uses: actions/download-artifact@v2
+        with:
+          name: gac-web-monorepo
+
       - name: Checkout code
         uses: actions/checkout@v3
 
@@ -45,10 +49,6 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '20.x'
-
-      - uses: actions/download-artifact@v2
-        with:
-          name: gac-web-monorepo
 
       - name: preview
         run: |
