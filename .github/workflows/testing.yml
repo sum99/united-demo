@@ -37,7 +37,7 @@ jobs:
           username: ${{ vars.DEV_USER }}
           port: ${{ vars.DEV_PORT }}
           key: ${{ vars.DEV_PRIVATE_KEY }}
-          source: packages/${{matrix.project.name }}.tar.gz
+          source: ${{matrix.project.name }}.tar.gz
           target: /home/${{ vars.DEV_USER }}/${{ matrix.project.name }}-web/upload
       - name: Extract files to release
         uses: appleboy/ssh-action@master
