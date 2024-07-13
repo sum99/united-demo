@@ -32,6 +32,7 @@ jobs:
           cd packages/${{ matrix.project }}
           touch .env
           echo $ENV_CONTENT >> .env
+          cat  .env
         env:
           ENV_CONTENT: ${{ env.ENV_CONTENT }}
           BASE_PATH: ${{ env.BASE_PATH }}
