@@ -23,7 +23,6 @@ jobs:
       - name: Build the app
         env:
           ENV_CONTENT: ${{ vars[matrix.project.env] }}
-          BASE_PATH: /home/${{ vars.DEV_USER }}/${{ matrix.project.name }}-web
         run: |
           cd packages/${{ matrix.project.name }}
           touch .env.local
@@ -35,19 +34,17 @@ jobs:
 
     steps:
       - name: preview
-        run: |
-          cd packages/gac 
-          ls
-          cat .env.local
+        run: | 
+          ls 
 
-      - name: Checkout code
-        uses: actions/checkout@v2
-
-      - name: Install dependencies
-        run: yarn
-
-      - name: Build packages with Lerna
-        run: npx lerna run build --stream
+#      - name: Checkout code
+#        uses: actions/checkout@v2
+#
+#      - name: Install dependencies
+#        run: yarn
+#
+#      - name: Build packages with Lerna
+#        run: npx lerna run build --stream
 
 #  compress:
 #    runs-on: ubuntu-latest
