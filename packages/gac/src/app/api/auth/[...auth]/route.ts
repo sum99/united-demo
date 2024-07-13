@@ -17,5 +17,6 @@ export async function GET() {
     noAuth: true,
     responseCallback: (a) => a.data,
   });
+
   return NextResponse.json(data);
 }

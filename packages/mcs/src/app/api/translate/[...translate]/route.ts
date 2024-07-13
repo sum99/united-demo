@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 import Redis from 'ioredis';
 
-const redis = new Redis(process.env.REDIS_URL, {
-  connectTimeout: 2000,
-  db: 0, // Specify the database number here
-});
 
 const subscriptionKey = process.env.MS_SUBSCRIPTION_KEY;
 const endpoint = process.env.MS_SUBSCRIPTION_ENDPOINT;
@@ -22,6 +18,12 @@ const translateText = async (text:string, targetLanguage:string = 'en') => {
   const cacheKey = `${text}:${targetLanguage}`;
 
   try {
+    const redis = new Redis(process.env.REDIS_URL, {
+      connectTimeout: 2000,
+      db: 0, // Specify the database number here
+    });
+
+
     const cachedTranslation = await redis.get(cacheKey);
 
     if (cachedTranslation) {
