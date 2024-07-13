@@ -47,9 +47,6 @@ jobs:
       - name: Install dependencies
         run: yarn
 
-      - name: Bootstrap packages with Lerna
-        run: npx lerna bootstrap
-
       - name: Build packages with Lerna
         run: npx lerna run build --stream
 
