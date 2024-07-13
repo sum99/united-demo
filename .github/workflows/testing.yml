@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [ { name: gac, env: DEV_ENV_GAC },{ name: gac, env: DEV_ENV_MCS }]
+        project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
