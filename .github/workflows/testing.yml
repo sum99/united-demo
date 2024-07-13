@@ -50,6 +50,7 @@ jobs:
       - uses: actions/download-artifact@master
         with:
           name: gac-web-monorepo
+          path: /home/runner/work/gac-web-monorepo
 
       - name: preview
         run: |
