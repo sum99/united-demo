@@ -27,6 +27,8 @@ jobs:
           cd packages/${{ matrix.project.name }}
           touch .env.local
           echo $ENV_CONTENT >> .env.local
+          ls
+          pwd
 
   build:
     runs-on: ubuntu-latest
@@ -35,7 +37,8 @@ jobs:
     steps:
       - name: preview
         run: | 
-          ls 
+          ls
+          pwd
 
 #      - name: Checkout code
 #        uses: actions/checkout@v2
