@@ -23,9 +23,6 @@ jobs:
             PACKAGES_ENV="DEV_ENV_GAC DEV_ENV_MCS" 
           
             IFS=' ' read -r -a PACKAGES_ENV_ARRAY <<< "$PACKAGES_ENV"
-          
-            echo $DEV_ENV_MCS
-            echo $DEV_ENV_GAC
             
             for index in "${!PACKAGES[@]}"; do
               PACKAGE="${PACKAGES[$index]}"
@@ -34,14 +31,14 @@ jobs:
               eval "echo \$${PACKAGE_ENV}"
               eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
             done
-#      - name: Build the apps
-#        run: |
-#          npm i -g yarn
-#          yarn --ignore-scripts
-#          cd packages/gac
-#          ls
-#          cat .env.local
-#          yarn build
+      - name: Build the apps
+        run: |
+          npm i -g yarn
+          yarn --ignore-scripts
+          cd packages/gac
+          ls
+          cat .env.local
+          yarn build
 #      - name: Create Archive
 #        run: |
 #          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
