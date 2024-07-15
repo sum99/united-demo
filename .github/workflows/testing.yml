@@ -16,7 +16,8 @@ jobs:
           node-version: '20.x'
       - name: Build the app
         env:
-          ENV_CONTENT: ${{ vars[matrix.project.env] }}
+          DEV_ENV_GAC: ${{ vars.DEV_ENV_GAC }}
+          DEV_ENV_MCS: ${{ vars.DEV_ENV_MCS }}
         run: |
             PACKAGES=("gac" "mcs")
             PACKAGES_ENV="DEV_ENV_GAC DEV_ENV_MCS" 
