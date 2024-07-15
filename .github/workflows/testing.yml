@@ -55,7 +55,7 @@ jobs:
   config:
     name: Check config status
     runs-on: ubuntu-latest
-    needs: build-push
+    needs: set-envs
     steps:
       - name: Restart
         uses: appleboy/ssh-action@master
