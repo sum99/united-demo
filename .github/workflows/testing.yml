@@ -27,6 +27,7 @@ jobs:
               PACKAGE="${PACKAGES[$index]}"
               PACKAGE_ENV="${PACKAGES_ENV_ARRAY[$index]}"
               
+              echo $PACKAGE_ENV
               eval "echo \$${PACKAGE_ENV}"
               eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
             done
