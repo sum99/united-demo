@@ -27,19 +27,20 @@ jobs:
               PACKAGE="${PACKAGES[$index]}"
               PACKAGE_ENV="${PACKAGES_ENV_ARRAY[$index]}"
               
+              eval "echo \$${PACKAGE_ENV}"
               eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
             done
-      - name: Build the apps
-        run: |
-          npm i -g yarn
-          yarn --ignore-scripts
-          cd packages/gac
-          ls
-          cat .env.local
-          yarn build
-      - name: Create Archive
-        run: |
-          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+#      - name: Build the apps
+#        run: |
+#          npm i -g yarn
+#          yarn --ignore-scripts
+#          cd packages/gac
+#          ls
+#          cat .env.local
+#          yarn build
+#      - name: Create Archive
+#        run: |
+#          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
 #      - name: Upload to the Server ${{ vars.DEV_HOST }}
 #        uses: appleboy/scp-action@master
 #        with:
