@@ -27,31 +27,31 @@ jobs:
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
-#      - name: Upload to the Server ${{ vars.DEV_HOST }}
-#        uses: appleboy/scp-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          source: ${{matrix.project.name }}.tar.gz
-#          target: /home/${{ vars.DEV_USER }}/web-all/upload
-#      - name: Extract files to release
-#        uses: appleboy/ssh-action@master
-#        env:
-#          BASE_PATH: /home/${{ vars.DEV_USER }}/web-all
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          envs: BASE_PATH
-#          script: |
-#            mkdir -p "${BASE_PATH}"/release
-#            tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
-#            cd $BASE_PATH/release
-#            pm2 delete web-all
-#            pm2 start "yarn start" --name 'web-all'
+      - name: Upload to the Server ${{ vars.DEV_HOST }}
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          source: ${{matrix.project.name }}.tar.gz
+          target: /home/${{ vars.DEV_USER }}/web-all/upload
+      - name: Extract files to release
+        uses: appleboy/ssh-action@master
+        env:
+          BASE_PATH: /home/${{ vars.DEV_USER }}/web-all
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          envs: BASE_PATH
+          script: |
+            mkdir -p "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
+            cd $BASE_PATH/release
+            pm2 delete web-all
+            pm2 start "yarn start" --name 'web-all'
 #  config:
 #    name: Check config status
 #    runs-on: ubuntu-latest
