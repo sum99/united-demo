@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "dotenv -c -- next dev",
-    "build": "dotenv -c -- next build",
+    "build": "export $(grep -v '^#' .env.local | xargs) && next build",
     "start": "dotenv -c -- next start",
     "lint": "next lint",
     "find:unused": "next-unused"

@@ -2,6 +2,6 @@ node_modules/
 .idea
 
 
-
+bin/
 .nx/cache
 .nx/workspace-data

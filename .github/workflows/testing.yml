@@ -23,7 +23,7 @@ jobs:
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run  build
+          npx lerna run  build --parallel --stream
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
