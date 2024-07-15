@@ -15,6 +15,7 @@ import CsLocalization from '@/components/elements/CsLocalization/CsLocalization'
 import request from '@/services/request';
 import Link from 'next/link';
 import allService from '@/lib/services';
+import CsTypography from "@/components/elements/CsTypography/CsTypography";
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
@@ -55,32 +56,33 @@ export default function Header() {
         <Link href={'/'} aria-label={'Home'}><TallLogo /></Link>
         <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
         <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
-        <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
         <GButton variant="text" color={'white'} onClick={handleOpenUserMenu}>header.services</GButton>
         <Menu
-          sx={{ mt: '45px' }}
-          anchorEl={anchorElUser}
-          anchorOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          keepMounted
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          open={Boolean(anchorElUser)}
-          onClose={handleCloseUserMenu}
+            sx={{ mt: '45px' }}
+            anchorEl={anchorElUser}
+            anchorOrigin={{
+              vertical: 'top',
+              horizontal: 'right',
+            }}
+            keepMounted
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'right',
+            }}
+            open={Boolean(anchorElUser)}
+            onClose={handleCloseUserMenu}
         >
           {services.map((service, index) => (
-            <MenuItem onClick={handleCloseUserMenu} key={index} sx={{ display: 'block' }}>
+              <MenuItem onClick={handleCloseUserMenu} key={index} sx={{ display: 'block' }}>
                 <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }} href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
                   {service.title}
                 </Link>
-            </MenuItem>
+              </MenuItem>
           ))}
         </Menu>
-        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>header.corporate_signup</GButton>
+        <GButton variant="text" color={'white'} href={'/by-invitation'}>By Invitation</GButton>
+        <GButton variant="text" color={'white'} href={'/faqs'}>FAQs</GButton>
+        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>Sign Up</GButton>
         <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
         <CsLocalization/>
 

@@ -3,6 +3,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LoadingButton, LoadingButtonProps } from '@/theme/proxy/lab';
+import CsTypography from "@/components/elements/CsTypography/CsTypography";
 
 interface CsButtonProps extends LoadingButtonProps {
     variable?: object;
@@ -25,7 +26,7 @@ const GButton: React.FC<CsButtonProps> = ({
   const { t } = useTranslation();
   const buttonChildren = typeof children === 'string' ? t((children ?? '').toString(), variable ?? {}) : children;
 
-  return (<LoadingButton {...props}>{buttonChildren}</LoadingButton>);
+    return (<LoadingButton {...props}><CsTypography weight={'bold'}>{buttonChildren}</CsTypography></LoadingButton>);
 };
 
 export default GButton;

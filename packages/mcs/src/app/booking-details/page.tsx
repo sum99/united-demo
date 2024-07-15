@@ -17,7 +17,7 @@ import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
-import OrderSummary from '@/components/pages/cart/OrderSummary/OrderSummary';
+import OrderSummary from 'gac/src/components/pages/cart/OrderSummary/OrderSummary';
 import PulsingBlob from '@/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
