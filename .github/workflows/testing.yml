@@ -23,7 +23,7 @@ jobs:
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run  build --parallel --stream
+          npx lerna run build --parallel --stream
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
@@ -34,7 +34,7 @@ jobs:
           username: ${{ vars.DEV_USER }}
           port: ${{ vars.DEV_PORT }}
           key: ${{ vars.DEV_PRIVATE_KEY }}
-          source: ${{matrix.project.name }}.tar.gz
+          source: web-all.tar.gz
           target: /home/${{ vars.DEV_USER }}/web-all/upload
       - name: Extract files to release
         uses: appleboy/ssh-action@master
@@ -52,38 +52,38 @@ jobs:
             cd $BASE_PATH/release
             pm2 delete web-all
             pm2 start "yarn start" --name 'web-all'
-#  config:
-#    name: Check config status
-#    runs-on: ubuntu-latest
-#    needs: build-push
-#    steps:
-#      - name: Restart
-#        uses: appleboy/ssh-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          script: |
-#            sudo service nginx restart
-#            pm2 ps
-#  clean-up:
-#    name: Run clean up
-#    runs-on: ubuntu-latest
-#    needs: config
-#    if: ${{ always() }}
-#    strategy:
-#      matrix:
-#        project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
-#    steps:
-#      - name: Remove temp files
-#        uses: appleboy/ssh-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          script: |
-#            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/upload
-#            rm -rf /home/${{ vars.DEV_USER }}/${{ matrix.project }}-web/release/${{ matrix.project.name }}.tar.gz
-#
+  config:
+    name: Check config status
+    runs-on: ubuntu-latest
+    needs: build-push
+    steps:
+      - name: Restart
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          script: |
+            sudo service nginx restart
+            pm2 ps
+  clean-up:
+    name: Run clean up
+    runs-on: ubuntu-latest
+    needs: config
+    if: ${{ always() }}
+    strategy:
+      matrix:
+        project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
+    steps:
+      - name: Remove temp files
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          script: |
+            rm -rf /home/${{ vars.DEV_USER }}/web-all/upload
+            rm -rf /home/${{ vars.DEV_USER }}/web-all/release/web-all.tar.gz
+
