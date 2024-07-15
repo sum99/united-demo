@@ -22,12 +22,14 @@ jobs:
             PACKAGES_ENV="DEV_ENV_GAC DEV_ENV_MCS" 
           
             IFS=' ' read -r -a PACKAGES_ENV_ARRAY <<< "$PACKAGES_ENV"
+          
+            echo $DEV_ENV_MCS
+            echo $DEV_ENV_GAC
             
             for index in "${!PACKAGES[@]}"; do
               PACKAGE="${PACKAGES[$index]}"
               PACKAGE_ENV="${PACKAGES_ENV_ARRAY[$index]}"
               
-              echo $PACKAGE_ENV
               eval "echo \$${PACKAGE_ENV}"
               eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
             done
