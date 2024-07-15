@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { initPromise } from '@/lib/i18n';
-import FullLoader from '@/components/loaders/FullLoader';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 import { LocalizationProvider, useLanguageChange } from '@/contexts/LocalizationContext/LocalizationContext';
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';

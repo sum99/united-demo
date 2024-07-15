@@ -51,7 +51,7 @@ function AuthProvider({ children }: Props) {
       // return <></>;
     } */
   if (loading) {
-    return (<FullLoader loading/>);
+    return (<FullLoader />);
   }
   return <>{children}</>;
 }

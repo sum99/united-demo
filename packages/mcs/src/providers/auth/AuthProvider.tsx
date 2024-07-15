@@ -2,7 +2,7 @@
 
 import React, { ReactNode, useEffect, useState } from 'react';
 import request from '@/services/request';
-import FullLoader from '@/components/loaders/FullLoader';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 
 interface Props {
     children: ReactNode;
@@ -51,7 +51,7 @@ function AuthProvider({ children }: Props) {
       // return <></>;
     } */
   if (loading) {
-    return (<FullLoader loading/>);
+    return (<FullLoader />);
   }
   return <>{children}</>;
 }
