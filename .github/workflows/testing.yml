@@ -21,15 +21,12 @@ jobs:
         run: |
           echo $DEV_ENV_GAC >> "packages/gac/.env.local"
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
-          ls -a packages/gac
-          yarn --ignore-scripts
-          ls -a packages/gac
-          cd packages/gac 
-          ls -a  
-          yarn next build
-#      - name: Create Archive
-#        run: |
-#          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+          
+          yarn --ignore-scripts 
+          npx lerna run  build
+      - name: Create Archive
+        run: |
+          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
 #      - name: Upload to the Server ${{ vars.DEV_HOST }}
 #        uses: appleboy/scp-action@master
 #        with:
