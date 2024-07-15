@@ -19,26 +19,14 @@ jobs:
           DEV_ENV_GAC: ${{ vars.DEV_ENV_GAC }}
           DEV_ENV_MCS: ${{ vars.DEV_ENV_MCS }}
         run: |
-            PACKAGES=("gac" "mcs")
-            PACKAGES_ENV="DEV_ENV_GAC DEV_ENV_MCS" 
-          
-            IFS=' ' read -r -a PACKAGES_ENV_ARRAY <<< "$PACKAGES_ENV"
-            
-            for index in "${!PACKAGES[@]}"; do
-              PACKAGE="${PACKAGES[$index]}"
-              PACKAGE_ENV="${PACKAGES_ENV_ARRAY[$index]}"
-              
-              eval "echo \$${PACKAGE_ENV}"
-              eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
-            done
-      - name: Build the apps
-        run: |
-          npm i -g yarn
+          echo $DEV_ENV_GAC >> "packages/gac/.env.local"
+          echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
+          ls -a packages/gac
           yarn --ignore-scripts
-          cd packages/gac
-          ls
-          cat .env.local
-          yarn build
+          ls -a packages/gac
+          cd packages/gac 
+          ls -a  
+          yarn next build
 #      - name: Create Archive
 #        run: |
 #          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
