@@ -9,50 +9,37 @@ jobs:
   set-envs:
     name: Set each .env.local files
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        project: [ { name: gac, env: DEV_ENV_GAC },{ name: mcs, env: DEV_ENV_MCS }]
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
           node-version: '20.x'
-          cache: 'yarn'
       - name: Build the app
         env:
           ENV_CONTENT: ${{ vars[matrix.project.env] }}
         run: |
-          cd packages/${{ matrix.project.name }}
-          touch .env.local
-          echo '${{ vars[matrix.project.env] }}' >> .env.local
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v3
-        continue-on-error: false
-        with:
-          name: env-file-${{ matrix.project.name }}
-          path: packages/${{ matrix.project.name }}/.env.local
-
-  build-push:
-    name: Build and Push to Server
-    needs: set-envs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Download build artifacts
-        uses: actions/download-artifact@v3
-        continue-on-error: false
-        with:
-          name: 'env-file-gac'
-#      - uses: actions/setup-node@v3
-#        with:
-#          node-version: '20.x'
-#          cache: 'yarn'
-#      - name: Build the apps
-#        run: |
-#          yarn --ignore-scripts && npx lerna run build
-#      - name: Create Archive
-#        run: |
-#          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+            PACKAGES=("gac" "mcs")
+            PACKAGES_ENV="DEV_ENV_GAC DEV_ENV_MCS" 
+          
+            IFS=' ' read -r -a PACKAGES_ENV_ARRAY <<< "$PACKAGES_ENV"
+            
+            for index in "${!PACKAGES[@]}"; do
+              PACKAGE="${PACKAGES[$index]}"
+              PACKAGE_ENV="${PACKAGES_ENV_ARRAY[$index]}"
+              
+              eval "echo \$${PACKAGE_ENV}" >> "packages/$PACKAGE/.env.local"
+            done
+      - name: Build the apps
+        run: |
+          npm i -g yarn
+          yarn --ignore-scripts
+          cd packages/gac
+          ls
+          cat .env.local
+          yarn build
+      - name: Create Archive
+        run: |
+          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
 #      - name: Upload to the Server ${{ vars.DEV_HOST }}
 #        uses: appleboy/scp-action@master
 #        with:
