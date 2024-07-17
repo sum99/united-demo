@@ -187,7 +187,7 @@ export default function ServiceList({
       </Snackbar>
       <ImageList cols={4} rowHeight={300} gap={20}>
         {services.map((item) => (
-          <ImageListItem key={item.service.image.url}
+          <ImageListItem key={item.service.title}
                          onClick={() => handleAdd(item)}
                          sx={{
                            overflow: 'hidden',
