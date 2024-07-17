@@ -18,10 +18,14 @@ jobs:
           DEV_ENV_GAC: ${{ vars.DEV_ENV_GAC }}
           DEV_ENV_MCS: ${{ vars.DEV_ENV_MCS }}
           DEV_ENV_USS: ${{ vars.DEV_ENV_USS }}
+          DEV_ENV_FCC: ${{ vars.DEV_ENV_FCC }}
+          DEV_ENV_IAC: ${{ vars.DEV_ENV_IAC }}
         run: |
           echo $DEV_ENV_GAC >> "packages/gac/.env.local"
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
           echo $DEV_ENV_USS >> "packages/uss/.env.local"
+          echo $DEV_ENV_FCC >> "packages/fcc/.env.local"
+          echo $DEV_ENV_IAC >> "packages/iac/.env.local"
           
           yarn --ignore-scripts 
           npx lerna run build --stream
