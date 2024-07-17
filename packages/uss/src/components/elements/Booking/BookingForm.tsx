@@ -689,7 +689,7 @@ function BookingForm({ handleSubmit }: any, ref) {
             onAdd={(selectedServices: any) => addService('arrival', selectedServices, 1)}
           />}
         <Box mt={7} textAlign={'center'}>
-          <GButton onClick={handleSubmit} color={'secondary'}
+          <GButton onClick={handleSubmit}
                    disabled={!isConnectionFlight && stopType === 'connection'}>buttons.add_service_cart</GButton>
         </Box>
 

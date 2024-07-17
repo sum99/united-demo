@@ -9,13 +9,11 @@ import UserIcon from '@public/icons/user.svg';
 import SearchIcon from '@public/icons/search.svg';
 import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
-import TallLogo from '@/components/elements/Logos/TallLogo';
 import GButton from '@/components/elements/GButton/GButton';
 import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
 import request from '@/services/request';
 import Link from 'next/link';
-import allService from '@/lib/services';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import allService from 'gac/src/lib/services';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',

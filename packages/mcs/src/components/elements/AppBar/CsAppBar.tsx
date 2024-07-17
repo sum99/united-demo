@@ -14,8 +14,7 @@ import GButton from '@/components/elements/GButton/GButton';
 import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
 import request from '@/services/request';
 import Link from 'next/link';
-import allService from '@/lib/services';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import allService from 'gac/src/lib/services';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',

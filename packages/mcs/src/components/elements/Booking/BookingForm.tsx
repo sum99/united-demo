@@ -147,7 +147,7 @@ function BookingForm({ handleSubmit }: any, ref) {
           setValue('journeys.0.flightDuration', duration);
         })
         .catch((e) => {
-          alert(translate('error.invalid_flight'));
+          alert(translate(e.message));
         })
         .finally(() => {
           setLoadingFirst(false);

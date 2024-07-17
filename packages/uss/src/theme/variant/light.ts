@@ -5,17 +5,17 @@ import { darken } from '@mui/system/colorManipulator';
 const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions } = {
   mode: 'light',
   primary: {
-    main: '#005daa',
-    light: alpha('#005daa', 0.3),
-    dark: darken('#005daa', 0.2),
+    main: '#1414d2',
+    light: 'rgba(20, 20, 210, 0.3)',
+    dark: '#1010a8',
   },
   secondary: {
-    main: darken('#005daa', 0.1),
-    light: alpha('#005daa', 0.5),
-    dark: darken('#005daa', 0.3),
+    main: '#000',
+    light: 'rgba(0, 0, 0, 0.5)',
+    dark: '#000',
   },
   text: {
-    primary: '#333333',
+    primary: '#292929',
     secondary: '#999999',
   },
   background: {
@@ -25,13 +25,13 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
   black: {
     main: '#000',
     light: '#231f20',
-    dark: '#333',
-    contrastText: '#fff',
+    dark: '#333333',
+    contrastText: '#ffffff',
   },
   white: {
     main: '#ffffff',
-    light: alpha('#ffffff', 0.3),
-    dark: '#e6e7e8',
+    light: 'rgba(255, 255, 255, 0.3)',
+    dark: '#e6e6e6',
     contrastText: '#000',
   },
 };

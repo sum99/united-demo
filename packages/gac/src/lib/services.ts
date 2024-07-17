@@ -242,12 +242,12 @@ export default function allService() {
   return [...coreServices, ...ancillaryServices, ...featuredServices];
 }
 
-export function getServiceImage(id: number) {
-  const service = services.find((s) => s.id === id);
-  return service ? service.imageUrl : '/service_image/airport_by_invitation.jpg';
+export function getServiceImage(service: any) {
+  const name = (service.serviceName.replace(/\s+/g, '_').toLowerCase());
+  return `/service_image/${name}.jpg`;
 }
 
-export async function getRate(terminalId: number, servicesList: BookingServiceType[], currencyId:number|null = null) {
+export async function getRate(terminalId: number, servicesList: BookingServiceType[], currencyId: number | null = null) {
   if (!currencyId) {
     // eslint-disable-next-line no-param-reassign
     currencyId = await getUserCountry()

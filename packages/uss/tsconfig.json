@@ -30,7 +30,8 @@
       "@public/*": [
         "./public/*"
       ]
-    }
+    },
+    "rootDir": "./src"
   },
   "include": [
     "next-env.d.ts",

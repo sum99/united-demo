@@ -11,7 +11,7 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CsTypography from '@/components/elements/CsTypography/CsTypography';
 import ImageList from '@mui/material/ImageList';
-import { getRate, getServiceImage } from '@/lib/services';
+import { getRate, getServiceImage } from 'gac/src/lib/services';
 import { styled } from '@/theme/proxy/style';
 import Image from 'next/image';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
@@ -21,7 +21,6 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import CheckBoxIcon from '@mui/icons-material/CheckCircle';
 import { useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
-import { translate } from '@/lib/i18n';
 
 const Accordion = styled((props: AccordionProps) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -198,7 +197,7 @@ export default function ServiceList({
                            height: 'auto!important',
                          }}>
             <Image
-              src={getServiceImage(item.service.id)}
+              src={getServiceImage(item.service)}
               alt={item.service.title}
               style={{ objectFit: 'cover' }}
               fill
