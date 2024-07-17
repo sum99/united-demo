@@ -8,7 +8,7 @@ import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import GButton from '@/components/elements/GButton/GButton';
 import Image from 'next/image';
-import { coreServices } from '@/lib/services';
+import { coreServices } from 'gac/src/lib/services';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 

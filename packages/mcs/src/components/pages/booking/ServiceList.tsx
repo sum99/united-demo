@@ -11,7 +11,7 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CsTypography from '@/components/elements/CsTypography/CsTypography';
 import ImageList from '@mui/material/ImageList';
-import { getRate, getServiceImage } from '@/lib/services';
+import { getRate, getServiceImage } from 'gac/src/lib/services';
 import { styled } from '@/theme/proxy/style';
 import Image from 'next/image';
 import AddCircleIcon from '@mui/icons-material/AddCircle';

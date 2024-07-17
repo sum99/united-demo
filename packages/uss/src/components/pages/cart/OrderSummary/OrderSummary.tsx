@@ -22,7 +22,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { getRate } from '@/services/booking/booking';
 import { BillingType, CurrencyType, LocationDataType } from '@/types/rate';
 import { BookingType, JourneyType } from '@/types/booking';
-import { getRate as getServiceRate } from '@/lib/services';
+import { getRate as getServiceRate } from 'gac/src/lib/services';
 import { NumericFormat } from 'react-number-format';
 import BookingInstructions from '@/components/pages/BookingInstructions';
 import bookingSchema from '@/services/booking/schema';
