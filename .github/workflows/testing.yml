@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - dev
-
 jobs:
   set-envs:
     name: Set each .env.local files
@@ -18,9 +17,11 @@ jobs:
         env:
           DEV_ENV_GAC: ${{ vars.DEV_ENV_GAC }}
           DEV_ENV_MCS: ${{ vars.DEV_ENV_MCS }}
+          DEV_ENV_USS: ${{ vars.DEV_ENV_USS }}
         run: |
           echo $DEV_ENV_GAC >> "packages/gac/.env.local"
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
+          echo $DEV_ENV_USS >> "packages/uss/.env.local"
           
           yarn --ignore-scripts 
           npx lerna run build --stream
