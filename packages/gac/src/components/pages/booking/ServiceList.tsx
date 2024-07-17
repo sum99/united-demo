@@ -34,6 +34,9 @@ const Accordion = styled((props: AccordionProps) => (
   '&::before': {
     display: 'none',
   },
+  '& .Mui-expanded .MuiTypography-root': {
+    color: 'white',
+  },
   '&:hover': {
     '& serviceHover': {
       display: 'inline-block',
@@ -223,15 +226,14 @@ export default function ServiceList({
 
                 {selectedServices.find((selectedService) => selectedService.id === item.id)
                   ? <CancelIcon color="error" fontSize="large"/>
-                  : <AddCircleIcon color="primary" fontSize="large"/>
+                  : <AddCircleIcon color="white" fontSize="large"/>
                 }
                 <Box/>
                 <CsTypography size={'small'} weight={'bold'} color={'white.main'}>
                    {item.service.serviceName}
                 </CsTypography>
                 <Box/>
-                <CsTypography size={'extraSmall'} weight={'bold'}
-                              color={'primary.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
+                <CsTypography size={'extraSmall'} weight={'bold'} color={'white.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
               </Box>
 
             </Box>

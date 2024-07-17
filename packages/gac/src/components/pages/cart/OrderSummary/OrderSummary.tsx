@@ -645,10 +645,10 @@ export default function OrderSummary({
                         </CsTypography>
                     </Grid>
                 </Grid>
-                {rate?.billing.totalTenantDiscounts ? <Grid container my={2}>
+                {rate?.billing.totalDiscount ? <Grid container my={2}>
                     <Grid md={6} item>
                         <CsTypography>
-                            Tenant Discount
+                            Total Discount
                         </CsTypography>
                         <Tooltip
                             title={translate(rate?.billing?.tenantDiscounts.map((item: any) => item.label).join('\n') ?? '')}
@@ -665,7 +665,7 @@ export default function OrderSummary({
                         <CsTypography
                             color={'white.main'}>
                             <NumericFormat
-                                value={rate?.billing.totalTenantDiscounts}
+                                value={rate?.billing.totalDiscount}
                                 displayType="text"
                                 thousandSeparator
                                 decimalScale={2}

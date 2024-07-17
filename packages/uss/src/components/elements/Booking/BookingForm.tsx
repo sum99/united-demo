@@ -27,7 +27,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import PassengersPicker from '@/components/pages/home/PassengersPicker';
 import GButton from '@/components/elements/GButton/GButton';
 import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
-import ServiceList from '@/components/pages/booking/ServiceList';
+import ServiceList from 'gac/src/components/pages/booking/ServiceList';
 import PulsingBlob from '@/components/elements/PulseDot';
 import { Ticket, TicketContent } from '@/components/elements/GTicket';
 import { useSearchParams } from 'next/navigation';
