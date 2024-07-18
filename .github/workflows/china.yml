@@ -1,0 +1,155 @@
+name: Deploy to China
+on:
+  push:
+    branches:
+      - china
+jobs:
+  create-deployment-artifacts:
+    name: Create deployment artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v1
+      - uses: actions/setup-node@v1
+        with:
+          node-version: '20.x'
+      - name: Build the app
+        run: |
+          cd packages/gac
+          touch .env.local
+          echo $ENV_CONTENT >> .env.local
+          yarn && yarn build
+        env:
+          ENV_CONTENT: ${{ vars.CHINA_ENV }}
+          BASE_PATH: /home/${{ vars.CHINA_USER }}/gac-web
+
+      - name: Create deployment artifact
+        run: |
+          tar -czf final.tar.gz --exclude=*.git . || [[ $? -eq 1 ]]
+      - name: Store artifact
+        uses: actions/upload-artifact@v2
+        with:
+          name: app-build
+          path: final.tar.gz
+          retention-days: 1
+
+  prepare-release-on-servers:
+    runs-on: ubuntu-latest
+    needs: create-deployment-artifacts
+    steps:
+      - uses: actions/download-artifact@v2
+        with:
+          name: app-build
+      - name: Upload
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ vars.CHINA_HOST }}
+          username: ${{ vars.CHINA_USER }}
+          port: ${{ vars.CHINA_PORT }}
+          dev_env: ${{ vars.CHINA_ENV }}
+          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          source: final.tar.gz
+          target: /home/${{ vars.CHINA_USER }}/gac-web/upload
+      - name: Extract files to release
+        uses: appleboy/ssh-action@master
+        env:
+          BASE_PATH: /home/${{ vars.CHINA_USER }}/gac-web
+        with:
+          host: ${{ vars.CHINA_HOST }}
+          username: ${{ vars.CHINA_USER }}
+          port: ${{ vars.CHINA_PORT }}
+          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          envs: BASE_PATH
+          script: |
+            mkdir -p "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/final.tar.gz -C "${BASE_PATH}"/release
+
+  active-release:
+    name: Active release
+    runs-on: ubuntu-latest
+    needs: [ create-deployment-artifacts, prepare-release-on-servers ]
+    steps:
+      - name: Run active release
+        uses: appleboy/ssh-action@master
+        env:
+          ENV_CONTENT: ${{ vars.CHINA_ENV }}
+          BASE_PATH: /home/${{ vars.CHINA_USER }}/gac-web
+        with:
+          host: ${{ vars.CHINA_HOST }}
+          username: ${{ vars.CHINA_USER }}
+          port: ${{ vars.CHINA_PORT }}
+          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          envs: BASE_PATH,ENV_CONTENT
+          script: |
+            cd ${BASE_PATH}/release
+            echo "${ENV_CONTENT}" > .env.local
+            pm2 delete gac-web; pm2 start "npm start -- --port 8089" --name 'gac-web'
+            sudo service nginx restart
+
+  clean-up:
+    name: Run clean up
+    runs-on: ubuntu-latest
+    needs: [ create-deployment-artifacts, prepare-release-on-servers, active-release ]
+    steps:
+      - name: Remove old versions
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.CHINA_HOST }}
+          username: ${{ vars.CHINA_USER }}
+          port: ${{ vars.CHINA_PORT }}
+          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          script: |
+            rm -rf /home/${{ vars.CHINA_USER }}/gac-web/upload
+
+#  notify:
+#    name: Send Notification
+#    runs-on: ubuntu-latest
+#    needs:
+#      - create-deployment-artifacts
+#      - prepare-release-on-servers
+#      - active-release
+#      - clean-up
+#    if: ${{ always() }} # Ensure the notification job runs even if previous jobs fail
+#    steps:
+#      - uses: actions/checkout@v2
+#      - name: Set job status
+#        id: job-status
+#        run: echo ::set-output name=status::${{ job.status }}
+#      - name: Slack Notification
+#        if: ${{ always() && (needs.create-deployment-artifacts.result == 'failure' || needs.prepare-release-on-servers.result == 'failure' || needs.active-release.result == 'failure' || needs.clean-up.result == 'failure') }}
+#        uses: rtCamp/action-slack-notify@v2
+#        env:
+#          SLACK_WEBHOOK: ${{ vars.SLACK_WEBHOOK }}
+#          SLACK_CHANNEL: anonymous-task
+#          SLACK_COLOR: '#e01e5a'
+#          SLACK_MESSAGE: 'Deployed: Failed :broken_heart:'
+#          SLACK_TITLE: 'Deployed: Failed'
+#          SLACK_USERNAME: FBS
+#          SLACK_FOOTER: ""
+#      - name: Slack Notification
+#        if: ${{ always() && needs.create-deployment-artifacts.result == 'success' && needs.prepare-release-on-servers.result == 'success' && needs.active-release.result == 'success' && needs.clean-up.result == 'success' }}
+#        uses: rtCamp/action-slack-notify@v2
+#        env:
+#          SLACK_WEBHOOK: ${{ vars.SLACK_WEBHOOK }}
+#          SLACK_CHANNEL: anonymous-task
+#          SLACK_COLOR: '#41ff1f'
+#          SLACK_MESSAGE: 'Deployed: Success :rocket:'
+#          SLACK_TITLE: 'Deployed Web: Success'
+#          SLACK_USERNAME: FBS
+#          SLACK_FOOTER: ""
+#  build:
+#    name: Build
+#    runs-on: ubuntu-latest
+#    steps:
+#      - uses: actions/checkout@v2
+#        with:
+#          fetch-depth: 0
+#      - uses: sonarsource/sonarqube-scan-action@master
+#        env:
+#          SONAR_TOKEN: ${{ vars.SONAR_TOKEN }}
+#          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+#      # If you wish to fail your job when the Quality Gate is red, uncomment the
+#      # following lines. This would typically be used to fail a deployment.
+#      - uses: sonarsource/sonarqube-quality-gate-action@master
+#        timeout-minutes: 5
+#        env:
+#          SONAR_TOKEN: ${{ vars.SONAR_TOKEN }}
