@@ -20,10 +20,10 @@ jobs:
           echo $CHINA_ENV >> "packages/gac/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run build --stream
+          npx lerna run build --scope=gac
       - name: Create Archive
         run: |
-          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+          tar --exclude='packages/fcc' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
       - name: Upload to the Server ${{ vars.CHINA_HOST }}
         uses: appleboy/scp-action@master
         with:
