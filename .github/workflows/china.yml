@@ -24,6 +24,7 @@ jobs:
 
       - name: Create deployment artifact
         run: |
+          cd packages/gac
           tar -czf final.tar.gz --exclude=*.git . || [[ $? -eq 1 ]]
       - name: Store artifact
         uses: actions/upload-artifact@v2
