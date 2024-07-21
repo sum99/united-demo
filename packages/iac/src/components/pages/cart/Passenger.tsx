@@ -1,4 +1,4 @@
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Box, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';

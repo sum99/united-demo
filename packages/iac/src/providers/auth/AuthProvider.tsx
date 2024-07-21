@@ -1,8 +1,8 @@
 'use client';
 
 import React, { ReactNode, useEffect, useState } from 'react';
-import request from '@/services/request';
-import FullLoader from '@/components/loaders/FullLoader';
+import request from 'gac/src/services/request';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 
 interface Props {
     children: ReactNode;

@@ -10,7 +10,7 @@ import styled from '@mui/material/styles/styled';
 import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />

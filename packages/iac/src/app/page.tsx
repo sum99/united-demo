@@ -3,7 +3,7 @@
 import { Box, Stack } from '@mui/material';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import React, { useRef } from 'react';

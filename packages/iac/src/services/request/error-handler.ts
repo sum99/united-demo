@@ -1,4 +1,4 @@
-import RequestException from '@/services/request/request-exception';
+import RequestException from 'gac/src/services/request/request-exception';
 
 const ErrorHandler = (error: any) => {
   let data = error?.response?.data;

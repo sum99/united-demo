@@ -1,6 +1,6 @@
 import querystring from 'qs';
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import RequestException from '@/services/request/request-exception';
+import RequestException from 'gac/src/services/request/request-exception';
 import { RequestOptions } from './request';
 import ErrorHandler from './error-handler';
 import response from './response';

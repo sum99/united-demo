@@ -15,7 +15,7 @@ import {
 import React, { forwardRef, useEffect, useState } from 'react';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
 import { getValue, Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';

@@ -1,6 +1,6 @@
 'use client';
 
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Box } from '@mui/material';
 import React from 'react';
 

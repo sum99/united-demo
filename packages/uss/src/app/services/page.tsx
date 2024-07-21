@@ -9,7 +9,7 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 import { AccordionProps } from '@mui/material/Accordion';
 import styled from '@mui/material/styles/styled';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Paper from '@mui/material/Paper';
 import Image from 'next/image';
 import ImageListItemBar from '@mui/material/ImageListItemBar';

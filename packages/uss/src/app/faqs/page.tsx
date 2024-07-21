@@ -4,7 +4,7 @@ import React from 'react';
 import Footer from '@/components/pages/home/Footer';
 import { AccordionDetails, Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import MuiAccordionSummary, { AccordionSummaryProps } from '@mui/material/AccordionSummary';
 import styled from '@mui/material/styles/styled';

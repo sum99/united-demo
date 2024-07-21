@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Box from '@mui/material/Box';
 import { getLocalStorage, setLocalStorage } from '@/lib/storageHelper';
 import { useEffect, useState } from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import GButton from '@/components/elements/GButton/GButton';
 
 export default function CookieBanner() {

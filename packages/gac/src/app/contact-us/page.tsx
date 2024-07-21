@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Footer from '@/components/pages/home/Footer';
 import { Box, Divider, TextField } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';

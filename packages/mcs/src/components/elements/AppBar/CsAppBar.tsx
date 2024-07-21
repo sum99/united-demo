@@ -1,20 +1,16 @@
 import { styled } from '@/theme/proxy/style';
 import {
-  AppBar, Badge, Box, IconButton, Menu, MenuItem, Stack, Typography,
+  AppBar, Box, Menu, MenuItem, Typography,
 } from '@mui/material';
 import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
-import Image from 'next/image';
-import UserIcon from '@public/icons/user.svg';
-import SearchIcon from '@public/icons/search.svg';
-import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import GButton from '@/components/elements/GButton/GButton';
 import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
-import request from '@/services/request';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
+import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
@@ -22,33 +18,6 @@ const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
 }));
 
 export default function Header() {
-  const [services, setServices] = useState<any>([]);
-  const [cartCount, setCartCount] = useState(0);
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
-
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
-  };
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-  const getServices = () => request({
-    method: 'GET',
-    path: 'services?limit=100',
-  })
-    .then((response) => {
-      setServices(response.data.data);
-    });
-
-  useEffect(() => {
-    setServices(allService());
-  }, []);
-
-  useEffect(() => {
-    const currentJourneys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
-    setCartCount(currentJourneys.length ?? 0);
-  }, []);
-
   return <Box sx={{ flexGrow: 1 }}>
     <AppBarStyled position="relative" color={'black'}>
       <Toolbar sx={{ alignItems: 'flex-start' }}>
@@ -61,20 +30,8 @@ export default function Header() {
         <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>Sign Up</GButton>
         <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
         <CsLocalization/>
+        <AccountMenu />
 
-        <Stack sx={{ marginLeft: '5%' }} direction="row">
-          <IconButton sx={{ p: 1 }}>
-            <Image src={UserIcon} alt={'user'}/>
-          </IconButton>
-          <IconButton sx={{ p: 1 }}>
-            <Image src={SearchIcon} alt={'search'}/>
-          </IconButton>
-          <Badge badgeContent={cartCount} color="primary">
-            <IconButton sx={{ p: 1 }} href={'/cart'}>
-              <Image src={CartIcon} alt={'cart'}/>
-            </IconButton>
-          </Badge>
-        </Stack>
       </Toolbar>
     </AppBarStyled>
   </Box>;

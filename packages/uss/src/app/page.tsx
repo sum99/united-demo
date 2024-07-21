@@ -3,7 +3,7 @@
 import { Box, Stack } from '@mui/material';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import React, { useRef } from 'react';
 import BookingMini from '@/components/pages/home/BookingMini';
 import { Variants } from 'framer-motion';

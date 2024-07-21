@@ -12,12 +12,12 @@ import {
 import React, { useEffect, useState } from 'react';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
-import OrderSummary from '@/components/pages/cart/OrderSummary/OrderSummary';
+import OrderSummary from 'gac/src/components/pages/cart/OrderSummary/OrderSummary';
 import PulsingBlob from '@/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
@@ -30,6 +30,7 @@ import bookingSchema from '@/services/booking/schema';
 import Passenger from '@/components/pages/cart/Passenger';
 import BookerDetails from '@/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 const orderDetails = {
   flightNumber: 'UA492',
@@ -84,7 +85,9 @@ const AccordionSummary = styled(AccordionSummaryMui)(({ theme }: { theme: Theme 
 export default function Cart() {
   const [expanded, setExpanded] = React.useState<boolean | undefined>(false);
   const [journeys, setJourneys] = useState<JourneyType[]>([]);
-  const [booker, setBooker] = useState(null);
+  const {
+    booker, loading, error, logout,
+  } = useBooker();
 
   const {
     register,
@@ -109,9 +112,6 @@ export default function Cart() {
     const currentJourneys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
     setJourneys(currentJourneys);
     setValue('journeys', currentJourneys);
-
-    const currentBooker = JSON.parse(localStorage.getItem('booker') ?? '{}');
-    setBooker(currentBooker.id ? currentBooker : null);
   };
 
   const handleChange = (panel: boolean | undefined) => (event: React.SyntheticEvent, isExpanded: boolean) => {
@@ -120,11 +120,6 @@ export default function Cart() {
 
   const onSubmit = () => {
     console.log(journeysWatch);
-  };
-
-  const handleBooker = (b: any) => {
-    setBooker(b);
-    localStorage.setItem('booker', JSON.stringify(b));
   };
 
   useEffect(() => {
@@ -975,7 +970,7 @@ export default function Cart() {
                   return null;
                 })}
 
-                <BookerDetails onChange={handleBooker} booker={booker}/>
+                <BookerDetails booker={booker} />
               </Box>
             </CardContent>
           </Grid>

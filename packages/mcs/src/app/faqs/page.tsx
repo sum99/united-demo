@@ -2,29 +2,27 @@
 
 import React from 'react';
 import Footer from '@/components/pages/home/Footer';
-import {  AccordionDetails , Box} from '@mui/material';
+import { AccordionDetails, Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from "@/components/elements/CsTypography/CsTypography";
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import MuiAccordionSummary, {
-    AccordionSummaryProps,
+  AccordionSummaryProps,
 } from '@mui/material/AccordionSummary';
-import MuiAccordionDetails from '@mui/material/AccordionDetails'
-import styled from "@mui/material/styles/styled";
+import MuiAccordionDetails from '@mui/material/AccordionDetails';
+import styled from '@mui/material/styles/styled';
 import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
-
-
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
 ))(({ theme }) => ({
-    border: `1px solid ${theme.palette.divider}`,
-    '&:not(:last-child)': {
-        borderBottom: 0,
-    },
-    '&::before': {
-        display: 'none',
-    },
+  border: `1px solid ${theme.palette.divider}`,
+  '&:not(:last-child)': {
+    borderBottom: 0,
+  },
+  '&::before': {
+    display: 'none',
+  },
 }));
 
 const AccordionSummary = styled((props: AccordionSummaryProps) => (
@@ -33,56 +31,54 @@ const AccordionSummary = styled((props: AccordionSummaryProps) => (
         {...props}
     />
 ))(({ theme }) => ({
-    backgroundColor:
+  backgroundColor:
         theme.palette.mode === 'dark'
-            ? 'rgba(255, 255, 255, .05)'
-            : 'rgba(0, 0, 0, .03)',
-    flexDirection: 'row-reverse',
-    '& .MuiAccordionSummary-expandIconWrapper.Mui-expanded': {
-        transform: 'rotate(90deg)',
-    },
-    '& .MuiAccordionSummary-content': {
-        marginLeft: theme.spacing(1),
-    },
+          ? 'rgba(255, 255, 255, .05)'
+          : 'rgba(0, 0, 0, .03)',
+  flexDirection: 'row-reverse',
+  '& .MuiAccordionSummary-expandIconWrapper.Mui-expanded': {
+    transform: 'rotate(90deg)',
+  },
+  '& .MuiAccordionSummary-content': {
+    marginLeft: theme.spacing(1),
+  },
 }));
 
 export default function Booking() {
-    return <>
+  return <>
         <Box sx={{
-            height: '100vh',
-            backgroundBlendMode: 'overlay',
-            backgroundSize: 'cover',
+          height: '100vh',
+          backgroundBlendMode: 'overlay',
+          backgroundSize: 'cover',
+          position: 'fixed',
+          width: '100%',
+          backgroundImage: 'image-set("/sample/home-background/home-background.webp" type("image/webp"),"/sample/home-background/home-background.avif" type("image/avif"), "/sample/home-background/home-background.png" type("image/png") )',
+          '&::before': {
+            content: '""',
             position: 'fixed',
+            top: 0,
+            left: 0,
             width: '100%',
-            backgroundImage: 'image-set("/sample/home-background/home-background.webp" type("image/webp"),"/sample/home-background/home-background.avif" type("image/avif"), "/sample/home-background/home-background.png" type("image/png") )',
-            '&::before': {
-                content: '""',
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-            },
+            height: '100%',
+          },
         }}>
             <Box sx={{
-                backgroundColor: '#02151BB2',
-                position: 'absolute',
-                top: 0,
-                height: '100%;',
-                width: '100%',
+              backgroundColor: '#02151BB2',
+              position: 'absolute',
+              top: 0,
+              height: '100%;',
+              width: '100%',
             }}>
-
 
             </Box>
         </Box>
         <Header />
-        <Box sx={{ padding: '3% 10% 0 10%',  position: 'relative', }}>
+        <Box sx={{ padding: '3% 10% 0 10%', position: 'relative' }}>
 
             <CsTypography weight={'bold'} size={'medium'} color={'white.main'}>
                 Frequently Asked Questions
             </CsTypography>
             <Box mb={3}/>
-
 
             <Accordion>
                 <AccordionSummary>

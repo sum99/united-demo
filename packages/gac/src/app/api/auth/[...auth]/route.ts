@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { NextResponse } from 'next/server';
 
 export async function GET() {

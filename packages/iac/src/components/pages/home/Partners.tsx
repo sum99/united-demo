@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, BoxOwnProps } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import 'swiper/css';
 import 'swiper/css/autoplay';

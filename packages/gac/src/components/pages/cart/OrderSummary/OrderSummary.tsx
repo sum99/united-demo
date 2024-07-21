@@ -13,7 +13,7 @@ import {
 } from '@mui/material';
 import FlightIcon from '@mui/icons-material/Flight';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import PulsingBlob from '@/components/elements/PulseDot';
 import GButton from '@/components/elements/GButton/GButton';
 import { styled } from '@/theme/proxy/style';
@@ -26,9 +26,10 @@ import { getRate as getServiceRate } from 'gac/src/lib/services';
 import { NumericFormat } from 'react-number-format';
 import BookingInstructions from '@/components/pages/BookingInstructions';
 import bookingSchema from '@/services/booking/schema';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import HelpIcon from '@mui/icons-material/Help';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 interface OrderSummaryProps {
     journeys: JourneyType[];
@@ -76,7 +77,7 @@ export default function OrderSummary({
   const [serviceRates, setServiceRates] = React.useState<any>([]);
   const bookingInstructionRef = useRef(null);
   const router = useRouter();
-
+  const { booker } = useBooker();
   const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
   };
@@ -164,9 +165,8 @@ export default function OrderSummary({
       data.currencyId = currentCurrency;
       data.companyId = 99;
 
-      const currentBooker = JSON.parse(localStorage.getItem('booker') ?? '{}');
-      if (currentBooker?.id) {
-        data.bookerId = currentBooker.id;
+      if (booker?.id) {
+        data.bookerId = booker.id;
       }
 
       return bookingSchema

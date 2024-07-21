@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, BoxOwnProps, Theme } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import FlightIcon from '@mui/icons-material/Flight';
 import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';

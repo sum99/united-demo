@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, BoxOwnProps } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import FlightIcon from '@mui/icons-material/Flight';

@@ -3,7 +3,7 @@ import * as React from 'react';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import CsTypographyMui, { CsTypographyProps } from '@/components/elements/CsTypography/CsTypography';
+import CsTypographyMui, { CsTypographyProps } from 'gac/src/components/elements/CsTypography/CsTypography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
   Accordion as AccordionMui,

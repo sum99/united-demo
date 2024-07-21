@@ -2,7 +2,7 @@ import * as React from 'react';
 import { AdBlockDetectedWrapper } from 'adblock-detect-react';
 import { Box } from '@mui/material';
 import { styled } from '@/theme/proxy/style';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 
 const AdBlockBox = styled(Box)(() => ({
   position: 'fixed',

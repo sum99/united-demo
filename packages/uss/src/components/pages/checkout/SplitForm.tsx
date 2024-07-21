@@ -7,13 +7,13 @@ import {
   ElementsConsumer,
   useElements,
 } from '@stripe/react-stripe-js';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { loadStripe } from '@stripe/stripe-js/pure';
 
 import { Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { useRouter } from 'next/navigation';
 import { clearCart } from '@/services/booking/booking';
 import GButton from '@/components/elements/GButton/GButton';

@@ -1,5 +1,5 @@
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import {
   Accordion as AccordionMui,
   AccordionDetails,
@@ -14,7 +14,7 @@ import GButton from '@/components/elements/GButton/GButton';
 import React, { useEffect, useState } from 'react';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 
 const Accordion = styled(AccordionMui)(({ theme }: { theme: Theme }) => ({

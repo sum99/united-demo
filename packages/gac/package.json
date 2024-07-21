@@ -31,6 +31,7 @@
     "@mui/material": "^5.15.15",
     "@mui/material-nextjs": "^5.15.7",
     "@mui/system": "^5.15.12",
+    "@mui/x-data-grid": "^7.11.0",
     "@mui/x-date-pickers": "^7.1.1",
     "@react-spring/parallax": "^9.7.3",
     "@stripe/react-stripe-js": "^2.7.1",
@@ -83,4 +84,3 @@
     "typescript": "^5"
   }
 }
-

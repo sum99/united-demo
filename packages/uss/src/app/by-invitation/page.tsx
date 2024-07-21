@@ -1,26 +1,26 @@
 'use client';
 
 import React from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Footer from '@/components/pages/home/Footer';
-import {Box} from '@mui/material';
+import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 
 export default function Booking() {
-    return <>
+  return <>
         <Box sx={{
-            backgroundBlendMode: 'overlay',
-            backgroundSize: 'cover',
-            position: 'relative',
-            width: '100%',
+          backgroundBlendMode: 'overlay',
+          backgroundSize: 'cover',
+          position: 'relative',
+          width: '100%',
         }}>
             <Header/>
         </Box>
         <Box sx={{
-            padding: '30px 10% 30px 10%',
-            position: 'relative',
-            minHeight:'79vh'
+          padding: '30px 10% 30px 10%',
+          position: 'relative',
+          minHeight: '79vh',
         }}>
             <Grid container spacing={10}>
                 <Grid item md={12} textAlign={'left'}>

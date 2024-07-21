@@ -1,6 +1,6 @@
 import React from 'react';
 import { Ticket, TicketContent, TicketHeader } from '@/components/elements/GTicket';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import { Box, Stack } from '@mui/material';
 import GButton from '@/components/elements/GButton/GButton';

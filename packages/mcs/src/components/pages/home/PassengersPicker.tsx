@@ -5,7 +5,7 @@ import Grow from '@mui/material/Grow';
 import Paper from '@mui/material/Paper';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import { Box } from '@/theme/proxy/material';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import GButton from '@/components/elements/GButton/GButton';
 import Grid from '@mui/material/Grid';
 import GNumberInput from '@/components/elements/GNumberInput/GNumberInput';

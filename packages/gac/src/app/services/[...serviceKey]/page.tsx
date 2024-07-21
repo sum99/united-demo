@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Footer from '@/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { useParams } from 'next/navigation';
-import FullLoader from '@/components/loaders/FullLoader';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 import Grid from '@mui/material/Grid';
 import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
 import FlightIcon from '@mui/icons-material/Flight';

@@ -9,7 +9,7 @@ import {
   Snackbar,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import ImageList from '@mui/material/ImageList';
 import { getRate, getServiceImage } from 'gac/src/lib/services';
 import { styled } from '@/theme/proxy/style';

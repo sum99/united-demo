@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import camelcaseKeys from 'camelcase-keys';
 import moment from 'moment';
 

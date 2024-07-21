@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Chip, FormControlLabel, MenuItem, Select, SelectProps,
 } from '@mui/material';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import CsBaseCheckbox from '@/components/elements/CsCheckbox/CsBaseCheckbox';
 import styled from '@mui/material/styles/styled';
 

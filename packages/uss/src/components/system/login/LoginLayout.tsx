@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Grid, { GridProps } from '@mui/material/Grid';
 import { Box } from '@/theme/proxy/material';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';

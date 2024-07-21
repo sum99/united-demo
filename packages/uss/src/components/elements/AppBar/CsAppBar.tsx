@@ -11,7 +11,7 @@ import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
 import GButton from '@/components/elements/GButton/GButton';
 import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
 

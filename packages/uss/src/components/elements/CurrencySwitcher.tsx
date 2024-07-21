@@ -8,7 +8,7 @@ import Grow from '@mui/material/Grow';
 import Paper from '@mui/material/Paper';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import MenuList from '@mui/material/MenuList';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { getCountryCurrency, getCurrencies, getUserCountry } from '@/services/helper';
 import { CurrencyType } from '@/types/rate';
 

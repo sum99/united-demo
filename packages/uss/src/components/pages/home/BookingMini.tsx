@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import {
@@ -177,7 +177,7 @@ export default function BookingMini() {
                       shouldDisableDate={shouldDisableDate}
                       onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                       slots={{
-                        openPickerIcon: () => <CalendarMonthIcon  />,
+                        openPickerIcon: () => <CalendarMonthIcon />,
                       }}
                       slotProps={{
                         textField: {
@@ -213,7 +213,7 @@ export default function BookingMini() {
                       shouldDisableDate={shouldDisableDate}
                       onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                       slots={{
-                        openPickerIcon: () => <CalendarMonthIcon  />,
+                        openPickerIcon: () => <CalendarMonthIcon />,
                         textField: (params) => <TextField {...params} fullWidth
                                                           size={'medium'} />,
                       }}/>
