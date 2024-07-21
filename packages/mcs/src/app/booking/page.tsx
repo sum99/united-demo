@@ -10,7 +10,7 @@ import { Skeleton } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { generateUniqueId } from '@/services/helper';
 import { JourneyType } from '@/types/booking';
-import BookingForm from '@/components/elements/Booking/BookingForm';
+import BookingForm from 'gac/src/components/elements/Booking/BookingForm';
 
 export default function Page() {
   const router = useRouter();

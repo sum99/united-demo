@@ -3,8 +3,8 @@ import { Box, Stack } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Link from 'next/link';
-import TallLogo from '@/components/elements/Logos/TallLogo';
 import moment from 'moment/moment';
+import TallLogo from '@/components/elements/Logos/TallLogo';
 
 const services = [
   { name: 'Airport By Invitation', link: '/services/exclusive-airport' },

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { initPromise } from '@/lib/i18n';
-import FullLoader from 'gac/src/components/loaders/FullLoader';
 import { LocalizationProvider, useLanguageChange } from '@/contexts/LocalizationContext/LocalizationContext';
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
@@ -16,7 +15,8 @@ import mrLocale from 'moment/locale/mr';
 import arLocale from 'moment/locale/ar';
 import zhCnLocale from 'moment/locale/zh-cn';
 import ruLocale from 'moment/locale/ru';
-import AdBlockerWarning from '@/components/elements/AdBlockerWarning';
+import AdBlockerWarning from 'gac/src/components/elements/AdBlockerWarning';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 
 const locales = {
   de: deLocale,

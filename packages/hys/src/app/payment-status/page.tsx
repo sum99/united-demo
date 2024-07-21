@@ -5,15 +5,15 @@ import {
   Grid as GridMui,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
-import Header from '@/components/elements/AppBar/CsAppBar';
+import Footer from 'gac/src/components/pages/home/Footer';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
-import SplitForm from '@/components/pages/checkout/SplitForm';
+import SplitForm from 'gac/src/components/pages/checkout/SplitForm';
+import Header from '@/components/elements/AppBar/CsAppBar';
+import { styled } from '@/theme/proxy/style';
 
 const Grid = styled(GridMui)(({ theme }: { theme: Theme }) => ({
   '& input, label': {

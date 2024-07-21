@@ -16,7 +16,7 @@ import Grid from '@mui/material/Grid';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { useRouter } from 'next/navigation';
 import { clearCart } from '@/services/booking/booking';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 
 const useOptions = () => useMemo(
   () => ({

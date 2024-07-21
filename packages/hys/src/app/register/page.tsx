@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
-import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import Register from 'gac/src/components/pages/auth/Register';
+import Header from '@/components/elements/AppBar/CsAppBar';
 
 export default function Booking() {
   const [booker, setBooker] = useState(null);

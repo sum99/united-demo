@@ -3,12 +3,12 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import FlightIcon from '@mui/icons-material/Flight';
 import Grid from '@mui/material/Grid';
 import React from 'react';
-import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import { coreServices } from 'gac/src/lib/services';
+import { styled } from '@/theme/proxy/style';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 

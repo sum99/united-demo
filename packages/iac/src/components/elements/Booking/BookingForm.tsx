@@ -13,7 +13,7 @@ import {
   TextField,
 } from '@mui/material';
 import React, { forwardRef, useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
@@ -24,12 +24,12 @@ import FlightLandIcon from '@mui/icons-material/FlightLand';
 import FlightIcon from '@mui/icons-material/Flight';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import PassengersPicker from '@/components/pages/home/PassengersPicker';
-import GButton from '@/components/elements/GButton/GButton';
-import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
+import PassengersPicker from 'gac/src/components/pages/home/PassengersPicker';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
 import ServiceList from 'gac/src/components/pages/booking/ServiceList';
-import PulsingBlob from '@/components/elements/PulseDot';
-import { Ticket, TicketContent } from '@/components/elements/GTicket';
+import PulsingBlob from 'gac/src/components/elements/PulseDot';
+import { Ticket, TicketContent } from 'gac/src/components/elements/GTicket';
 import { useSearchParams } from 'next/navigation';
 import moment from 'moment';
 import getFlightStats, { isConnection } from '@/services/booking/booking';

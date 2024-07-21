@@ -2,12 +2,12 @@
 
 import { Box } from '@mui/material';
 import React, { useEffect } from 'react';
-import Footer from '@/components/pages/home/Footer';
-import Header from '@/components/elements/AppBar/CsAppBar';
+import Footer from 'gac/src/components/pages/home/Footer';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
-import SplitForm from '@/components/pages/checkout/SplitForm';
+import SplitForm from 'gac/src/components/pages/checkout/SplitForm';
+import Header from '@/components/elements/AppBar/CsAppBar';
 
 export default function Booking() {
   const { booker } = useBooker();

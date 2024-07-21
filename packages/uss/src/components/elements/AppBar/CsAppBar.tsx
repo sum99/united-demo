@@ -9,8 +9,8 @@ import UserIcon from '@public/icons/user.svg';
 import SearchIcon from '@public/icons/search.svg';
 import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
-import GButton from '@/components/elements/GButton/GButton';
-import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
 import request from 'gac/src/services/request';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
@@ -59,7 +59,7 @@ export default function Header() {
         <GButton variant="text" color={'white'} href={'/services'}>header.services</GButton>
         <GButton variant="text" color={'white'} href={'/faqs'}>FAQs</GButton>
         <GButton variant="text" color={'white'} href={'/participating-airports'}>Participating airports</GButton>
-        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>Sign Up</GButton>
+        <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>Sign Up</GButton>
         <CsLocalization/>
 
         <Stack sx={{ marginLeft: '5%' }} direction="row">

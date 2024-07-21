@@ -1,15 +1,15 @@
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Alert, Box, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import React, { useState } from 'react';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
-import CsLink from '@/components/elements/CsLink/CsLink';
+import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 
-export default function Register(props:any) {
+export default function Register(props: any) {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -142,6 +142,34 @@ export default function Register(props:any) {
                                 {...register('password_confirmation')}
                             />
                         </Grid>
+                        {props.fcc ? <>
+                            <Grid md={12} item>
+                                <TextField
+                                    variant="standard"
+                                    label={<CsTypography>{translate('FOUNDERSCARD Membership ID')}</CsTypography>}
+                                    placeholder={translate('Smith')}
+                                    color={'secondary'}
+                                    fullWidth
+                                    required
+                                    size={'medium'}
+                                    {...register('founderscard_membership_id')}
+                                />
+                            </Grid>
+                            <Grid md={12} item>
+                                <TextField
+                                    variant="standard"
+                                    label={<CsTypography>{translate('Travel Preferences')}</CsTypography>}
+                                    placeholder={translate('Smith')}
+                                    color={'secondary'}
+                                    fullWidth
+                                    required
+                                    multiline
+                                    rows={5}
+                                    size={'medium'}
+                                    {...register('travel_preferences')}
+                                />
+                            </Grid>
+                        </> : null}
                     </Grid>
                     <Box my={7}>
                         {success ? <Alert color={'success'}><CsTypography>{success}</CsTypography></Alert> : null}
@@ -157,7 +185,8 @@ export default function Register(props:any) {
                     </Box>
                     <Box sx={{ textAlign: 'center', mt: 3 }}>
                         <CsTypography>Already have an account? </CsTypography>
-                        <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}> <CsTypography>Login</CsTypography></CsLink>
+                        <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
+                            <CsTypography>Login</CsTypography></CsLink>
                     </Box>
                 </form>
             </FormProvider>

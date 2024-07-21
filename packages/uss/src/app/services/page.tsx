@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import {
   Box, Divider, ImageListItem as MuiImageListItem, li,
 } from '@mui/material';

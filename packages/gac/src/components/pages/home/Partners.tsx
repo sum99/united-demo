@@ -4,7 +4,7 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import FlightIcon from '@mui/icons-material/Flight';
 import 'swiper/css';
 import 'swiper/css/autoplay';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
 import { CardContent, Stack } from '@mui/material';

@@ -6,8 +6,8 @@ import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
-import GButton from '@/components/elements/GButton/GButton';
-import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
@@ -27,7 +27,7 @@ export default function Header() {
         <GButton variant="text" color={'white'} href={'/services'}>header.services</GButton>
         <GButton variant="text" color={'white'} href={'/by-invitation'}>By Invitation</GButton>
         <GButton variant="text" color={'white'} href={'/faqs'}>FAQs</GButton>
-        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>Sign Up</GButton>
+        <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>Sign Up</GButton>
         <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
         <CsLocalization/>
         <AccountMenu />

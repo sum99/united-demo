@@ -1,8 +1,8 @@
 'use client';
 
-import { Box } from '@/theme/proxy/material';
 import React from 'react';
-import CsTitleBar from '@/components/elements/AppBar/CsTitleBar/CsTitleBar';
+import CsTitleBar from 'gac/src/components/elements/AppBar/CsTitleBar/CsTitleBar';
+import { Box } from '@/theme/proxy/material';
 import { TabItem } from '@/types/datatable/tab-item';
 
 interface CsDefaultLayoutProps {

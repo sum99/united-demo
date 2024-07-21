@@ -1,18 +1,17 @@
 import {
   AppBar, Box, Menu, MenuItem, Typography,
 } from '@mui/material';
-import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
-import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
-import GButton from '@/components/elements/GButton/GButton';
+import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import { styled } from '@/theme/proxy/style';
 
-const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
+const AppBarStyled = styled(AppBar)(() => ({
   boxShadow: 'none',
   padding: '30px 3% 0 3%',
 }));
@@ -63,7 +62,7 @@ export default function Header() {
             </MenuItem>
           ))}
         </Menu>
-        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>header.corporate_signup</GButton>
+        <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>header.corporate_signup</GButton>
         <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
         <CsLocalization/>
         <AccountMenu />

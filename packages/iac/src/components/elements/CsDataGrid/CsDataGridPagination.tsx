@@ -1,7 +1,7 @@
 import { GridPagination } from '@mui/x-data-grid';
 import * as React from 'react';
 import { useCallback } from 'react';
-import CsDataGridBasicPagination from '@/components/elements/CsDataGrid/CsDataGridBasicPagination';
+import CsDataGridBasicPagination from 'gac/src/components/elements/CsDataGrid/CsDataGridBasicPagination';
 
 export default function CsDataGridPagination(props: any) {
   const ActionsComponent = useCallback((paginationProps: any) => <CsDataGridBasicPagination

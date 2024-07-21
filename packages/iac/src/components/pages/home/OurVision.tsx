@@ -3,7 +3,7 @@ import { Box, BoxOwnProps, Theme } from '@mui/system';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import FlightIcon from '@mui/icons-material/Flight';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import 'swiper/css';
 import 'swiper/css/autoplay';
 import { styled } from '@/theme/proxy/style';
@@ -15,7 +15,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import TurnedInIcon from '@mui/icons-material/TurnedIn';
 import EqualizerIcon from '@mui/icons-material/Equalizer';
 import Image from 'next/image';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 

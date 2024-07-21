@@ -2,12 +2,12 @@
 
 import React from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Box, Divider, TextField } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import { translate } from '@/lib/i18n';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 
 export default function Booking() {
   return <>

@@ -2,7 +2,7 @@ import { PaginationItem, TablePaginationProps } from '@mui/material';
 import { gridPageCountSelector, useGridApiContext, useGridSelector } from '@mui/x-data-grid';
 import { Box } from '@mui/system';
 import MuiPagination, { PaginationRenderItemParams } from '@mui/material/Pagination';
-import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
 import * as React from 'react';
 import NavigateNext from '@mui/icons-material/NavigateNext';
 import NavigateBefore from '@mui/icons-material/NavigateBefore';

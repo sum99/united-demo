@@ -1,13 +1,13 @@
 import React from 'react';
-import { Ticket, TicketContent, TicketHeader } from '@/components/elements/GTicket';
+import { Ticket, TicketContent, TicketHeader } from 'gac/src/components/elements/GTicket';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import { Box, Stack } from '@mui/material';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import CloseIcon from '@mui/icons-material/Close';
 import EditIcon from '@mui/icons-material/Edit';
 
-import PulsingBlob from '@/components/elements/PulseDot';
+import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import moment from 'moment/moment';

@@ -5,7 +5,7 @@ import { Theme } from '@mui/system';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Link from 'next/link';
-import CsLink from '@/components/elements/CsLink/CsLink';
+import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import Image from 'next/image';
 
 const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({

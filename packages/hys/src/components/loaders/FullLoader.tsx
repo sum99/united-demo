@@ -1,9 +1,9 @@
 'use client';
 
-import { Box } from '@/theme/proxy/material';
 import React from 'react';
-import TallLogo from '@/components/elements/Logos/TallLogo';
 import { LinearProgress } from '@mui/material';
+import TallLogo from '@/components/elements/Logos/TallLogo';
+import { Box } from '@/theme/proxy/material';
 
 const SvgComponent = () => (
     <>

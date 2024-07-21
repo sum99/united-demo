@@ -7,12 +7,12 @@ import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
 import React from 'react';
-import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import Link from 'next/link';
+import { styled } from '@/theme/proxy/style';
 import { translate } from '@/lib/i18n';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({

@@ -4,7 +4,6 @@ import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import {
   Box,
@@ -18,16 +17,17 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff';
 import FlightLandIcon from '@mui/icons-material/FlightLand';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import PassengersPicker from '@/components/pages/home/PassengersPicker';
+import PassengersPicker from 'gac/src/components/pages/home/PassengersPicker';
 import HelpIcon from '@mui/icons-material/Help';
 import querystring from 'qs';
+import { styled } from '@/theme/proxy/style';
 import { shouldDisableDate } from '@/services/helper';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../../../public/icons/long-arrow.svg';

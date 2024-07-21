@@ -2,21 +2,21 @@
 
 import React, { useEffect, useState } from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
-import Header from '@/components/elements/AppBar/CsAppBar';
 import request from 'gac/src/services/request';
 import { useParams } from 'next/navigation';
 import FullLoader from 'gac/src/components/loaders/FullLoader';
 import Grid from '@mui/material/Grid';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import FlightIcon from '@mui/icons-material/Flight';
-import GButton from '@/components/elements/GButton/GButton';
-import { translate } from '@/lib/i18n';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import LongArrow from '@public/icons/long-arrow.svg';
 import { motion, Variants } from 'framer-motion';
 import allService from 'gac/src/lib/services';
+import Header from '@/components/elements/AppBar/CsAppBar';
+import { translate } from '@/lib/i18n';
 
 const img2: Variants = {
   offscreen: {

@@ -11,7 +11,7 @@ import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import Link from 'next/link';
 import { translate } from '@/lib/i18n';
 

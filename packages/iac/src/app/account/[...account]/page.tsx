@@ -3,17 +3,17 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Alert, Box, TextField } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import { translate } from '@/lib/i18n';
-import GButton from '@/components/elements/GButton/GButton';
-import CsLink from '@/components/elements/CsLink/CsLink';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import request from 'gac/src/services/request';
 import { useParams, useSearchParams } from 'next/navigation';
-import BookingList from '@/components/pages/booking/BookingList';
+import BookingList from 'gac/src/components/pages/booking/BookingList';
 
 export default function Page() {
   const [errors, setErrors] = useState(null);

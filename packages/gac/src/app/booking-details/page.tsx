@@ -10,7 +10,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
@@ -18,7 +18,7 @@ import { Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
 import OrderSummary from 'gac/src/components/pages/cart/OrderSummary/OrderSummary';
-import PulsingBlob from '@/components/elements/PulseDot';
+import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -27,8 +27,8 @@ import moment from 'moment';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import bookingSchema from '@/services/booking/schema';
-import Passenger from '@/components/pages/cart/Passenger';
-import BookerDetails from '@/components/pages/cart/BookerDetails';
+import Passenger from 'gac/src/components/pages/cart/Passenger';
+import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 

@@ -13,10 +13,10 @@ import {
   Checkbox,
   FormControlLabel,
 } from '@mui/material';
-import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import DialogActions from '@mui/material/DialogActions';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import { styled } from '@/theme/proxy/style';
 
 const CsTypography = (props: CsTypographyProps) => <CsTypographyMui component={'p'} {...props}
                                                                     style={{ margin: '0 0 20px' }}/>;

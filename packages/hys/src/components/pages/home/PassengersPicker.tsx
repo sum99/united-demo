@@ -4,14 +4,14 @@ import Popper from '@mui/material/Popper';
 import Grow from '@mui/material/Grow';
 import Paper from '@mui/material/Paper';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
-import { Box } from '@/theme/proxy/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Grid from '@mui/material/Grid';
-import GNumberInput from '@/components/elements/GNumberInput/GNumberInput';
-import { styled } from '@/theme/proxy/style';
+import GNumberInput from 'gac/src/components/elements/GNumberInput/GNumberInput';
 import { Theme } from '@mui/system';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { styled } from '@/theme/proxy/style';
+import { Box } from '@/theme/proxy/material';
 
 const BoxStyled = styled(Box)(({ theme }: { theme: Theme }) => ({
   '& button': {

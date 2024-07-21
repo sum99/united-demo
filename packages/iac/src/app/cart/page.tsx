@@ -2,13 +2,13 @@
 
 import { Box, CardContent } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
-import TicketComponent from '@/components/pages/cart/TicketComponent';
+import TicketComponent from 'gac/src/components/pages/cart/TicketComponent';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
 import OrderSummary from 'gac/src/components/pages/cart/OrderSummary/OrderSummary';
 import { JourneyType } from '@/types/booking';

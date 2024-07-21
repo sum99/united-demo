@@ -18,14 +18,14 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff';
 import FlightLandIcon from '@mui/icons-material/FlightLand';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import PassengersPicker from '@/components/pages/home/PassengersPicker';
+import PassengersPicker from 'gac/src/components/pages/home/PassengersPicker';
 import HelpIcon from '@mui/icons-material/Help';
 import querystring from 'qs';
 import { shouldDisableDate } from '@/services/helper';

@@ -7,7 +7,7 @@ import { Alert, Box, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import { translate } from '@/lib/i18n';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import request from 'gac/src/services/request';
 import { useSearchParams } from 'next/navigation';
 

@@ -3,7 +3,7 @@ import {
   Chip, FormControlLabel, MenuItem, Select, SelectProps,
 } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import CsBaseCheckbox from '@/components/elements/CsCheckbox/CsBaseCheckbox';
+import CsBaseCheckbox from 'gac/src/components/elements/CsCheckbox/CsBaseCheckbox';
 import styled from '@mui/material/styles/styled';
 
 interface CsBaseSelectProps extends SelectProps {

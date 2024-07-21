@@ -10,8 +10,8 @@ import SearchIcon from '@public/icons/search.svg';
 import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
-import GButton from '@/components/elements/GButton/GButton';
-import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
 import request from 'gac/src/services/request';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
@@ -80,7 +80,7 @@ export default function Header() {
             </MenuItem>
           ))}
         </Menu>
-        <GButton variant="text" color={'white'} href={'https://globalairportconcierge.com/corporate/'} target={'_blank'}>header.corporate_signup</GButton>
+        <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>header.corporate_signup</GButton>
         <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
         <CsLocalization/>
 

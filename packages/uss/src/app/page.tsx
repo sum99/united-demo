@@ -5,12 +5,12 @@ import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import React, { useRef } from 'react';
-import BookingMini from '@/components/pages/home/BookingMini';
+import BookingMini from 'gac/src/components/pages/home/BookingMini';
 import { Variants } from 'framer-motion';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Link from 'next/link';
 import Grid from '@mui/material/Grid';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 
 const flightVariants: Variants = {
   offscreen: {

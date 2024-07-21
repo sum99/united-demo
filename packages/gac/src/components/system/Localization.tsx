@@ -16,7 +16,7 @@ import mrLocale from 'moment/locale/mr';
 import arLocale from 'moment/locale/ar';
 import zhCnLocale from 'moment/locale/zh-cn';
 import ruLocale from 'moment/locale/ru';
-import AdBlockerWarning from '@/components/elements/AdBlockerWarning';
+import AdBlockerWarning from 'gac/src/components/elements/AdBlockerWarning';
 
 const locales = {
   de: deLocale,

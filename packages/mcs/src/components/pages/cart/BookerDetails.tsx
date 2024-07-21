@@ -9,8 +9,8 @@ import {
   TextField,
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
-import GButton from '@/components/elements/GButton/GButton';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import React, { useEffect, useState } from 'react';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';

@@ -1,0 +1,146 @@
+{
+  "gac": "全球机场礼宾服务",
+  "header": {
+    "home": "首页",
+    "about_us": "关于我们",
+    "services": "服务",
+    "corporate_signup": "企业注册",
+    "contact_us": "联系我们"
+  },
+  "flight_info": {
+    "placeholder": "输入您的航班号，例如EK1",
+    "departure_date": "出发日期",
+    "departure_date_info": "原始航班出发日期"
+  },
+  "adult": "成人",
+  "child": "儿童",
+  "infant": "婴儿",
+  "bags": "行李",
+  "search": "搜索",
+  "learn_more": "了解更多",
+  "arrival": "到达",
+  "departure": "出发",
+  "terminal": "航站楼",
+  "connection": "连接",
+  "booking": "预订",
+  "cart": "购物车",
+  "flight": "航班",
+  "services": {
+    "meet_assist": "迎宾服务",
+    "porter_service": "行李搬运服务",
+    "fast_track": "快速通道",
+    "lounge_access": "休息室进入",
+    "tax_reclaim": "退税服务",
+    "car_transfer": "车辆接送",
+    "flower_bouquets": "花束服务",
+    "personal_shopper": "个人购物服务",
+    "valet_parking": "代客泊车",
+    "pet_care": "宠物护理",
+    "gift_service": "礼品服务",
+    "family_package": "家庭套餐",
+    "maa_and_flowers": "MAA和鲜花",
+    "baggage_protection": "行李保护",
+    "connection_service": "连接服务",
+    "gac_rate_card": "全球机场礼宾服务价格表",
+    "airport_by_invitation": "机场邀请服务",
+    "usa_international_arrival_assistance": "美国国际到达协助服务",
+    "united_signature_service": "美国联合航空签名服务",
+    "baggage_wrap": "行李包装服务",
+    "electric_buggy": "电动车服务",
+    "tarmac_transfer": "停机坪转运服务",
+    "cibt_visa": "CIBT签证",
+    "special_requests": "特别要求",
+    "meeting_and_conference_rooms": "会议和会议室",
+    "baggage_delivery": "行李送达",
+    "hotel_bookings": "酒店预订"
+  },
+  "home": {
+    "welcome": "欢迎来到全球机场礼宾服务",
+    "service_tips": "如果您需要多种服务类型，您可以在下一步轻松添加。请先选择您目前需要的第一个服务类型，然后在下一页添加其他服务。如果需要进一步帮助，请从顶部菜单联系我们。",
+    "headline": {
+      "one": "您的护照",
+      "two": "通往轻松与",
+      "three": "豪华旅行"
+    },
+    "cta": "立即预订",
+    "need_more_tips": "需要多种服务类型吗？",
+    "quote_section": "欢迎！只需点击几下即可为您下次旅行获得即时报价。",
+    "why_choose_us": {
+      "title": "为什么选择全球机场礼宾服务",
+      "seamless_travel": "定义无缝旅行体验",
+      "seamless_travel_description": "欢迎来到全球机场礼宾服务的贵宾世界。在超过35个印度机场和1000个国际机场提供礼宾服务。",
+      "deals": "适合每个预算的优惠",
+      "deals_description": "全球范围内VIP迎宾、休息室、专车等乘客服务的令人难以置信的价格。",
+      "personalized_services": "个性化服务",
+      "personalized_services_description": "根据您的具体需求个性化每项服务。从一系列附加服务和定制品牌选项中选择。告诉我们您的偏好，我们将尽力满足。",
+      "support": "全天候全球支持",
+      "support_description": "我们的客户服务支持团队全年无休，每天24小时！请通过以下方式联系我们："
+    },
+    "support": {
+      "availability": "全天候全球支持",
+      "description": "我们的客户服务支持团队全年无休，每天24小时！请通过以下方式联系我们："
+    },
+    "company_info": {
+      "description": "全球机场礼宾服务已有十多年的机场乘客服务经验，拥有经验丰富的航空和旅行专业人员团队，致力于使旅行变得无缝和无忧。在此期间，我们在美国和欧洲设有办事处，并在全球范围内拥有超过1000个机场的网络。"
+    },
+    "core_services": "核心服务",
+    "featured_services": "特色服务",
+    "ancillary_services": "附加服务",
+    "vision": {
+      "headline": "我们的愿景",
+      "offer": "探索全球机场礼宾服务的所有优势",
+      "description": "乘客服务的无缝创新",
+      "details": "全球机场礼宾服务旨在改变旅行格局，确保客户提供相关产品并享有个性化的旅行体验。通过我们的各种技术服务访问广泛的产品和优化服务，所有服务均由先进的推荐引擎支持，并配备先进的机器学习和商品化功能。",
+      "cta": "开始您的旅程",
+      "book": "预订我们的服务"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "全能API",
+        "description": "用于预订流程集成提供动态产品和内容推荐的系统响应时间≤600ms"
+      },
+      "agent_portal": {
+        "title": "代理商门户",
+        "description": "用于旅行代理商购买的访问受控UI"
+      },
+      "white_label": {
+        "title": "白标",
+        "description": "设备响应式网站，用于独立购买，便于后期预订增值策略"
+      },
+      "sales_dashboard": {
+        "title": "销售仪表板",
+        "description": "实时查看跨多个销售渠道的销售情况"
+      }
+    }
+  },
+  "copyright": "© {{year}} 全球机场礼宾服务",
+  "hint": {
+    "book_pax": "请确保乘客人数和行李数正确，以获取准确的报价"
+  },
+  "headings": {
+    "service_box": "为{{airportName}}添加{{type}}服务",
+    "discover_services": "发现服务",
+    "itinerary": "GAC服务行程表",
+    "journey_ticket": "{{flight}}服务",
+    "order_summary": "订单摘要"
+  },
+  "buttons": {
+    "add_service_cart": "将服务添加到购物车",
+    "explore": "探索",
+    "remove": "移除",
+    "apply": "应用",
+    "checkout": "结账"
+  },
+  "error": {
+    "invalid_flight": "无效的航班号或日期！"
+  },
+  "billing": {
+    "fare_summary": "票价摘要",
+    "ad_hour_charge": "额外小时费用",
+    "surcharge": "附加费",
+    "total": "总计"
+  },
+  "placeholders": {
+    "promo": "促销代码"
+  }
+}
