@@ -34,7 +34,7 @@ export default function Register(props: any) {
     })
       .then((a) => {
         reset();
-        router.push('/login');
+        router.back();
         setSuccess(a.message);
       })
       .catch((error) => {

@@ -5,15 +5,20 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import dynamic from 'next/dynamic';
 import { Skeleton } from '@mui/material';
-import { useRouter } from 'next/navigation';
+import {
+  useParams, usePathname, useRouter, useSearchParams,
+} from 'next/navigation';
 import BookingForm from 'gac/src/components/elements/Booking/BookingForm';
 import bookingSchema, { bookingBasicSchema } from '@/services/booking/schema';
 import { getJourney } from '@/services/booking/booking';
 import { generateUniqueId } from '@/services/helper';
 import { JourneyType } from '@/types/booking';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 export default function Page() {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const methods = useForm({
     resolver: yupResolver(bookingSchema),
     defaultValues: async () => getJourney(),
@@ -21,6 +26,9 @@ export default function Page() {
   const {
     watch, getValues, formState: { errors }, reset,
   } = methods;
+  const {
+    booker, loading, error, logout,
+  } = useBooker();
 
   const onSubmit = async () => {
     const data = getValues();
@@ -61,6 +69,12 @@ export default function Page() {
     });
     return () => subscription.unsubscribe();
   }, [watch]);
+
+  useEffect(() => {
+    if (!loading && !booker) {
+      router.push(`login?redirect=${encodeURIComponent(`${pathname}?${searchParams.toString()}`)}`);
+    }
+  }, [booker, loading]);
 
   return (
     <FormProvider {...methods}>
