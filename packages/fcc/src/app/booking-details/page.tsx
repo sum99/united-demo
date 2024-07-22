@@ -11,7 +11,9 @@ import {
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import Footer from 'gac/src/components/pages/home/Footer';
+import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
@@ -20,17 +22,15 @@ import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import ExpandCircleDownIcon from '@mui/icons-material/ExpandCircleDown';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { JourneyType } from '@/types/booking';
 import moment from 'moment';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import bookingSchema from '@/services/booking/schema';
 import Passenger from 'gac/src/components/pages/cart/Passenger';
 import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
-import Header from '@/components/elements/AppBar/CsAppBar';
-import bookingSchema from '@/services/booking/schema';
-import { JourneyType } from '@/types/booking';
-import { styled } from '@/theme/proxy/style';
 
 const orderDetails = {
   flightNumber: 'UA492',
@@ -968,7 +968,7 @@ export default function Cart() {
                   return null;
                 })}
 
-                <BookerDetails onChange={handleBooker} booker={booker}/>
+                <BookerDetails booker={booker} />
               </Box>
             </CardContent>
           </Grid>

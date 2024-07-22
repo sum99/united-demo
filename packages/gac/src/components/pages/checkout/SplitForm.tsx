@@ -189,14 +189,14 @@ const SplitForm = ({
 
 const InjectedCheckoutForm = ({
   onSuccess,
-  bookerId,
+  bookingId,
 }: any) => (
     <ElementsConsumer>
         {({
           elements,
           stripe,
         }: any) => (
-            <SplitForm elements={elements} stripe={stripe} onSuccess={onSuccess} id={bookerId}/>
+            <SplitForm elements={elements} stripe={stripe} onSuccess={onSuccess} id={bookingId}/>
         )}
     </ElementsConsumer>
 );
@@ -204,10 +204,10 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY as st
 
 const Element = ({
   onSuccess,
-  bookerId,
+  bookingId,
 }: any) => (
     <Elements stripe={stripePromise}>
-        <InjectedCheckoutForm onSuccess={onSuccess} bookerId={bookerId}/>
+        <InjectedCheckoutForm onSuccess={onSuccess} bookingId={bookingId}/>
     </Elements>
 );
 

@@ -1,25 +1,11 @@
 'use client';
 
-import {
-  Box, Radio, RadioProps, TextField,
-  Grid as GridMui,
-} from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import { Box } from '@mui/material';
+import React from 'react';
 import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
-import GButton from 'gac/src/components/elements/GButton/GButton';
-import Image from 'next/image';
-import Cards from '@public/icons/cards.png';
-import SplitForm from 'gac/src/components/pages/checkout/SplitForm';
 
-const Grid = styled(GridMui)(({ theme }: { theme: Theme }) => ({
-  '& input, label': {
-    color: theme.palette.white.main,
-  },
-}));
 export default function Booking() {
   return <div style={{ width: '100%', height: '100%', textAlign: 'center' }}>
         <Box sx={{

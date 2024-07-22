@@ -163,16 +163,11 @@ export default function OrderSummary({
 
       data.journeys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
       data.currencyId = currentCurrency;
-      data.companyId = 99;
-
-      if (booker?.id) {
-        data.bookerId = booker.id;
-      }
 
       return bookingSchema
         .validate(data)
         .then(() => request({
-          path: 'bookings',
+          path: 'booker/bookings',
           data,
           method: 'POST',
           requestType: 'json',
@@ -180,6 +175,7 @@ export default function OrderSummary({
           .then((a) => {
             localStorage.setItem('bookingId', a.data.data.id);
             router.push('/checkout');
+            localStorage.removeItem('journeys');
           }));
     }
   };

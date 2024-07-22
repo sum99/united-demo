@@ -11,37 +11,16 @@ import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
-import request from 'gac/src/services/request';
 import Link from 'next/link';
-import allService from 'gac/src/lib/services';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
   padding: '20px 3% 20px 3%',
+  backgroundColor: '#000',
 }));
 
 export default function Header() {
-  const [services, setServices] = useState<any>([]);
   const [cartCount, setCartCount] = useState(0);
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
-
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
-  };
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-  const getServices = () => request({
-    method: 'GET',
-    path: 'services?limit=100',
-  })
-    .then((response) => {
-      setServices(response.data.data);
-    });
-
-  useEffect(() => {
-    setServices(allService());
-  }, []);
 
   useEffect(() => {
     const currentJourneys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
@@ -49,7 +28,7 @@ export default function Header() {
   }, []);
 
   return <Box sx={{ flexGrow: 1 }}>
-    <AppBarStyled position="relative" color={'secondary'}>
+    <AppBarStyled position="relative" >
       <Toolbar sx={{ alignItems: 'flex-start' }}>
         <Link href={'/'} aria-label={'Home'}>
           <Image src={'/long-logo.png'} alt={'logo'} height={48} width={145} />

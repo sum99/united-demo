@@ -47,7 +47,7 @@ export default function AccountMenu() {
             onClose={handleCloseUserMenu}
         >
             <MenuItem sx={{ display: 'block' }}>
-                <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }} href={'/bookings'}>
+                <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }} href={'/account/bookings'}>
                     <CsTypography>Bookings</CsTypography>
                 </Link>
             </MenuItem>

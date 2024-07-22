@@ -85,9 +85,7 @@ const AccordionSummary = styled(AccordionSummaryMui)(({ theme }: { theme: Theme 
 export default function Cart() {
   const [expanded, setExpanded] = React.useState<boolean | undefined>(false);
   const [journeys, setJourneys] = useState<JourneyType[]>([]);
-  const {
-    booker, loading, error, logout,
-  } = useBooker();
+  const { booker } = useBooker();
 
   const {
     register,

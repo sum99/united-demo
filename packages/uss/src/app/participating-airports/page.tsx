@@ -13,7 +13,7 @@ import { tableCellClasses } from '@mui/material/TableCell';
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.primary.dark,
-    color: theme.palette.common.white,
+    color: 'white',
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,

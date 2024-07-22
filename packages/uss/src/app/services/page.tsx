@@ -317,7 +317,7 @@ export default function Booking() {
                                     title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
                                                          component={'div'} size={'small'}
                                                          weight={'bold'}>
-                                        <CsTypography>{item.title}</CsTypography>
+                                        <CsTypography color={'white.main'}>{item.title}</CsTypography>
 
                                     </CsTypography>}/>
                             </ImageListItem>

@@ -1,32 +1,21 @@
 'use client';
 
-import {
-  Box, Radio, RadioProps, TextField,
-  Grid as GridMui,
-} from '@mui/material';
+import { Box } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
-import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
-import SplitForm from 'gac/src/components/pages/checkout/SplitForm';
+import Checkout from 'gac/src/components/pages/checkout/Checkout';
 
-const Grid = styled(GridMui)(({ theme }: { theme: Theme }) => ({
-  '& input, label': {
-    color: theme.palette.white.main,
-  },
-}));
 export default function Booking() {
-  const [bookerId, setBookerId] = useState<number|null>(null);
+  const [bookingId, setBookingId] = useState<number|null>(null);
 
   useEffect(() => {
     const id = localStorage.getItem('bookingId');
     if (id) {
-      setBookerId(+id);
+      setBookingId(+id);
     }
   }, []);
 
@@ -75,9 +64,7 @@ export default function Booking() {
             </Box>
 
             <Box mb={7}/>
-
-          <SplitForm bookerId={bookerId}/>
-
+          <Checkout bookingId={bookingId}/>
         </Box>
         <Footer mt={30}/>
     </div>;

@@ -60,6 +60,14 @@ export function getRate(data: any) {
   })
     .then((a) => a)
     .finally(() => true);
+} export function getBooking(id: number) {
+  return request({
+    method: 'GET',
+    path: `bookings/${id}`,
+    requestType: 'json',
+  })
+    .then((a) => a.data.data)
+    .finally(() => true);
 }
 
 export function clearCart() {

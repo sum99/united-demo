@@ -109,7 +109,7 @@ export default function Home() {
                         </CsTypography>
                     </Box>
                     <br/><br/>
-                    <CsTypography size={'medium'} color={'secondary.main'} weight={'semiBold'}>
+                    <CsTypography size={'medium'} color={'primary.main'} weight={'semiBold'}>
                         Our goal is to eliminate any complications from your travel journey and make your time at the
                         airport as seamless as possible – saving your time and energy.
                     </CsTypography><br/><br/>

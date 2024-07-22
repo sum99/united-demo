@@ -1,22 +1,23 @@
 'use client';
 
 import { Box } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Footer from 'gac/src/components/pages/home/Footer';
+import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
-import SplitForm from 'gac/src/components/pages/checkout/SplitForm';
-import Header from '@/components/elements/AppBar/CsAppBar';
+import Checkout from 'gac/src/components/pages/checkout/Checkout';
 
 export default function Booking() {
-  const { booker } = useBooker();
+  const [bookingId, setBookingId] = useState<number|null>(null);
 
   useEffect(() => {
-    if (booker?.id) {
-      setBookerId(booker?.id);
+    const id = localStorage.getItem('bookingId');
+    if (id) {
+      setBookingId(+id);
     }
-  }, [booker?.id]);
+  }, []);
 
   return <div style={{ width: '100%', height: '100%', textAlign: 'center' }}>
         <Box sx={{
@@ -63,9 +64,7 @@ export default function Booking() {
             </Box>
 
             <Box mb={7}/>
-
-          <SplitForm bookerId={bookerId}/>
-
+          <Checkout bookingId={bookingId}/>
         </Box>
         <Footer mt={30}/>
     </div>;

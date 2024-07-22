@@ -92,9 +92,10 @@ export default function Home() {
               width: '100%',
             }}>
                 <Header/>
-                <Box mx={'10%'} mt={'15%'} position={'relative'} mb={65}>
+                <Box mx={'10%'} mt={'10%'} position={'relative'} mb={65}>
                     <BookingMini/>
-                    <Box mb={5}/>
+                </Box>
+                <Box mx={'10%'} pt={'15%'}>
                     <CsTypography size={'mediumLarge'} color={'white.main'} align={'center'} fontWeight={'900'}
                                   component={'div'}>
                         A Mastercard Cardholder's Passport to Luxury and Relaxation. Enjoy exclusive 15% savings on VIP

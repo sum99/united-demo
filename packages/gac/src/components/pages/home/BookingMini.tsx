@@ -57,7 +57,6 @@ function BpRadio(props: RadioProps | { label: string }) {
 
 export default function BookingMini() {
   const [stopType, setStopType] = useState('arrival');
-  const [flight1DateOpen, setFlight1DateOpen] = useState(false);
   const [pax, setPax] = useState({
     adult: 1,
     child: 0,
