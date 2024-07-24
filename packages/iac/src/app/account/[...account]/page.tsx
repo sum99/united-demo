@@ -4,15 +4,10 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Footer from 'gac/src/components/pages/home/Footer';
-import { Alert, Box, TextField } from '@mui/material';
+import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import Grid from '@mui/material/Grid';
-import Image from 'next/image';
-import { translate } from '@/lib/i18n';
-import GButton from 'gac/src/components/elements/GButton/GButton';
-import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import request from 'gac/src/services/request';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import BookingList from 'gac/src/components/pages/booking/BookingList';
 
 export default function Page() {
@@ -24,7 +19,7 @@ export default function Page() {
     register, handleSubmit, reset, formState: { errors: formErrors },
   } = useForm();
 
-  const onSubmit = (data:any) => {
+  const onSubmit = (data: any) => {
     data.domain = process.env.NEXT_PUBLIC_URL;
     setErrors(null);
     setSuccess(null);
@@ -74,7 +69,8 @@ export default function Page() {
                   width: '100%',
                 }}>
                     <Header/>
-                    <CsTypography size={'mediumLarge'} color={'white.main'} weight={'bold'} textAlign={'center'} component={'div'}>
+                    <CsTypography size={'mediumLarge'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                                  component={'div'}>
                         LOGIN
                     </CsTypography>
                 </Box>
@@ -83,7 +79,7 @@ export default function Page() {
               padding: '6% 10% 0 10%',
               position: 'relative',
             }}>
-                <BookingList />
+                <BookingList/>
             </Box>
             <Footer mt={30}/>
         </>

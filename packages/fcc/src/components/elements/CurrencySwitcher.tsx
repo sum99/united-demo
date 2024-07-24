@@ -51,7 +51,7 @@ export default function CurrencySwitcher(props: any) {
 
   useEffect(() => {
     if (props.onChange && currencies.length) {
-      props.onChange(currencies.find((currency:CurrencyType) => currency.code === currentCurrency));
+      props.onChange(currencies.find((currency: CurrencyType) => currency.code === currentCurrency));
     }
   }, [currencies, currentCurrency]);
 

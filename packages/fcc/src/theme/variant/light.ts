@@ -1,5 +1,4 @@
 import { PaletteColorOptions, PaletteOptions } from '@mui/material/styles/createPalette';
-import { alpha } from '@mui/material';
 
 const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions } = {
   mode: 'light',

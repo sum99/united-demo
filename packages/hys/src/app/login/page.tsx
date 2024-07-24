@@ -34,7 +34,8 @@ export default function Page() {
                   width: '100%',
                 }}>
                     <Header/>
-                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'} component={'div'}>
+                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                                  component={'div'}>
                         LOGIN
                     </CsTypography>
                 </Box>
@@ -45,7 +46,7 @@ export default function Page() {
             }}>
                 <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>Login Here</CsTypography>
                 <Box mb={5}/>
-                <Login />
+                <Login/>
             </Box>
             <Footer mt={30}/>
         </>

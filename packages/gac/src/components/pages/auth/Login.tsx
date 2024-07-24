@@ -19,7 +19,7 @@ export default function Login() {
     register, handleSubmit, reset, formState: { errors: formErrors },
   } = useForm();
 
-  const onSubmit = (data:any) => {
+  const onSubmit = (data: any) => {
     data.domain = process.env.NEXT_PUBLIC_URL;
     setErrors(null);
     setSuccess(null);

@@ -7,13 +7,11 @@ import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useRouter } from 'next/navigation';
 
 export default function Register(props: any) {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   const methods = useForm();
   const {
@@ -27,20 +25,32 @@ export default function Register(props: any) {
     const data = getValues();
 
     return request({
-      path: 'users',
+      path: 'booker/register',
       method: 'POST',
       requestType: 'json',
       data,
     })
       .then((a) => {
         reset();
-        router.back();
-        setSuccess(a.message);
+        if (props?.redirect) {
+          window.location.href = props.redirect;
+        }
+
+        if (props?.saveLogins) {
+          setSuccess(a.message);
+        } else {
+          localStorage.setItem('booker-token', a.data.data.accessToken);
+        }
       })
       .catch((error) => {
         setError(error.message);
       })
-      .finally(() => setLoading(false));
+      .finally((a) => {
+        setLoading(false);
+        if (props?.handleDone) {
+          props.handleDone(a);
+        }
+      });
   };
 
   return (
@@ -112,36 +122,39 @@ export default function Register(props: any) {
                                 {...register('email')}
                             />
                         </Grid>
-                        <Grid md={12} item>
-                            <TextField
-                                required
-                                type={'password'}
-                                variant="standard"
-                                label={<CsTypography>{translate('Password')}</CsTypography>}
-                                placeholder={'*****'}
-                                color={'secondary'}
-                                fullWidth
-                                size={'medium'}
-                                error={!!errors?.email}
-                                helperText={errors?.email ? <CsTypography>{errors.email}</CsTypography> : null}
-                                {...register('password')}
-                            />
-                        </Grid>
-                        <Grid md={12} item>
-                            <TextField
-                                required
-                                type={'password'}
-                                variant="standard"
-                                label={<CsTypography>{translate('Confirm Password')}</CsTypography>}
-                                placeholder={'*****'}
-                                color={'secondary'}
-                                fullWidth
-                                size={'medium'}
-                                error={!!errors?.email}
-                                helperText={errors?.email ? <CsTypography>{errors.email}</CsTypography> : null}
-                                {...register('password_confirmation')}
-                            />
-                        </Grid>
+
+                        {props?.saveLogins ? <>
+                            <Grid md={12} item>
+                                <TextField
+                                    required
+                                    type={'password'}
+                                    variant="standard"
+                                    label={<CsTypography>{translate('Password')}</CsTypography>}
+                                    placeholder={'*****'}
+                                    color={'secondary'}
+                                    fullWidth
+                                    size={'medium'}
+                                    error={!!errors?.email}
+                                    helperText={errors?.email ? <CsTypography>{errors.email}</CsTypography> : null}
+                                    {...register('password')}
+                                />
+                            </Grid>
+                            <Grid md={12} item>
+                                <TextField
+                                    required
+                                    type={'password'}
+                                    variant="standard"
+                                    label={<CsTypography>{translate('Confirm Password')}</CsTypography>}
+                                    placeholder={'*****'}
+                                    color={'secondary'}
+                                    fullWidth
+                                    size={'medium'}
+                                    error={!!errors?.email}
+                                    helperText={errors?.email ? <CsTypography>{errors.email}</CsTypography> : null}
+                                    {...register('password_confirmation')}
+                                />
+                            </Grid>
+                        </> : null}
                         {props.fcc ? <>
                             <Grid md={12} item>
                                 <TextField
@@ -179,7 +192,7 @@ export default function Register(props: any) {
                     <Box sx={{ display: 'flex' }}>
                         <GButton fullWidth type={'submit'} loading={loading}>
                             <CsTypography weight={'bold'} color={'white.main'}>
-                                Register
+                                {props?.saveLogins ? 'Register' : 'Add Booker Details'}
                             </CsTypography>
                         </GButton>
                     </Box>
@@ -187,6 +200,13 @@ export default function Register(props: any) {
                         <CsTypography>Already have an account? </CsTypography>
                         <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
                             <CsTypography>Login</CsTypography></CsLink>
+
+                        {!props?.saveLogins ? <>
+                            <CsTypography style={{ marginLeft: 10 }}>Don't have an account?</CsTypography>
+                            <CsLink
+                                href={`/register?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
+                                <CsTypography>Register now.</CsTypography></CsLink>
+                        </> : null}
                     </Box>
                 </form>
             </FormProvider>

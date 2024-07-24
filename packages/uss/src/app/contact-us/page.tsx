@@ -8,7 +8,7 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 
 export default function Booking() {
   return <>
-        <Box >
+        <Box>
             <Box sx={{
               top: 0,
               height: '65vh;',

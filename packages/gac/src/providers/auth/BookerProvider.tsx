@@ -1,21 +1,21 @@
 'use client';
 
 import React, {
-  createContext, useContext, useState, useEffect, ReactNode,
+  createContext, ReactNode, useContext, useEffect, useState,
 } from 'react';
 import request from 'gac/src/services/request';
 
 interface Booker {
-  // Define the structure of the booker object based on your API response
-  id: string;
-  name: string;
+    // Define the structure of the booker object based on your API response
+    id: string;
+    name: string;
 }
 
 interface BookerContextType {
-  booker: Booker | null;
-  loading: boolean;
-  error: string | null;
-  logout:()=>NonNullable<unknown>;
+    booker: Booker | null;
+    loading: boolean;
+    error: string | null;
+    logout: () => NonNullable<unknown>;
 }
 
 const BookerContext = createContext<BookerContextType | undefined>(undefined);
@@ -29,7 +29,7 @@ export const useBooker = (): BookerContextType => {
 };
 
 interface BookerProviderProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
 export const BookerProvider: React.FC<BookerProviderProps> = ({ children }) => {
@@ -37,36 +37,38 @@ export const BookerProvider: React.FC<BookerProviderProps> = ({ children }) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const fetchBooker = async () => {
+    setLoading(true);
+    try {
+      const response = await request({
+        path: 'booker/auth',
+        method: 'GET',
+        requestType: 'json',
+      });
+      setBooker(response.data.data);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Unknown error');
+    } finally {
+      setLoading(false);
+    }
+  };
   const logout = () => {
     localStorage.removeItem('booker-token');
     setBooker(null);
   };
+  const refresh = () => {
+    fetchBooker();
+  };
 
   useEffect(() => {
-    const fetchBooker = async () => {
-      setLoading(true);
-      try {
-        const response = await request({
-          path: 'booker/auth',
-          method: 'GET',
-          requestType: 'json',
-        });
-        setBooker(response.data.data);
-      } catch (error) {
-        setError(error instanceof Error ? error.message : 'Unknown error');
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchBooker();
   }, []);
 
   return (
-      <BookerContext.Provider value={{
-        booker, loading, error, logout,
-      }}>
-        {children}
-      </BookerContext.Provider>
+        <BookerContext.Provider value={{
+          booker, loading, error, logout, refresh,
+        }}>
+            {children}
+        </BookerContext.Provider>
   );
 };

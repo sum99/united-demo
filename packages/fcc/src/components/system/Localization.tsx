@@ -35,10 +35,10 @@ function DateLocalization({ children }: any) {
   moment.updateLocale(selectedLanguage?.toLowerCase() ?? 'en', Object.values(locales));
 
   return <MuiLocalizationProvider
-    dateAdapter={AdapterMoment}
-    adapterLocale={selectedLanguage?.toLowerCase()}
-  > {children}
-  </MuiLocalizationProvider>;
+        dateAdapter={AdapterMoment}
+        adapterLocale={selectedLanguage?.toLowerCase()}
+    > {children}
+    </MuiLocalizationProvider>;
 }
 
 function Localization({ children }: any) {
@@ -55,9 +55,9 @@ function Localization({ children }: any) {
   }
 
   return (<LocalizationProvider>
-    <AdBlockerWarning/>
-    <DateLocalization>{children}</DateLocalization>
-  </LocalizationProvider>);
+        <AdBlockerWarning/>
+        <DateLocalization>{children}</DateLocalization>
+    </LocalizationProvider>);
 }
 
 export default Localization;

@@ -92,7 +92,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             </CsTypography>
                             <Box mb={4}/>
                             <CsTypography color={'common.white'} lineHeight={'30px'}>
-                              home.vision.details
+                                home.vision.details
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
@@ -101,8 +101,8 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             size={'large'}
                             disableElevation
                             disableRipple>
-                          {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                             alt={'long-arrow'}/>
+                            {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                            alt={'long-arrow'}/>
                         </GButton>
                     </Box>
                 </Grid>

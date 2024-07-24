@@ -23,7 +23,7 @@ export async function getCurrencies() {
     .then(((response) => (response.data.data)));
 }
 
-export function getCountryCurrency(code:string) {
+export function getCountryCurrency(code: string) {
   const currencies = [
     { id: 'USD', country: 'US', index: 1 },
     { id: 'EUR', country: 'EU', index: 2 },

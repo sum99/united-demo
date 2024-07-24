@@ -15,6 +15,7 @@ import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocaliz
 import request from 'gac/src/services/request';
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
+import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
@@ -50,54 +51,44 @@ export default function Header() {
   }, []);
 
   return <Box sx={{ flexGrow: 1 }}>
-    <AppBarStyled position="relative" color={'transparent'}>
-      <Toolbar sx={{ alignItems: 'flex-start' }}>
-        <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'}/></Link>
-        <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
-        <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
-        <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
-        <GButton variant="text" color={'white'} onClick={handleOpenUserMenu}>header.services</GButton>
-        <Menu
-          sx={{ mt: '45px' }}
-          anchorEl={anchorElUser}
-          anchorOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          keepMounted
-          transformOrigin={{
-            vertical: 'top',
-            horizontal: 'right',
-          }}
-          open={Boolean(anchorElUser)}
-          onClose={handleCloseUserMenu}
-        >
-          {services.map((service, index) => (
-            <MenuItem onClick={handleCloseUserMenu} key={index} sx={{ display: 'block' }}>
-                <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }} href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                  {service.title}
-                </Link>
-            </MenuItem>
-          ))}
-        </Menu>
-        <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>header.corporate_signup</GButton>
-        <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
-        <CsLocalization/>
+        <AppBarStyled position="relative" color={'transparent'}>
+            <Toolbar sx={{ alignItems: 'flex-start' }}>
+                <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'}/></Link>
+                <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
+                <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
+                <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
+                <GButton variant="text" color={'white'} onClick={handleOpenUserMenu}>header.services</GButton>
+                <Menu
+                    sx={{ mt: '45px' }}
+                    anchorEl={anchorElUser}
+                    anchorOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    keepMounted
+                    transformOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    open={Boolean(anchorElUser)}
+                    onClose={handleCloseUserMenu}
+                >
+                    {services.map((service, index) => (
+                        <MenuItem onClick={handleCloseUserMenu} key={index} sx={{ display: 'block' }}>
+                            <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }}
+                                  href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
+                                {service.title}
+                            </Link>
+                        </MenuItem>
+                    ))}
+                </Menu>
+                <GButton variant="text" color={'white'} href={'/register'}
+                         target={'_blank'}>header.corporate_signup</GButton>
+                <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
+                <CsLocalization/>
 
-        <Stack sx={{ marginLeft: '5%' }} direction="row">
-          <IconButton sx={{ p: 1 }}>
-            <Image src={UserIcon} alt={'user'}/>
-          </IconButton>
-          <IconButton sx={{ p: 1 }}>
-            <Image src={SearchIcon} alt={'search'}/>
-          </IconButton>
-          <Badge badgeContent={cartCount} color="primary">
-            <IconButton sx={{ p: 1 }} href={'/cart'}>
-              <Image src={CartIcon} alt={'cart'}/>
-            </IconButton>
-          </Badge>
-        </Stack>
-      </Toolbar>
-    </AppBarStyled>
-  </Box>;
+                <AccountMenu/>
+            </Toolbar>
+        </AppBarStyled>
+    </Box>;
 }

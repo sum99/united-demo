@@ -1,16 +1,15 @@
 import { NextResponse } from 'next/server';
 import Redis from 'ioredis';
 
-
 const subscriptionKey = process.env.MS_SUBSCRIPTION_KEY;
 const endpoint = process.env.MS_SUBSCRIPTION_ENDPOINT;
 
-const chunkText = (text:string, maxLength = 5000) => {
+const chunkText = (text: string, maxLength = 5000) => {
   const regex = new RegExp(`.{1,${maxLength}}`, 'g');
   return text.match(regex);
 };
 
-const translateText = async (text:string, targetLanguage:string = 'en') => {
+const translateText = async (text: string, targetLanguage: string = 'en') => {
   if (targetLanguage === 'en') {
     return text;
   }
@@ -22,7 +21,6 @@ const translateText = async (text:string, targetLanguage:string = 'en') => {
       connectTimeout: 2000,
       db: 0, // Specify the database number here
     });
-
 
     const cachedTranslation = await redis.get(cacheKey);
 

@@ -123,8 +123,8 @@ export default function Home() {
                                     size={'large'}
                                     disableElevation
                                     disableRipple>
-                                  {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                     alt={'long-arrow'}/>
+                                    {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                                  alt={'long-arrow'}/>
                                 </GButton>
                             </Box>
                         </Grid>

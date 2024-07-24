@@ -16,7 +16,6 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
 import CurrencySwitcher from 'gac/src/components/elements/CurrencySwitcher';
 import { usePathname, useRouter } from 'next/navigation';
 import { getRate } from '@/services/booking/booking';
@@ -30,8 +29,8 @@ import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 
 interface OrderSummaryProps {
-  journeys: JourneyType[];
-  isValid: boolean;
+    journeys: JourneyType[];
+    isValid: boolean;
 }
 
 const TextField = styled(MuiTextField)(() => ({
@@ -68,10 +67,10 @@ export default function OrderSummary({
   const [currentCurrency, setCurrentCurrency] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [rate, setRate] = useState<{
-    billing: BillingType,
-    currency: CurrencyType,
-    locationTotal: LocationDataType[]
-  } | null>(null);
+        billing: BillingType,
+        currency: CurrencyType,
+        locationTotal: LocationDataType[]
+    } | null>(null);
   const [serviceRates, setServiceRates] = React.useState<any>([]);
   const bookingInstructionRef = useRef(null);
   const router = useRouter();
@@ -188,504 +187,509 @@ export default function OrderSummary({
     borderRadius: '10px',
   }}>
 
-    <BookingInstructions ref={bookingInstructionRef} handleClose={handelClose}/>
-    <CardHeader
-      sx={{ backgroundColor: 'secondary.dark' }}
-      title={
+        <BookingInstructions ref={bookingInstructionRef} handleClose={handelClose}/>
+        <CardHeader
+            sx={{ backgroundColor: 'secondary.dark' }}
+            title={
 
-        <Box
-          sx={{ display: 'flex' }}
-        >
-          <Box sx={{ width: '100%' }}>
-            <CsTypography
-
-              weight={'bold'}
-              size={'mediumLarge'}
-              color={'white.main'}
-              component={'div'}
-            >
-              headings.order_summary
-            </CsTypography>
-          </Box>
-          <CurrencySwitcher onChange={handelCurrencyChange} sx={{ flexShrink: 0 }}/>
-        </Box>
-      }
-    />
-
-    {journeys.map((journey, index) => {
-      const isConnection = journey.stops.arrival.connection;
-      const isLastFlight = index === journeys.length - 1;
-      const nextFlight = isLastFlight ? null : journeys[index + 1];
-      const isPreviousConnection = !!journeys[index - 1]?.stops.arrival.connection;
-
-      if (isConnection && nextFlight) {
-        return (
-          <Box
-            key={index}
-            sx={{
-              background: '#FFFFFF1A',
-              borderRadius: 3,
-              p: 5,
-              pt: 12,
-              m: 5,
-              mb: 0,
-            }}
-          >
-            <Accordion expanded={expanded} onChange={handleChange(!expanded)} sx={{ p: '10px' }}>
-              <AccordionSummary>
-                <Box>
-                  <Grid container>
-                    <Grid md={3} textAlign={'left'}>
-                      <Box textAlign={'left'} display={'inline-block'}>
-                        <CsTypography weight={'bold'} color={'white.main'}>
-                          {journey.flightDetails.departureAirport.iata}
-                        </CsTypography>
-                        <Box/>
-                        <CsTypography size={'tinyText'} color={'white.main'}>
-                          {journey.flightDetails.departureAirport.city}
-                        </CsTypography>
-                      </Box>
-                    </Grid>
-                    <Grid md={6} textAlign={'center'} position={'relative'}>
-                      <PulsingBlob right={20} top={10} color={'white.main'}/>
-                      <Box
-                        borderTop={'dashed 1px #ccc'}
-                        textAlign={'center'}
-                        position={'relative'}
-                        height={'0px'}
-                        mt={3}
-                        mr={5}
-                      >
-                        <FlightIcon
-                          color={'primary'}
-                          sx={{
-                            verticalAlign: 'bottom',
-                            mr: 1,
-                            transform: 'rotate(90deg)',
-                            bottom: '-14px',
-                            position: 'absolute',
-                          }}
-                        />
-                      </Box>
-                      <PulsingBlob left={0} top={10} color={'white.main'}/>
-                      <Box display={'inline-block'} mt={3}>
+                <Box
+                    sx={{ display: 'flex' }}
+                >
+                    <Box sx={{ width: '100%' }}>
                         <CsTypography
-                          weight={'bold'}
-                          color={'primary.main'}
-                          style={{
-                            position: 'absolute',
-                            marginTop: -50,
-                          }}
-                        >
-                          {journey.flight}
-                        </CsTypography>
-                        <CsTypography size={'tinyText'} color={'white.main'}>
-                          {journey.flightDuration}
-                        </CsTypography>
-                      </Box>
-                    </Grid>
-                    <Grid md={3} textAlign={'right'}>
-                      <Box textAlign={'right'} display={'inline-block'}>
-                        <CsTypography weight={'bold'} color={'white.main'}>
-                          {journey.flightDetails.arrivalAirport.iata}
-                        </CsTypography>
-                        <Box/>
-                        <CsTypography size={'tinyText'} color={'white.main'}>
-                          {journey.flightDetails.arrivalAirport.city}
-                        </CsTypography>
-                      </Box>
-                    </Grid>
-                  </Grid>
 
-                  {journey.stops.arrival.connection && journeys[index + 1] && <>
-                    <Box
-                      borderTop={'dotted 2px'}
-                      position={'relative'}
-                      height={'0px'}
-                      my={6}
-                      mb={12}
-                      mx={1}
-                      sx={{ borderTop: '1px #FFFFFF33 dashed' }}
-                    >
-                      <SwapVerticalCircleIcon
-                        fontSize={'small'}
-                        color={'secondary'}
-                        sx={{
-                          verticalAlign: 'bottom',
-                          bottom: '-0.5em',
-                          position: 'absolute',
-                          zIndex: 5,
-                          backgroundColor: 'white.main',
-                          borderRadius: '50%',
-                          cursor: 'pointer',
-                          left: 'calc(50% - 0.5em)',
-                        }}
-                      />
-                    </Box>
-                    <Grid container>
-                      <Grid md={3} textAlign={'left'}>
-                        <Box textAlign={'left'} display={'inline-block'}>
-                          <CsTypography weight={'bold'} color={'white.main'}>
-                            {journeys[index + 1].flightDetails.departureAirport.iata}
-                          </CsTypography>
-                          <Box/>
-                          <CsTypography size={'tinyText'} color={'white.main'}>
-                            {journeys[index + 1].flightDetails.departureAirport.city}
-                          </CsTypography>
-                        </Box>
-                      </Grid>
-                      <Grid md={6} textAlign={'center'} position={'relative'}>
-                        <PulsingBlob right={20} top={10} color={'white.main'}/>
-                        <Box
-                          borderTop={'dashed 1px #ccc'}
-                          textAlign={'center'}
-                          position={'relative'}
-                          height={'0px'}
-                          mt={3}
-                          mr={5}
-                        >
-                          <FlightIcon
-                            color={'primary'}
-                            sx={{
-                              verticalAlign: 'bottom',
-                              mr: 1,
-                              transform: 'rotate(90deg)',
-                              bottom: '-14px',
-                              position: 'absolute',
-                            }}
-                          />
-                        </Box>
-                        <PulsingBlob left={0} top={10} color={'white.main'}/>
-                        <Box display={'inline-block'} mt={3}>
-                          <CsTypography
                             weight={'bold'}
-                            color={'primary.main'}
-                            style={{
-                              position: 'absolute',
-                              marginTop: -50,
-                            }}
-                          >
-                            {journeys[index + 1].flight}
-                          </CsTypography>
-                          <CsTypography size={'tinyText'} color={'white.main'}>
-                            {journeys[index + 1].flightDuration}
-                          </CsTypography>
-                        </Box>
-                      </Grid>
-                      <Grid md={3} textAlign={'right'}>
-                        <Box textAlign={'right'} display={'inline-block'}>
-                          <CsTypography weight={'bold'} color={'white.main'}>
-                            {journeys[index + 1].flightDetails.arrivalAirport.iata}
-                          </CsTypography>
-                          <Box/>
-                          <CsTypography size={'tinyText'} color={'white.main'}>
-                            {journeys[index + 1].flightDetails.arrivalAirport.city}
-                          </CsTypography>
-                        </Box>
-                      </Grid>
-                    </Grid>
-                  </>}
-
-                </Box>
-              </AccordionSummary>
-              <AccordionDetails sx={{ pt: 0 }}>
-                <Box my={7} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
-                <CsTypography color={'white.main'}>
-                  <Box>
-                    <CsTypography weight={'bold'} color={'white.main'}>
-                      Services at {journey.flightDetails.departureAirport.city} (Departure)
-                    </CsTypography>
-                    {(journey.stops.departure.services ?? []).map((service) => (<Grid container my={2}>
-                      <Grid md={6} item>
-                        <CsTypography>{service.service?.serviceName}</CsTypography>
-                      </Grid>
-                      <Grid md={6} item textAlign={'right'}>
-                        <CsTypography color={'primary'} weight={'semiBold'}>
-                          {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                            size={'mediumLarge'}
+                            color={'white.main'}
+                            component={'div'}
+                        >
+                            headings.order_summary
                         </CsTypography>
-                      </Grid>
-                    </Grid>))}
-                    <Box mb={5}/>
-                    <CsTypography weight={'bold'} color={'white.main'}>
-                      Services at {journeys[index + 1].flightDetails.departureAirport.city} (Departure)
-                    </CsTypography>
-                    {(journeys[index + 1].stops.departure.services ?? []).map((service) => (<Grid container my={2}>
-                      <Grid md={6} item>
-                        <CsTypography>{service.service?.serviceName}</CsTypography>
-                      </Grid>
-                      <Grid md={6} item textAlign={'right'}>
-                        <CsTypography color={'primary'} weight={'semiBold'}>
-                          {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.id)}
-                        </CsTypography>
-                      </Grid>
-                    </Grid>))}
-                    <Box mb={5}/>
-                    <CsTypography weight={'bold'} color={'white.main'}>
-                      Services at {journeys[index + 1].flightDetails.arrivalAirport.city} (Arrival)
-                    </CsTypography>
-                    {(journeys[index + 1].stops.arrival.services ?? []).map((service) => (<Grid container my={2}>
-                      <Grid md={6} item>
-                        <CsTypography>{service.service?.serviceName}</CsTypography>
-                      </Grid>
-                      <Grid md={6} item textAlign={'right'}>
-                        <CsTypography color={'primary'} weight={'semiBold'}>
-                          {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.id)}
-                        </CsTypography>
-                      </Grid>
-                    </Grid>))}
-                  </Box>
-                </CsTypography>
-              </AccordionDetails>
-            </Accordion>
-          </Box>
-        );
-      }
-      if (!isPreviousConnection) {
-        return <Box
-          key={index}
-          sx={{
-            background: '#FFFFFF1A',
-            borderRadius: 3,
-            p: 5,
-            pt: 12,
-            m: 5,
-            mb: 0,
-          }}
-        >
-          <Accordion expanded={expanded} onChange={handleChange(!expanded)} sx={{ p: '10px' }}>
-            <AccordionSummary>
-              <Box>
-                <Grid container>
-                  <Grid md={3} textAlign={'left'}>
-                    <Box textAlign={'left'} display={'inline-block'}>
-                      <CsTypography weight={'bold'} color={'white.main'}>
-                        {journey.flightDetails.departureAirport.iata}
-                      </CsTypography>
-                      <Box/>
-                      <CsTypography size={'tinyText'} color={'white.main'}>
-                        {journey.flightDetails.departureAirport.city}
-                      </CsTypography>
                     </Box>
-                  </Grid>
-                  <Grid md={6} textAlign={'center'} position={'relative'}>
-                    <PulsingBlob right={20} top={10} color={'white.main'}/>
+                    <CurrencySwitcher onChange={handelCurrencyChange} sx={{ flexShrink: 0 }}/>
+                </Box>
+            }
+        />
+
+        {journeys.map((journey, index) => {
+          const isConnection = journey.stops.arrival.connection;
+          const isLastFlight = index === journeys.length - 1;
+          const nextFlight = isLastFlight ? null : journeys[index + 1];
+          const isPreviousConnection = !!journeys[index - 1]?.stops.arrival.connection;
+
+          if (isConnection && nextFlight) {
+            return (
                     <Box
-                      borderTop={'dashed 1px #ccc'}
-                      textAlign={'center'}
-                      position={'relative'}
-                      height={'0px'}
-                      mt={3}
-                      mr={5}
-                    >
-                      <FlightIcon
-                        color={'primary'}
+                        key={index}
                         sx={{
-                          verticalAlign: 'bottom',
-                          mr: 1,
-                          transform: 'rotate(90deg)',
-                          bottom: '-14px',
-                          position: 'absolute',
+                          background: '#FFFFFF1A',
+                          borderRadius: 3,
+                          p: 5,
+                          pt: 12,
+                          m: 5,
+                          mb: 0,
                         }}
-                      />
-                    </Box>
-                    <PulsingBlob left={0} top={10} color={'white.main'}/>
-                    <Box display={'inline-block'} mt={3}>
-                      <CsTypography
-                        weight={'bold'}
-                        color={'primary.main'}
-                        style={{
-                          position: 'absolute',
-                          marginTop: -50,
-                        }}
-                      >
-                        {journey.flight}
-                      </CsTypography>
-                      <CsTypography size={'tinyText'} color={'white.main'}>
-                        {journey.flightDuration}
-                      </CsTypography>
-                    </Box>
-                  </Grid>
-                  <Grid md={3} textAlign={'right'}>
-                    <Box textAlign={'right'} display={'inline-block'}>
-                      <CsTypography weight={'bold'} color={'white.main'}>
-                        {journey.flightDetails.arrivalAirport.iata}
-                      </CsTypography>
-                      <Box/>
-                      <CsTypography size={'tinyText'} color={'white.main'}>
-                        {journey.flightDetails.arrivalAirport.city}
-                      </CsTypography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </Box>
-            </AccordionSummary>
-            <AccordionDetails sx={{ pt: 0 }}>
-              <Box my={7} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
-              <CsTypography color={'white.main'}>
-                <Box>
-                  <CsTypography weight={'bold'} color={'white.main'}>
-                    Services at {journey.flightDetails.departureAirport.city}(Departure)
-                  </CsTypography>
-                  {(journey.stops.departure.services ?? []).map((service) => (<Grid container my={2}>
-                    <Grid md={6} item>
-                      <CsTypography>{service.service?.serviceName}</CsTypography>
-                    </Grid>
-                    <Grid md={6} item textAlign={'right'}>
-                      <CsTypography color={'primary'} weight={'semiBold'}>
-                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
-                      </CsTypography>
-                    </Grid>
-                  </Grid>))}
+                    >
+                        <Accordion expanded={expanded} onChange={handleChange(!expanded)} sx={{ p: '10px' }}>
+                            <AccordionSummary>
+                                <Box>
+                                    <Grid container>
+                                        <Grid md={3} textAlign={'left'}>
+                                            <Box textAlign={'left'} display={'inline-block'}>
+                                                <CsTypography weight={'bold'} color={'white.main'}>
+                                                    {journey.flightDetails.departureAirport.iata}
+                                                </CsTypography>
+                                                <Box/>
+                                                <CsTypography size={'tinyText'} color={'white.main'}>
+                                                    {journey.flightDetails.departureAirport.city}
+                                                </CsTypography>
+                                            </Box>
+                                        </Grid>
+                                        <Grid md={6} textAlign={'center'} position={'relative'}>
+                                            <PulsingBlob right={20} top={10} color={'white.main'}/>
+                                            <Box
+                                                borderTop={'dashed 1px #ccc'}
+                                                textAlign={'center'}
+                                                position={'relative'}
+                                                height={'0px'}
+                                                mt={3}
+                                                mr={5}
+                                            >
+                                                <FlightIcon
+                                                    color={'primary'}
+                                                    sx={{
+                                                      verticalAlign: 'bottom',
+                                                      mr: 1,
+                                                      transform: 'rotate(90deg)',
+                                                      bottom: '-14px',
+                                                      position: 'absolute',
+                                                    }}
+                                                />
+                                            </Box>
+                                            <PulsingBlob left={0} top={10} color={'white.main'}/>
+                                            <Box display={'inline-block'} mt={3}>
+                                                <CsTypography
+                                                    weight={'bold'}
+                                                    color={'primary.main'}
+                                                    style={{
+                                                      position: 'absolute',
+                                                      marginTop: -50,
+                                                    }}
+                                                >
+                                                    {journey.flight}
+                                                </CsTypography>
+                                                <CsTypography size={'tinyText'} color={'white.main'}>
+                                                    {journey.flightDuration}
+                                                </CsTypography>
+                                            </Box>
+                                        </Grid>
+                                        <Grid md={3} textAlign={'right'}>
+                                            <Box textAlign={'right'} display={'inline-block'}>
+                                                <CsTypography weight={'bold'} color={'white.main'}>
+                                                    {journey.flightDetails.arrivalAirport.iata}
+                                                </CsTypography>
+                                                <Box/>
+                                                <CsTypography size={'tinyText'} color={'white.main'}>
+                                                    {journey.flightDetails.arrivalAirport.city}
+                                                </CsTypography>
+                                            </Box>
+                                        </Grid>
+                                    </Grid>
 
-                  <Box mb={5}/>
-                  <CsTypography weight={'bold'} color={'white.main'}>
-                    Services at {journey.flightDetails.arrivalAirport.city} (Arrival)
-                  </CsTypography>
-                  {(journey.stops.arrival.services ?? []).map((service) => (<Grid container my={2}>
-                    <Grid md={6} item>
-                      <CsTypography>{service.service?.serviceName}</CsTypography>
-                    </Grid>
-                    <Grid md={6} item textAlign={'right'}>
-                      <CsTypography color={'primary'} weight={'semiBold'}>
-                        {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.id)}
-                      </CsTypography>
-                    </Grid>
-                  </Grid>))}
-                </Box>
-              </CsTypography>
-            </AccordionDetails>
-          </Accordion>
-        </Box>;
-      }
-      return null;
-    })}
+                                    {journey.stops.arrival.connection && journeys[index + 1] && <>
+                                        <Box
+                                            borderTop={'dotted 2px'}
+                                            position={'relative'}
+                                            height={'0px'}
+                                            my={6}
+                                            mb={12}
+                                            mx={1}
+                                            sx={{ borderTop: '1px #FFFFFF33 dashed' }}
+                                        >
+                                            <SwapVerticalCircleIcon
+                                                fontSize={'small'}
+                                                color={'secondary'}
+                                                sx={{
+                                                  verticalAlign: 'bottom',
+                                                  bottom: '-0.5em',
+                                                  position: 'absolute',
+                                                  zIndex: 5,
+                                                  backgroundColor: 'white.main',
+                                                  borderRadius: '50%',
+                                                  cursor: 'pointer',
+                                                  left: 'calc(50% - 0.5em)',
+                                                }}
+                                            />
+                                        </Box>
+                                        <Grid container>
+                                            <Grid md={3} textAlign={'left'}>
+                                                <Box textAlign={'left'} display={'inline-block'}>
+                                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                                        {journeys[index + 1].flightDetails.departureAirport.iata}
+                                                    </CsTypography>
+                                                    <Box/>
+                                                    <CsTypography size={'tinyText'} color={'white.main'}>
+                                                        {journeys[index + 1].flightDetails.departureAirport.city}
+                                                    </CsTypography>
+                                                </Box>
+                                            </Grid>
+                                            <Grid md={6} textAlign={'center'} position={'relative'}>
+                                                <PulsingBlob right={20} top={10} color={'white.main'}/>
+                                                <Box
+                                                    borderTop={'dashed 1px #ccc'}
+                                                    textAlign={'center'}
+                                                    position={'relative'}
+                                                    height={'0px'}
+                                                    mt={3}
+                                                    mr={5}
+                                                >
+                                                    <FlightIcon
+                                                        color={'primary'}
+                                                        sx={{
+                                                          verticalAlign: 'bottom',
+                                                          mr: 1,
+                                                          transform: 'rotate(90deg)',
+                                                          bottom: '-14px',
+                                                          position: 'absolute',
+                                                        }}
+                                                    />
+                                                </Box>
+                                                <PulsingBlob left={0} top={10} color={'white.main'}/>
+                                                <Box display={'inline-block'} mt={3}>
+                                                    <CsTypography
+                                                        weight={'bold'}
+                                                        color={'primary.main'}
+                                                        style={{
+                                                          position: 'absolute',
+                                                          marginTop: -50,
+                                                        }}
+                                                    >
+                                                        {journeys[index + 1].flight}
+                                                    </CsTypography>
+                                                    <CsTypography size={'tinyText'} color={'white.main'}>
+                                                        {journeys[index + 1].flightDuration}
+                                                    </CsTypography>
+                                                </Box>
+                                            </Grid>
+                                            <Grid md={3} textAlign={'right'}>
+                                                <Box textAlign={'right'} display={'inline-block'}>
+                                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                                        {journeys[index + 1].flightDetails.arrivalAirport.iata}
+                                                    </CsTypography>
+                                                    <Box/>
+                                                    <CsTypography size={'tinyText'} color={'white.main'}>
+                                                        {journeys[index + 1].flightDetails.arrivalAirport.city}
+                                                    </CsTypography>
+                                                </Box>
+                                            </Grid>
+                                        </Grid>
+                                    </>}
 
-    <CardContent>
-      <Box
-        sx={{
-          p: 5,
-          mx: 2,
-          pb: 0,
-          color: 'white.main',
-        }}
-      >
-        <CsTypography weight={'bold'} color={'white.main'}>
-          billing.fare_summary
-        </CsTypography>
-        {rate?.locationTotal.map((item, index) => {
-          if (!journeys[index]) {
-            return null;
+                                </Box>
+                            </AccordionSummary>
+                            <AccordionDetails sx={{ pt: 0 }}>
+                                <Box my={7} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
+                                <CsTypography color={'white.main'}>
+                                    <Box>
+                                        <CsTypography weight={'bold'} color={'white.main'}>
+                                            Services at {journey.flightDetails.departureAirport.city} (Departure)
+                                        </CsTypography>
+                                        {(journey.stops.departure.services ?? []).map((service) => (
+                                            <Grid container my={2}>
+                                                <Grid md={6} item>
+                                                    <CsTypography>{service.service?.serviceName}</CsTypography>
+                                                </Grid>
+                                                <Grid md={6} item textAlign={'right'}>
+                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                                    </CsTypography>
+                                                </Grid>
+                                            </Grid>))}
+                                        <Box mb={5}/>
+                                        <CsTypography weight={'bold'} color={'white.main'}>
+                                            Services
+                                            at {journeys[index + 1].flightDetails.departureAirport.city} (Departure)
+                                        </CsTypography>
+                                        {(journeys[index + 1].stops.departure.services ?? []).map((service) => (
+                                            <Grid container my={2}>
+                                                <Grid md={6} item>
+                                                    <CsTypography>{service.service?.serviceName}</CsTypography>
+                                                </Grid>
+                                                <Grid md={6} item textAlign={'right'}>
+                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                        {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.id)}
+                                                    </CsTypography>
+                                                </Grid>
+                                            </Grid>))}
+                                        <Box mb={5}/>
+                                        <CsTypography weight={'bold'} color={'white.main'}>
+                                            Services
+                                            at {journeys[index + 1].flightDetails.arrivalAirport.city} (Arrival)
+                                        </CsTypography>
+                                        {(journeys[index + 1].stops.arrival.services ?? []).map((service) => (
+                                            <Grid container my={2}>
+                                                <Grid md={6} item>
+                                                    <CsTypography>{service.service?.serviceName}</CsTypography>
+                                                </Grid>
+                                                <Grid md={6} item textAlign={'right'}>
+                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                        {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.id)}
+                                                    </CsTypography>
+                                                </Grid>
+                                            </Grid>))}
+                                    </Box>
+                                </CsTypography>
+                            </AccordionDetails>
+                        </Accordion>
+                    </Box>
+            );
           }
+          if (!isPreviousConnection) {
+            return <Box
+                    key={index}
+                    sx={{
+                      background: '#FFFFFF1A',
+                      borderRadius: 3,
+                      p: 5,
+                      pt: 12,
+                      m: 5,
+                      mb: 0,
+                    }}
+                >
+                    <Accordion expanded={expanded} onChange={handleChange(!expanded)} sx={{ p: '10px' }}>
+                        <AccordionSummary>
+                            <Box>
+                                <Grid container>
+                                    <Grid md={3} textAlign={'left'}>
+                                        <Box textAlign={'left'} display={'inline-block'}>
+                                            <CsTypography weight={'bold'} color={'white.main'}>
+                                                {journey.flightDetails.departureAirport.iata}
+                                            </CsTypography>
+                                            <Box/>
+                                            <CsTypography size={'tinyText'} color={'white.main'}>
+                                                {journey.flightDetails.departureAirport.city}
+                                            </CsTypography>
+                                        </Box>
+                                    </Grid>
+                                    <Grid md={6} textAlign={'center'} position={'relative'}>
+                                        <PulsingBlob right={20} top={10} color={'white.main'}/>
+                                        <Box
+                                            borderTop={'dashed 1px #ccc'}
+                                            textAlign={'center'}
+                                            position={'relative'}
+                                            height={'0px'}
+                                            mt={3}
+                                            mr={5}
+                                        >
+                                            <FlightIcon
+                                                color={'primary'}
+                                                sx={{
+                                                  verticalAlign: 'bottom',
+                                                  mr: 1,
+                                                  transform: 'rotate(90deg)',
+                                                  bottom: '-14px',
+                                                  position: 'absolute',
+                                                }}
+                                            />
+                                        </Box>
+                                        <PulsingBlob left={0} top={10} color={'white.main'}/>
+                                        <Box display={'inline-block'} mt={3}>
+                                            <CsTypography
+                                                weight={'bold'}
+                                                color={'primary.main'}
+                                                style={{
+                                                  position: 'absolute',
+                                                  marginTop: -50,
+                                                }}
+                                            >
+                                                {journey.flight}
+                                            </CsTypography>
+                                            <CsTypography size={'tinyText'} color={'white.main'}>
+                                                {journey.flightDuration}
+                                            </CsTypography>
+                                        </Box>
+                                    </Grid>
+                                    <Grid md={3} textAlign={'right'}>
+                                        <Box textAlign={'right'} display={'inline-block'}>
+                                            <CsTypography weight={'bold'} color={'white.main'}>
+                                                {journey.flightDetails.arrivalAirport.iata}
+                                            </CsTypography>
+                                            <Box/>
+                                            <CsTypography size={'tinyText'} color={'white.main'}>
+                                                {journey.flightDetails.arrivalAirport.city}
+                                            </CsTypography>
+                                        </Box>
+                                    </Grid>
+                                </Grid>
+                            </Box>
+                        </AccordionSummary>
+                        <AccordionDetails sx={{ pt: 0 }}>
+                            <Box my={7} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
+                            <CsTypography color={'white.main'}>
+                                <Box>
+                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                        Services at {journey.flightDetails.departureAirport.city}(Departure)
+                                    </CsTypography>
+                                    {(journey.stops.departure.services ?? []).map((service) => (<Grid container my={2}>
+                                        <Grid md={6} item>
+                                            <CsTypography>{service.service?.serviceName}</CsTypography>
+                                        </Grid>
+                                        <Grid md={6} item textAlign={'right'}>
+                                            <CsTypography color={'primary'} weight={'semiBold'}>
+                                                {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                            </CsTypography>
+                                        </Grid>
+                                    </Grid>))}
 
-          return (<Grid container my={2}>
-            <Grid md={6} item>
-              <CsTypography>
-                {journeys[index].flightDetails.departureAirport.iata} - {journeys[index].flightDetails.arrivalAirport.iata}
-              </CsTypography>
-            </Grid>
-            <Grid md={6} item textAlign={'right'}>
-              <CsTypography
-                color={'white.main'}>
-                <NumericFormat
-                  value={item.departure.value + item.arrival.value}
-                  displayType="text"
-                  thousandSeparator
-                  decimalScale={2}
-                  prefix={rate?.currency.symbol}
-                  suffix={` ${rate?.currency.code}`}
-                />
-              </CsTypography>
-            </Grid>
-          </Grid>);
+                                    <Box mb={5}/>
+                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                        Services at {journey.flightDetails.arrivalAirport.city} (Arrival)
+                                    </CsTypography>
+                                    {(journey.stops.arrival.services ?? []).map((service) => (<Grid container my={2}>
+                                        <Grid md={6} item>
+                                            <CsTypography>{service.service?.serviceName}</CsTypography>
+                                        </Grid>
+                                        <Grid md={6} item textAlign={'right'}>
+                                            <CsTypography color={'primary'} weight={'semiBold'}>
+                                                {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.id)}
+                                            </CsTypography>
+                                        </Grid>
+                                    </Grid>))}
+                                </Box>
+                            </CsTypography>
+                        </AccordionDetails>
+                    </Accordion>
+                </Box>;
+          }
+          return null;
         })}
-        <Box mb={5}/>
-        <Grid container my={2}>
-          <Grid md={6} item>
-            <CsTypography>
-              billing.ad_hour_charge
-            </CsTypography>
-          </Grid>
-          <Grid md={6} item textAlign={'right'}>
-            <CsTypography
-              color={'white.main'}>
-              <NumericFormat
-                value={rate?.billing.addHrsCharge}
-                displayType="text"
-                thousandSeparator
-                decimalScale={2}
-                prefix={rate?.currency.symbol}
-                suffix={` ${rate?.currency.code}`}
-              />
-            </CsTypography>
-          </Grid>
-        </Grid>
-        <Grid container my={2}>
-          <Grid md={6} item>
-            <CsTypography>
-              billing.surcharge
-            </CsTypography>
-          </Grid>
-          <Grid md={6} item textAlign={'right'}>
-            <CsTypography
-              color={'white.main'}>
-              <NumericFormat
-                value={rate?.billing.surcharge}
-                displayType="text"
-                thousandSeparator
-                decimalScale={2}
-                prefix={rate?.currency.symbol}
-                suffix={` ${rate?.currency.code}`}
-              />
-            </CsTypography>
-          </Grid>
-        </Grid>
-        <Box mb={5}/>
 
-        <Grid container mt={2} mb={7}>
-          <Grid md={6} item>
-            <CsTypography weight={'bold'}>billing.total</CsTypography>
-          </Grid>
-          <Grid md={6} item textAlign={'right'}>
-            <CsTypography weight={'bold'} color={'white.main'}>
-              <NumericFormat
-                value={rate?.billing.grandTotal}
-                displayType="text"
-                thousandSeparator
-                decimalScale={2}
-                prefix={rate?.currency.symbol}
-                suffix={` ${rate?.currency.code}`}
-              />
-            </CsTypography>
-          </Grid>
-        </Grid>
+        <CardContent>
+            <Box
+                sx={{
+                  p: 5,
+                  mx: 2,
+                  pb: 0,
+                  color: 'white.main',
+                }}
+            >
+                <CsTypography weight={'bold'} color={'white.main'}>
+                    billing.fare_summary
+                </CsTypography>
+                {rate?.locationTotal.map((item, index) => {
+                  if (!journeys[index]) {
+                    return null;
+                  }
 
-        <Grid container mt={2} mb={7} spacing={3}>
-          <Grid md={8} item>
-            <TextField
-              placeholder={translate('placeholders.promo')}
-              fullWidth
-              size={'medium'}
-              sx={{ color: 'white.main' }}
-            />
-          </Grid>
-          <Grid md={4} item>
-            <GButton fullWidth>
-              <CsTypography weight={'semiBold'} color={'white.main'}>
-                buttons.apply
-              </CsTypography>
-            </GButton>
-          </Grid>
-        </Grid>
-        <GButton
-          fullWidth
-          onClick={handleCheckout}
-          disabled={!isValid || loading || +(rate?.billing.grandTotal ?? 0) < 1}
-        >
-          <CsTypography weight={'semiBold'} color={'white.main'}>
-            buttons.checkout
-          </CsTypography>
-        </GButton>
-      </Box>
-    </CardContent>
-  </Card>;
+                  return (<Grid container my={2}>
+                        <Grid md={6} item>
+                            <CsTypography>
+                                {journeys[index].flightDetails.departureAirport.iata} - {journeys[index].flightDetails.arrivalAirport.iata}
+                            </CsTypography>
+                        </Grid>
+                        <Grid md={6} item textAlign={'right'}>
+                            <CsTypography
+                                color={'white.main'}>
+                                <NumericFormat
+                                    value={item.departure.value + item.arrival.value}
+                                    displayType="text"
+                                    thousandSeparator
+                                    decimalScale={2}
+                                    prefix={rate?.currency.symbol}
+                                    suffix={` ${rate?.currency.code}`}
+                                />
+                            </CsTypography>
+                        </Grid>
+                    </Grid>);
+                })}
+                <Box mb={5}/>
+                <Grid container my={2}>
+                    <Grid md={6} item>
+                        <CsTypography>
+                            billing.ad_hour_charge
+                        </CsTypography>
+                    </Grid>
+                    <Grid md={6} item textAlign={'right'}>
+                        <CsTypography
+                            color={'white.main'}>
+                            <NumericFormat
+                                value={rate?.billing.addHrsCharge}
+                                displayType="text"
+                                thousandSeparator
+                                decimalScale={2}
+                                prefix={rate?.currency.symbol}
+                                suffix={` ${rate?.currency.code}`}
+                            />
+                        </CsTypography>
+                    </Grid>
+                </Grid>
+                <Grid container my={2}>
+                    <Grid md={6} item>
+                        <CsTypography>
+                            billing.surcharge
+                        </CsTypography>
+                    </Grid>
+                    <Grid md={6} item textAlign={'right'}>
+                        <CsTypography
+                            color={'white.main'}>
+                            <NumericFormat
+                                value={rate?.billing.surcharge}
+                                displayType="text"
+                                thousandSeparator
+                                decimalScale={2}
+                                prefix={rate?.currency.symbol}
+                                suffix={` ${rate?.currency.code}`}
+                            />
+                        </CsTypography>
+                    </Grid>
+                </Grid>
+                <Box mb={5}/>
+
+                <Grid container mt={2} mb={7}>
+                    <Grid md={6} item>
+                        <CsTypography weight={'bold'}>billing.total</CsTypography>
+                    </Grid>
+                    <Grid md={6} item textAlign={'right'}>
+                        <CsTypography weight={'bold'} color={'white.main'}>
+                            <NumericFormat
+                                value={rate?.billing.grandTotal}
+                                displayType="text"
+                                thousandSeparator
+                                decimalScale={2}
+                                prefix={rate?.currency.symbol}
+                                suffix={` ${rate?.currency.code}`}
+                            />
+                        </CsTypography>
+                    </Grid>
+                </Grid>
+
+                <Grid container mt={2} mb={7} spacing={3}>
+                    <Grid md={8} item>
+                        <TextField
+                            placeholder={translate('placeholders.promo')}
+                            fullWidth
+                            size={'medium'}
+                            sx={{ color: 'white.main' }}
+                        />
+                    </Grid>
+                    <Grid md={4} item>
+                        <GButton fullWidth>
+                            <CsTypography weight={'semiBold'} color={'white.main'}>
+                                buttons.apply
+                            </CsTypography>
+                        </GButton>
+                    </Grid>
+                </Grid>
+                <GButton
+                    fullWidth
+                    onClick={handleCheckout}
+                    disabled={!isValid || loading || +(rate?.billing.grandTotal ?? 0) < 1}
+                >
+                    <CsTypography weight={'semiBold'} color={'white.main'}>
+                        buttons.checkout
+                    </CsTypography>
+                </GButton>
+            </Box>
+        </CardContent>
+    </Card>;
 }

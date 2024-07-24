@@ -16,10 +16,10 @@ const SvgComponent = () => (
               width: '100%',
               textAlign: 'center',
             }}>
-            <Image src={'/mini-logo.png'} width={100} height={100} alt={''} />
-            <Box />
+            <Image src={'/mini-logo.png'} width={100} height={100} alt={''}/>
+            <Box/>
             <Box sx={{ width: '20%', display: 'inline-block', marginTop: '30px' }}>
-                <LinearProgress />
+                <LinearProgress/>
             </Box>
         </div>
     </>

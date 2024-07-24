@@ -34,7 +34,8 @@ export default function Page() {
                   width: '100%',
                 }}>
                     <Header/>
-                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'} component={'div'}>
+                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                                  component={'div'}>
                         RESET PASSWORD
                     </CsTypography>
                 </Box>
@@ -43,10 +44,11 @@ export default function Page() {
               padding: '6% 10% 0 10%',
               position: 'relative',
             }}>
-                <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>Reset Password Here</CsTypography>
+                <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>Reset Password
+                    Here</CsTypography>
                 <Box mb={5}/>
                 <CsTypography>Welcome back to your account</CsTypography>
-                <Reset />
+                <Reset/>
             </Box>
             <Footer mt={30}/>
         </>

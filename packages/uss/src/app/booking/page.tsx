@@ -33,7 +33,7 @@ export default function Page() {
         if (data.journeys[0].stopType !== 'connection') {
           newJourneys = [data.journeys[0]];
         }
-        newJourneys = newJourneys.map((currentNewJourney:JourneyType) => {
+        newJourneys = newJourneys.map((currentNewJourney: JourneyType) => {
           // eslint-disable-next-line no-param-reassign
           currentNewJourney.ref = generateUniqueId();
           return currentNewJourney;
@@ -63,10 +63,11 @@ export default function Page() {
   }, [watch]);
 
   return (
-    <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(() => {})}>
-        <BookingForm handleSubmit={onSubmit}/>
-      </form>
-    </FormProvider>
+        <FormProvider {...methods}>
+            <form onSubmit={methods.handleSubmit(() => {
+            })}>
+                <BookingForm handleSubmit={onSubmit}/>
+            </form>
+        </FormProvider>
   );
 }

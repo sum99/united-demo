@@ -31,27 +31,27 @@ function AuthProvider({ children }: Props) {
   }, []);
 
   /* const { status } = useSession();
-    const pathname = usePathname();
-    const router = useRouter();
+      const pathname = usePathname();
+      const router = useRouter();
 
-    const authenticatedNeed = onlyAuth.some((path: string) => pathname.startsWith(path));
-    const unauthenticatedNeed = onlyPublic.some((path: string) => pathname.startsWith(path));
+      const authenticatedNeed = onlyAuth.some((path: string) => pathname.startsWith(path));
+      const unauthenticatedNeed = onlyPublic.some((path: string) => pathname.startsWith(path));
 
-    if (status === 'loading') {
-      return (<FullLoader loading/>);
-    }
+      if (status === 'loading') {
+        return (<FullLoader loading/>);
+      }
 
-    if (authenticatedNeed && status === 'unauthenticated') {
-      // router.replace('/login');
-      // return <></>;
-    }
+      if (authenticatedNeed && status === 'unauthenticated') {
+        // router.replace('/login');
+        // return <></>;
+      }
 
-    if (unauthenticatedNeed && status === 'authenticated') {
-      router.replace(defaultAuthPath);
-      // return <></>;
-    } */
+      if (unauthenticatedNeed && status === 'authenticated') {
+        router.replace(defaultAuthPath);
+        // return <></>;
+      } */
   if (loading) {
-    return (<FullLoader />);
+    return (<FullLoader/>);
   }
   return <>{children}</>;
 }

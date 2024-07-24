@@ -8,7 +8,7 @@ import request from 'gac/src/services/request';
 import { useRouter } from 'next/navigation';
 
 export default function Checkout({ bookingId }) {
-  const [booking, setBooking] = useState<number|null>(null);
+  const [booking, setBooking] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -38,19 +38,19 @@ export default function Checkout({ bookingId }) {
   }
 
   return <>
-    <Box p={4}>sss
-      {booking.company?.roles?.includes('customer') && booking.company?.paymentType
-        ? <CsTypography component="div" align="center">
-            <GButton
-                disabled={loading}
-                color="primary"
-                variant="contained"
-                onClick={confirmInvoiceBooking}
-            >
-              Confirm the Booking
-            </GButton>
-          </CsTypography>
-        : <SplitForm bookerId={bookingId}/>}
-    </Box>
-  </>;
+        <Box p={4}>
+            {booking.company?.roles?.includes('customer') && booking.company?.paymentType
+              ? <CsTypography component="div" align="center">
+                    <GButton
+                        disabled={loading}
+                        color="primary"
+                        variant="contained"
+                        onClick={confirmInvoiceBooking}
+                    >
+                        Confirm the Booking
+                    </GButton>
+                </CsTypography>
+              : <SplitForm bookerId={bookingId}/>}
+        </Box>
+    </>;
 }

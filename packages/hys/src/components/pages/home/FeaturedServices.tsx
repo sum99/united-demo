@@ -40,117 +40,119 @@ export default function FeaturedServices(props: BoxOwnProps) {
   const swiperRef = useRef(null);
 
   return (
-    <Box
-      sx={{
-        height: '590px',
-        backgroundBlendMode: 'overlay',
-        backgroundSize: 'cover',
-        position: 'relative',
-        width: '100%',
-        backgroundImage: 'url("/sample/featured-bg.png")',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(112, 197, 188, 0.8)',
-        },
-      }}
-      {...props}
-    >
-      <Box sx={{
-        padding: '6% 10% 0 10%',
-        position: 'relative',
-      }}>
-        <Grid container mb={7}>
-          <Grid item md={10}>
-            <GAnimatedHeader>
-              <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>
-                home.featured_services
-              </CsTypography>
-              <Box mb={2}/>
-              <CsTypography component={'div'} size={'regular'} color={'secondary.main'}>
-                <FlightIcon
-                  sx={{
-                    verticalAlign: 'bottom',
-                    mx: 3,
-                    transform: 'rotate(40deg)',
-                    color: 'secondary.main',
-                  }}
-                />
-                ----------
-              </CsTypography>
-            </GAnimatedHeader>
-          </Grid>
-          <Grid item md={2} textAlign={'right'}>
-            <Stack direction={'row-reverse'} spacing={4}>
-              <Box>
-                <GButton sx={{ width: '3rem' }} color={'secondary'} onClick={() => swiperRef.current?.slideNext()}>
-                  <ArrowForwardIcon color={'white'}/>
-                </GButton>
-              </Box>
-              <Box>
-                <GButton sx={{ width: '3rem' }} color={'secondary'} onClick={() => swiperRef.current?.slidePrev()}>
-                  <ArrowBackIcon color={'white'}/>
-                </GButton>
-              </Box>
-            </Stack>
-          </Grid>
-        </Grid>
-        <Swiper
-          onBeforeInit={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          modules={[Autoplay, Pagination, Navigation]}
-          pagination={{ clickable: true }}
-          slidesPerView={4}
-          spaceBetween={30}
-          autoplay={{
-            delay: 2000,
-            pauseOnMouseEnter: true,
-            disableOnInteraction: false,
-          }}
-          loop
+        <Box
+            sx={{
+              height: '590px',
+              backgroundBlendMode: 'overlay',
+              backgroundSize: 'cover',
+              position: 'relative',
+              width: '100%',
+              backgroundImage: 'url("/sample/featured-bg.png")',
+              '&::before': {
+                content: '""',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                backgroundColor: 'rgba(112, 197, 188, 0.8)',
+              },
+            }}
+            {...props}
         >
-          {featuredServices.map((service, index) => (
-            <SwiperSlide key={index}>
-              <ReviewCard variant={'outlined'}>
-                <CardMedia sx={{ height: 'inherit' }} image={service.imageUrl} title={service.title}/>
-                <CardContent
-                  sx={{
-                    position: 'absolute',
-                    bottom: 0,
-                    backgroundColor: 'white.main',
-                    p: '0!important',
-                    mx: 5,
-                    borderTopRightRadius: '10px',
-                    borderTopLeftRadius: '10px',
-                    width: 'fill-available',
-                    textAlign: 'center',
-                  }}
+            <Box sx={{
+              padding: '6% 10% 0 10%',
+              position: 'relative',
+            }}>
+                <Grid container mb={7}>
+                    <Grid item md={10}>
+                        <GAnimatedHeader>
+                            <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>
+                                home.featured_services
+                            </CsTypography>
+                            <Box mb={2}/>
+                            <CsTypography component={'div'} size={'regular'} color={'secondary.main'}>
+                                <FlightIcon
+                                    sx={{
+                                      verticalAlign: 'bottom',
+                                      mx: 3,
+                                      transform: 'rotate(40deg)',
+                                      color: 'secondary.main',
+                                    }}
+                                />
+                                ----------
+                            </CsTypography>
+                        </GAnimatedHeader>
+                    </Grid>
+                    <Grid item md={2} textAlign={'right'}>
+                        <Stack direction={'row-reverse'} spacing={4}>
+                            <Box>
+                                <GButton sx={{ width: '3rem' }} color={'secondary'}
+                                         onClick={() => swiperRef.current?.slideNext()}>
+                                    <ArrowForwardIcon color={'white'}/>
+                                </GButton>
+                            </Box>
+                            <Box>
+                                <GButton sx={{ width: '3rem' }} color={'secondary'}
+                                         onClick={() => swiperRef.current?.slidePrev()}>
+                                    <ArrowBackIcon color={'white'}/>
+                                </GButton>
+                            </Box>
+                        </Stack>
+                    </Grid>
+                </Grid>
+                <Swiper
+                    onBeforeInit={(swiper) => {
+                      swiperRef.current = swiper;
+                    }}
+                    modules={[Autoplay, Pagination, Navigation]}
+                    pagination={{ clickable: true }}
+                    slidesPerView={4}
+                    spaceBetween={30}
+                    autoplay={{
+                      delay: 2000,
+                      pauseOnMouseEnter: true,
+                      disableOnInteraction: false,
+                    }}
+                    loop
                 >
-                  <CsTypography size={'small'} weight={'bold'}>
-                    {service.title}
-                  </CsTypography><br/>
-                  <GButton
-                    href={`/services/${service.title?.toLowerCase()
-                      .replace(/ /g, '_')}`}
-                    variant={'text'}
-                    size={'large'}
-                    disableElevation
-                    disableRipple
-                    sx={{ display: 'none' }}>
-                    {translate('buttons.explore')}<Box component={'span'} mr={3}/>
-                    <Image src={LongArrow} alt={'long-arrow'}/>
-                  </GButton>
-                </CardContent>
-              </ReviewCard>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </Box>
-    </Box>
+                    {featuredServices.map((service, index) => (
+                        <SwiperSlide key={index}>
+                            <ReviewCard variant={'outlined'}>
+                                <CardMedia sx={{ height: 'inherit' }} image={service.imageUrl} title={service.title}/>
+                                <CardContent
+                                    sx={{
+                                      position: 'absolute',
+                                      bottom: 0,
+                                      backgroundColor: 'white.main',
+                                      p: '0!important',
+                                      mx: 5,
+                                      borderTopRightRadius: '10px',
+                                      borderTopLeftRadius: '10px',
+                                      width: 'fill-available',
+                                      textAlign: 'center',
+                                    }}
+                                >
+                                    <CsTypography size={'small'} weight={'bold'}>
+                                        {service.title}
+                                    </CsTypography><br/>
+                                    <GButton
+                                        href={`/services/${service.title?.toLowerCase()
+                                          .replace(/ /g, '_')}`}
+                                        variant={'text'}
+                                        size={'large'}
+                                        disableElevation
+                                        disableRipple
+                                        sx={{ display: 'none' }}>
+                                        {translate('buttons.explore')}<Box component={'span'} mr={3}/>
+                                        <Image src={LongArrow} alt={'long-arrow'}/>
+                                    </GButton>
+                                </CardContent>
+                            </ReviewCard>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            </Box>
+        </Box>
   );
 }

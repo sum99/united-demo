@@ -67,7 +67,7 @@ export default function Header() {
                 </Menu>
                 <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
                 <CsLocalization/>
-                <AccountMenu />
+                <AccountMenu/>
 
             </Toolbar>
         </AppBarStyled>

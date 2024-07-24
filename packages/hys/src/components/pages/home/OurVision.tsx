@@ -71,75 +71,75 @@ const container: Variants = {
 };
 export default function OurVision(props: BoxOwnProps) {
   return (
-    <Box mt={20} {...props}>
-      <Grid container spacing={5}>
-        <Grid item md={4}>
+        <Box mt={20} {...props}>
+            <Grid container spacing={5}>
+                <Grid item md={4}>
 
-          <GAnimatedHeader>
-            <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>
-              home.vision.headline
-            </CsTypography>
-            <Box mb={2}/>
+                    <GAnimatedHeader>
+                        <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>
+                            home.vision.headline
+                        </CsTypography>
+                        <Box mb={2}/>
 
-            <CsTypography weight={'bold'} color={'secondary'}>
-              home.vision.description
-            </CsTypography>
-            <Box mb={2}/>
-            <CsTypography component={'div'} size={'regular'} color={'secondary.main'}>
-              <FlightIcon
-                sx={{
-                  verticalAlign: 'bottom',
-                  mx: 3,
-                  transform: 'rotate(40deg)',
-                  color: 'secondary.main',
-                }}
-              />
-              ----------
-            </CsTypography>
-          </GAnimatedHeader>
-          <Box mb={2}/>
-          <CsTypography lineHeight={'30px'}>
-            home.vision.details
-          </CsTypography>
-          <Box mb={4}/>
-          <GButton
-            noHover
-            size={'large'}
-            disableElevation
-            disableRipple>
-            {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                            alt={'long-arrow'}/>
-          </GButton>
-        </Grid>
-        <Grid item md={8}>
-          <Grid container>
-            {items.map((item, index) => (
-              <Grid key={index} md={6} sm={12} item>
-                <motion.div
-                  initial="offscreen"
-                  whileInView="onscreen"
-                  variants={container}
-                  custom={index}
-                  style={{ marginBottom: '30px' }}
-                  viewport={{ once: true }}
-                >
-                  <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
-                    <CardContent>
-                      <CsTypography color={'secondary.main'}>{item.icon}</CsTypography>
-                      <Box mb={4}/>
-                      <CsTypography color={'secondary.main'} weight={'bold'} size={'smaller'}>
-                        {item.title}
-                      </CsTypography>
-                      <Box mb={4}/>
-                      <CsTypography lineHeight={'30px'}>{item.description}</CsTypography>
-                    </CardContent>
-                  </ReviewCard>
-                </motion.div>
-              </Grid>
-            ))}
-          </Grid>
-        </Grid>
-      </Grid>
-    </Box>
+                        <CsTypography weight={'bold'} color={'secondary'}>
+                            home.vision.description
+                        </CsTypography>
+                        <Box mb={2}/>
+                        <CsTypography component={'div'} size={'regular'} color={'secondary.main'}>
+                            <FlightIcon
+                                sx={{
+                                  verticalAlign: 'bottom',
+                                  mx: 3,
+                                  transform: 'rotate(40deg)',
+                                  color: 'secondary.main',
+                                }}
+                            />
+                            ----------
+                        </CsTypography>
+                    </GAnimatedHeader>
+                    <Box mb={2}/>
+                    <CsTypography lineHeight={'30px'}>
+                        home.vision.details
+                    </CsTypography>
+                    <Box mb={4}/>
+                    <GButton
+                        noHover
+                        size={'large'}
+                        disableElevation
+                        disableRipple>
+                        {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                        alt={'long-arrow'}/>
+                    </GButton>
+                </Grid>
+                <Grid item md={8}>
+                    <Grid container>
+                        {items.map((item, index) => (
+                            <Grid key={index} md={6} sm={12} item>
+                                <motion.div
+                                    initial="offscreen"
+                                    whileInView="onscreen"
+                                    variants={container}
+                                    custom={index}
+                                    style={{ marginBottom: '30px' }}
+                                    viewport={{ once: true }}
+                                >
+                                    <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
+                                        <CardContent>
+                                            <CsTypography color={'secondary.main'}>{item.icon}</CsTypography>
+                                            <Box mb={4}/>
+                                            <CsTypography color={'secondary.main'} weight={'bold'} size={'smaller'}>
+                                                {item.title}
+                                            </CsTypography>
+                                            <Box mb={4}/>
+                                            <CsTypography lineHeight={'30px'}>{item.description}</CsTypography>
+                                        </CardContent>
+                                    </ReviewCard>
+                                </motion.div>
+                            </Grid>
+                        ))}
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Box>
   );
 }

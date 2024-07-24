@@ -64,11 +64,11 @@ export default function Partners(props: BoxOwnProps) {
             >
                 <Box sx={{ padding: '150px 20%', position: 'relative' }}>
                     <CsTypography size={'medium'} weight={'bold'} color={'primary'}>
-                       home.vision.cta
+                        home.vision.cta
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography size={'large'} weight={'bold'} color={'white.main'}>
-                      home.vision.offer
+                        home.vision.offer
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography component={'div'} color={'primary'} size={'regular'}>
@@ -84,8 +84,8 @@ export default function Partners(props: BoxOwnProps) {
                         size={'large'}
                         disableElevation
                         disableRipple>
-                      {translate('home.vision.book')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                alt={'long-arrow'}/>
+                        {translate('home.vision.book')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                              alt={'long-arrow'}/>
                     </GButton>
                 </Box>
             </Box>

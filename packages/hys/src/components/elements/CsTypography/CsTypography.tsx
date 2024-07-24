@@ -9,46 +9,46 @@ import translateText from '@/services/translateHelper';
 import { Skeleton } from '@mui/material';
 
 export interface CsTypographyProps extends TypographyProps, CommonProps {
-  children: string | ReactNode;
-  /**
-   * All the sizes
-   * @thin 100
-   * @extraLight 200
-   * @light  300
-   * @regular 400
-   * @medium 500
-   * @semiBold 600
-   * @bold 700
-   * @extraBold 800
-   * @black 900
-   */
-  weight?: 'thin' | 'extraLight' | 'light' | 'regular' | 'medium' | 'semiBold' | 'bold' | 'extraBold' | 'black' | number;
-  /**
-   * All the sizes
-   * @tinyText 0.875rem // 14px
-   * @verySmall 0.9375rem // 15px
-   * @extraSmall 1rem // 16px
-   * @small 1.125rem // 18px
-   * @smallish 1.25rem // 20px
-   * @regular 1.375rem // 22px
-   * @medium 1.5625rem // 25px
-   * @mediumLarge 1.875rem // 30px
-   * @large 2.8125rem // 45px
-   * @extraLarge 3.4375rem // 55px
-   * @giant 4.375rem // 70px
-   * @massive 4.4375rem // 71px
-   * @huge 5rem // 80px
-   * @colossal 6.25rem // 100px
-   * @default 'extraSmall'
-   */
-  size?: 'tinyText' | 'verySmall' | 'extraSmall' | 'small' | 'smallish' | 'regular' | 'medium' | 'mediumLarge' | 'large' | 'extraLarge' | 'giant' | 'massive' | 'huge' | 'colossal' | number;
-  translate?: boolean | null;
-  color?: string;
-  variable?: any;
-  component?: React.ElementType;
-  align?: 'inherit' | 'left' | 'center' | 'right' | 'justify';
+    children: string | ReactNode;
+    /**
+     * All the sizes
+     * @thin 100
+     * @extraLight 200
+     * @light  300
+     * @regular 400
+     * @medium 500
+     * @semiBold 600
+     * @bold 700
+     * @extraBold 800
+     * @black 900
+     */
+    weight?: 'thin' | 'extraLight' | 'light' | 'regular' | 'medium' | 'semiBold' | 'bold' | 'extraBold' | 'black' | number;
+    /**
+     * All the sizes
+     * @tinyText 0.875rem // 14px
+     * @verySmall 0.9375rem // 15px
+     * @extraSmall 1rem // 16px
+     * @small 1.125rem // 18px
+     * @smallish 1.25rem // 20px
+     * @regular 1.375rem // 22px
+     * @medium 1.5625rem // 25px
+     * @mediumLarge 1.875rem // 30px
+     * @large 2.8125rem // 45px
+     * @extraLarge 3.4375rem // 55px
+     * @giant 4.375rem // 70px
+     * @massive 4.4375rem // 71px
+     * @huge 5rem // 80px
+     * @colossal 6.25rem // 100px
+     * @default 'extraSmall'
+     */
+    size?: 'tinyText' | 'verySmall' | 'extraSmall' | 'small' | 'smallish' | 'regular' | 'medium' | 'mediumLarge' | 'large' | 'extraLarge' | 'giant' | 'massive' | 'huge' | 'colossal' | number;
+    translate?: boolean | null;
+    color?: string;
+    variable?: any;
+    component?: React.ElementType;
+    align?: 'inherit' | 'left' | 'center' | 'right' | 'justify';
 
-  [key: string]: any;
+    [key: string]: any;
 }
 
 const getFontWeight = (currentWeight: string | undefined | number) => {
@@ -165,13 +165,13 @@ const CsTypography = ({
   }, [children]);
 
   if (loading) {
-    return <Skeleton variant={'text'} sx={{ width: 'inherit', height: '30px' }} />;
+    return <Skeleton variant={'text'} sx={{ width: 'inherit', height: '30px' }}/>;
   }
 
   return (
-    <Typography variant={'regular' as any} {...updatedProps} >
-      {content}
-    </Typography>
+        <Typography variant={'regular' as any} {...updatedProps} >
+            {content}
+        </Typography>
   );
 };
 

@@ -4,7 +4,6 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import Grid from '@mui/material/Grid';
 import Link from 'next/link';
 import TallLogo from '@/components/elements/Logos/TallLogo';
-import moment from 'moment/moment';
 
 const services = [
   { name: 'Airport By Invitation', link: '/services/exclusive-airport' },
@@ -70,38 +69,41 @@ export default function Footer(props) {
             <Grid item md={7} position={'relative'} spacing={10}>
                 <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={40}>
                     <Box>
-                        <CsTypography size={'medium'} color={'primary'} weight={'bold'}>headings.discover_services</CsTypography>
+                        <CsTypography size={'medium'} color={'primary'}
+                                      weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
                         {services.map((service, index) => (
                             <Box key={index} mb={2}>
                                 <Link href={service.link} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                      {service.name}
+                                        {service.name}
                                     </CsTypography>
                                 </Link>
                             </Box>
                         ))}
                     </Box>
                     <Box>
-                        <CsTypography size={'medium'} color={'primary'} weight={'bold'}>headings.discover_services</CsTypography>
+                        <CsTypography size={'medium'} color={'primary'}
+                                      weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={2}/>
                         {links.map((service, index) => (
                             <Box key={index} mb={2}>
                                 <Link href={service.link} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                      {service.name}
+                                        {service.name}
                                     </CsTypography>
                                 </Link>
                             </Box>
                         ))}
                         <Box mb={15}/>
-                        <CsTypography size={'medium'} color={'primary'} weight={'bold'}>headings.discover_services</CsTypography>
+                        <CsTypography size={'medium'} color={'primary'}
+                                      weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
                         {help.map((service, index) => (
                             <Box key={index} mb={2}>
                                 <Link href={service.link} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                      {service.name}
+                                        {service.name}
                                     </CsTypography>
                                 </Link>
                             </Box>
@@ -133,7 +135,8 @@ export default function Footer(props) {
     </Box>
 
         <Box bgcolor={'secondary.light'} p={6.5}>
-            <CsTypography component={'div'} textAlign={'center'} color={'white.main'} variable={{ year: 2024 }}>copyright</CsTypography>
+            <CsTypography component={'div'} textAlign={'center'} color={'white.main'}
+                          variable={{ year: 2024 }}>copyright</CsTypography>
         </Box>
 
     </>;

@@ -25,7 +25,7 @@
   "booking": "Booking",
   "cart": "Cart",
   "flight": "FLIGHT",
-   "home": {
+  "home": {
     "welcome": "Welcome to Global Airport Concierge",
     "service_tips": "If you require more than one service type you can easily add these on the next step. Please just select the first service type you require for now and you can add additional services on the next page. If you require any further assistance, please contact us from the top menu.",
     "headline": {
@@ -78,7 +78,7 @@
         "title": "WHITE LABEL",
         "description": "Device-responsive website for standalone purchases Facilitates post booking upsell strategies"
       },
-      "sales_dashboard":{
+      "sales_dashboard": {
         "title": "SALES DASHBOARD",
         "description": "View sales across multiple sales channels in real-time"
       }

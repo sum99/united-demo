@@ -21,7 +21,7 @@ export default function Reset() {
     register, handleSubmit, reset, formState: { errors: formErrors },
   } = useForm();
 
-  const onSubmit = (data:any) => {
+  const onSubmit = (data: any) => {
     data.domain = process.env.NEXT_PUBLIC_URL;
     data.token = param.get('token');
     setErrors(null);

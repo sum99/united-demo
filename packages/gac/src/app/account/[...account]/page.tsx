@@ -24,7 +24,7 @@ export default function Page() {
     register, handleSubmit, reset, formState: { errors: formErrors },
   } = useForm();
 
-  const onSubmit = (data:any) => {
+  const onSubmit = (data: any) => {
     data.domain = process.env.NEXT_PUBLIC_URL;
     setErrors(null);
     setSuccess(null);
@@ -74,7 +74,8 @@ export default function Page() {
                   width: '100%',
                 }}>
                     <Header/>
-                    <CsTypography size={'mediumLarge'} color={'white.main'} weight={'bold'} textAlign={'center'} component={'div'}>
+                    <CsTypography size={'mediumLarge'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                                  component={'div'}>
                         LOGIN
                     </CsTypography>
                 </Box>
@@ -83,7 +84,7 @@ export default function Page() {
               padding: '6% 10% 0 10%',
               position: 'relative',
             }}>
-                <BookingList />
+                <BookingList/>
             </Box>
             <Footer mt={30}/>
         </>

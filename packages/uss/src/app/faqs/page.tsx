@@ -203,7 +203,8 @@ export default function Booking() {
                             aria-controls="panel2a-content"
                             id="panel2a-header"
                         >
-                            <CsTypography weight={'bold'}>How do I book United Signature Service for my upcoming trip?</CsTypography>
+                            <CsTypography weight={'bold'}>How do I book United Signature Service for my upcoming
+                                trip?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -219,7 +220,8 @@ export default function Booking() {
                             aria-controls="panel3a-content"
                             id="panel3a-header"
                         >
-                            <CsTypography weight={'bold'}>Where will my United Signature Service concierge meet me?</CsTypography>
+                            <CsTypography weight={'bold'}>Where will my United Signature Service concierge meet
+                                me?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -292,7 +294,8 @@ export default function Booking() {
                             aria-controls="panel7a-content"
                             id="panel7a-header"
                         >
-                            <CsTypography weight={'bold'}>What if I need special assistance (such as a wheelchair)?</CsTypography>
+                            <CsTypography weight={'bold'}>What if I need special assistance (such as a
+                                wheelchair)?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -310,7 +313,8 @@ export default function Booking() {
                             aria-controls="panel8a-content"
                             id="panel8a-header"
                         >
-                            <CsTypography weight={'bold'}>Do I need to tip the United Signature Service concierge?</CsTypography>
+                            <CsTypography weight={'bold'}>Do I need to tip the United Signature Service
+                                concierge?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>

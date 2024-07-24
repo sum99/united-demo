@@ -3,6 +3,7 @@ import {
   Box, Card, CardContent,
 } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import GButton from '@/components/elements/GButton/GButton';
 
 export interface User {
     id: number;
@@ -24,19 +25,21 @@ export interface User {
     };
 }
 
-export default function BookerInfo({ booker }: { booker: User }) {
+export default function BookerInfo({ booker, handleNew }: { booker: User }) {
   return <Card sx={{ backgroundColor: 'grey.300' }}>
         <CardContent>
             <CsTypography size={'small'} weight={'bold'} component="div">
                 {booker.name.forename} {booker.name.surname}
             </CsTypography>
-            <Box mb={2} />
+            <Box mb={2}/>
             <CsTypography size={'small'} component="div">
                 Email: {booker.email}
             </CsTypography>
             <CsTypography size={'small'} component="div">
                 Updated At: {new Date(booker.updated_at).toLocaleString()}
             </CsTypography>
+            <Box mt={4}/>
+            <GButton onClick={handleNew}>New</GButton>
         </CardContent>
     </Card>;
 }

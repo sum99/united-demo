@@ -10,7 +10,7 @@ import Cards from '@public/icons/cards.png';
 import Checkout from 'gac/src/components/pages/checkout/Checkout';
 
 export default function Booking() {
-  const [bookingId, setBookingId] = useState<number|null>(null);
+  const [bookingId, setBookingId] = useState<number | null>(null);
 
   useEffect(() => {
     const id = localStorage.getItem('bookingId');
@@ -52,19 +52,27 @@ export default function Booking() {
         </Box>
 
         <Box sx={{
-          m: '5%', mx: '20%', backgroundColor: 'secondary.main', p: 10, borderRadius: 3, minWidth: '500px', display: 'inline-block', textAlign: 'left',
+          m: '5%',
+          mx: '20%',
+          backgroundColor: 'secondary.main',
+          p: 10,
+          borderRadius: 3,
+          minWidth: '500px',
+          display: 'inline-block',
+          textAlign: 'left',
         }}>
 
-            <Box sx={{ display: 'flex' }} >
+            <Box sx={{ display: 'flex' }}>
                 <Box sx={{ flexGrow: 1 }}>
-                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment Info</CsTypography></Box>
+                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment
+                        Info</CsTypography></Box>
                 <Box>
                     <Image src={Cards} alt={''} height={30}/>
                 </Box>
             </Box>
 
             <Box mb={7}/>
-          <Checkout bookingId={bookingId}/>
+            <Checkout bookingId={bookingId}/>
         </Box>
         <Footer mt={30}/>
     </div>;

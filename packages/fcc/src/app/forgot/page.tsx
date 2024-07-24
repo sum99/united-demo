@@ -34,7 +34,8 @@ export default function Page() {
                   width: '100%',
                 }}>
                     <Header/>
-                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'} component={'div'}>
+                    <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                                  component={'div'}>
                         FORGOT
                     </CsTypography>
                 </Box>
@@ -43,9 +44,10 @@ export default function Page() {
               padding: '6% 10% 0 10%',
               position: 'relative',
             }}>
-                <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>Enter Your Email Here</CsTypography>
+                <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>Enter Your Email
+                    Here</CsTypography>
                 <Box mb={5}/>
-                <Forgot />
+                <Forgot/>
             </Box>
             <Footer mt={30}/>
         </>

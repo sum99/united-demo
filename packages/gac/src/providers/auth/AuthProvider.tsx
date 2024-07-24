@@ -32,7 +32,7 @@ function AuthProvider({ children }: Props) {
   }, []);
 
   if (loading) {
-    return (<FullLoader />);
+    return (<FullLoader/>);
   }
   return <>{children}</>;
 }

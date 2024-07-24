@@ -56,7 +56,7 @@ export default function Booking() {
                         Register Here
                     </CsTypography>
                     <Box mb={5}/>
-                    <Register onChange={handleBooker} booker={booker}/>
+                    <Register onChange={handleBooker} booker={booker} saveLogins/>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
                     <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>

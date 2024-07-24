@@ -399,7 +399,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -415,7 +415,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -431,7 +431,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -534,7 +534,7 @@ export default function OrderSummary({
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
                                             <CsTypography color={'primary'} weight={'semiBold'}>
-                                                {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                                {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>
                                     </Grid>))}
@@ -549,7 +549,7 @@ export default function OrderSummary({
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
                                             <CsTypography color={'primary'} weight={'semiBold'}>
-                                                {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.id)}
+                                                {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>
                                     </Grid>))}
@@ -711,6 +711,7 @@ export default function OrderSummary({
                 <GButton
                     fullWidth
                     onClick={handleCheckout}
+                    loading={loading}
                     disabled={!isValid || loading || +(rate?.billing.grandTotal ?? 0) < 1}
                 >
                     <CsTypography weight={'semiBold'} color={'white.main'}>

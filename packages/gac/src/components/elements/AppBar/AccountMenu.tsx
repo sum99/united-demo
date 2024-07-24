@@ -67,7 +67,7 @@ export default function AccountMenu() {
         </Menu>
         <Stack sx={{ marginLeft: '5%' }} direction="row">
 
-            {booker
+            {booker && booker.loginUser
               ? <Box p={'13px'} onClick={handleOpenUserMenu} sx={{ cursor: 'pointer' }}>
                     <CsTypography size={'Smallish'}
                                   color={'white.main'}>{booker.forename} {booker.surname}</CsTypography>

@@ -60,7 +60,9 @@ export function getRate(data: any) {
   })
     .then((a) => a)
     .finally(() => true);
-} export function getBooking(id: number) {
+}
+
+export function getBooking(id: number) {
   return request({
     method: 'GET',
     path: `bookings/${id}`,

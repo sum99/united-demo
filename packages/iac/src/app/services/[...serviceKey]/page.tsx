@@ -5,9 +5,7 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import request from 'gac/src/services/request';
 import { useParams } from 'next/navigation';
-import FullLoader from 'gac/src/components/loaders/FullLoader';
 import Grid from '@mui/material/Grid';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import FlightIcon from '@mui/icons-material/Flight';
@@ -40,7 +38,7 @@ const img2: Variants = {
 };
 
 export default function Booking() {
-  const [service, setService] = useState<any>({ });
+  const [service, setService] = useState<any>({});
   const { serviceKey } = useParams();
 
   useEffect(() => {
@@ -48,92 +46,92 @@ export default function Booking() {
   }, [serviceKey]);
 
   return <>
-    <Box sx={{
-      height: '50vh',
-      backgroundBlendMode: 'overlay',
-      backgroundSize: 'cover',
-      position: 'relative',
-      width: '100%',
-      backgroundImage: `url("/service_image/${service.title?.toLowerCase().replace(/ /g, '_')}.jpg")`,
-      '&::before': {
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-      },
-    }}>
-      <Box sx={{
-        backgroundColor: '#02151BB2',
-        position: 'absolute',
-        top: 0,
-        height: '50vh;',
-        width: '100%',
-      }}>
-        <Header/>
-        <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
-                      component={'div'}>
-          {service.title}
-        </CsTypography>
-      </Box>
-    </Box>
-    <Box sx={{ padding: '6% 10% 0 10%', position: 'relative' }}>
-      <Grid container>
-        <Grid item md={6}>
-          <Box>
-            <GAnimatedHeader>
-              <CsTypography size={'large'} weight={'bold'} color={'primary'}>
-                {service.title}
-              </CsTypography>
-              <Box mb={4}/>
-              <Box mb={4}/>
-              <CsTypography component={'div'} color={'primary'} size={'regular'}>
-                <FlightIcon sx={{
-                  verticalAlign: 'bottom', mr: 3, transform: 'rotate(40deg)', color: 'white.main',
-                }}/>
-                ----------
-              </CsTypography>
-              <Box mb={4}/>
-              <CsTypography lineHeight={'30px'}>
-                {service.description}
-              </CsTypography>
-              <Box mb={4}/>
-            </GAnimatedHeader>
-            <GButton
-              href={'/'}
-              noHover
-              size={'large'}
-              disableElevation
-              disableRipple>
-              {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                              alt={'long-arrow'}/>
-            </GButton>
-          </Box>
-        </Grid>
-        <Grid item md={6} textAlign={'center'}>
-
-          <motion.div
-            initial="offscreen"
-            whileInView="onscreen"
-            variants={img2}
-            viewport={{ once: true }}
-          >
-
+        <Box sx={{
+          height: '50vh',
+          backgroundBlendMode: 'overlay',
+          backgroundSize: 'cover',
+          position: 'relative',
+          width: '100%',
+          backgroundImage: `url("/service_image/${service.title?.toLowerCase().replace(/ /g, '_')}.jpg")`,
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+          },
+        }}>
             <Box sx={{
-              display: 'inline-block',
-              height: '600px',
-              width: '500px',
-              backgroundSize: 'cover',
-              position: 'relative',
-              backgroundImage: `url("/service_image/${service.title?.toLowerCase().replace(/ /g, '_')}.jpg")`,
+              backgroundColor: '#02151BB2',
+              position: 'absolute',
+              top: 0,
+              height: '50vh;',
+              width: '100%',
             }}>
+                <Header/>
+                <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                              component={'div'}>
+                    {service.title}
+                </CsTypography>
             </Box>
-          </motion.div>
-        </Grid>
-      </Grid>
-    </Box>
+        </Box>
+        <Box sx={{ padding: '6% 10% 0 10%', position: 'relative' }}>
+            <Grid container>
+                <Grid item md={6}>
+                    <Box>
+                        <GAnimatedHeader>
+                            <CsTypography size={'large'} weight={'bold'} color={'primary'}>
+                                {service.title}
+                            </CsTypography>
+                            <Box mb={4}/>
+                            <Box mb={4}/>
+                            <CsTypography component={'div'} color={'primary'} size={'regular'}>
+                                <FlightIcon sx={{
+                                  verticalAlign: 'bottom', mr: 3, transform: 'rotate(40deg)', color: 'white.main',
+                                }}/>
+                                ----------
+                            </CsTypography>
+                            <Box mb={4}/>
+                            <CsTypography lineHeight={'30px'}>
+                                {service.description}
+                            </CsTypography>
+                            <Box mb={4}/>
+                        </GAnimatedHeader>
+                        <GButton
+                            href={'/'}
+                            noHover
+                            size={'large'}
+                            disableElevation
+                            disableRipple>
+                            {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                          alt={'long-arrow'}/>
+                        </GButton>
+                    </Box>
+                </Grid>
+                <Grid item md={6} textAlign={'center'}>
 
-    <Footer mt={30}/>
-  </>;
+                    <motion.div
+                        initial="offscreen"
+                        whileInView="onscreen"
+                        variants={img2}
+                        viewport={{ once: true }}
+                    >
+
+                        <Box sx={{
+                          display: 'inline-block',
+                          height: '600px',
+                          width: '500px',
+                          backgroundSize: 'cover',
+                          position: 'relative',
+                          backgroundImage: `url("/service_image/${service.title?.toLowerCase().replace(/ /g, '_')}.jpg")`,
+                        }}>
+                        </Box>
+                    </motion.div>
+                </Grid>
+            </Grid>
+        </Box>
+
+        <Footer mt={30}/>
+    </>;
 }

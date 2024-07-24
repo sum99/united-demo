@@ -11,6 +11,7 @@ import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Register from 'gac/src/components/pages/auth/Register';
 import BookerInfo from 'gac/src/components/elements/User/BookerInfo';
+import { useBooker } from '@/providers/auth/BookerProvider';
 
 const Accordion = styled(AccordionMui)(() => ({
   backgroundColor: 'transparent',
@@ -40,7 +41,16 @@ const AccordionSummary = styled(AccordionSummaryMui)(({ theme }: { theme: Theme 
   },
 }));
 
-export default function BookerDetails({ booker }:any) {
+export default function BookerDetails({ booker }: any) {
+  const { refresh, logout } = useBooker();
+
+  const handleDone = () => {
+    refresh();
+  };
+  const handleNew = () => {
+    logout();
+    refresh();
+  };
   return (
         <Accordion
             defaultExpanded
@@ -58,8 +68,8 @@ export default function BookerDetails({ booker }:any) {
             <AccordionDetails sx={{ py: 5 }}>
                 {
                     booker
-                      ? <BookerInfo booker={booker} />
-                      : <Register redirect={'/booking-details'}/>
+                      ? <BookerInfo booker={booker} handleNew={handleNew}/>
+                      : <Register handleDone={handleDone}/>
                 }
             </AccordionDetails>
         </Accordion>
