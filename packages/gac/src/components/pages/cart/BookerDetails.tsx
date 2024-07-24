@@ -11,7 +11,7 @@ import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Register from 'gac/src/components/pages/auth/Register';
 import BookerInfo from 'gac/src/components/elements/User/BookerInfo';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 const Accordion = styled(AccordionMui)(() => ({
   backgroundColor: 'transparent',
