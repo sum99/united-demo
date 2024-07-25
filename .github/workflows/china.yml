@@ -17,7 +17,7 @@ jobs:
         env:
           CHINA_ENV: ${{ vars.CHINA_ENV }}
         run: |
-          echo $CHINA_ENV >> "packages/gac/.env.local"
+          echo $CHINA_ENV >> "packages/chn/.env.local"
           
           yarn --ignore-scripts 
           npx lerna run build --scope=chn
