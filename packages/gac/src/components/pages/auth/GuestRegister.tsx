@@ -5,7 +5,6 @@ import GButton from 'gac/src/components/elements/GButton/GButton';
 import React, { useState } from 'react';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
-import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export default function GuestRegister(props: any) {
