@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { AccordionDetails, Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
@@ -10,7 +10,7 @@ import styled from '@mui/material/styles/styled';
 import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />

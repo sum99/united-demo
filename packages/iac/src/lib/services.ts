@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { getCountryCurrency, getUserCountry } from '@/services/helper';
 import { BookingServiceType } from '@/types/booking';
 

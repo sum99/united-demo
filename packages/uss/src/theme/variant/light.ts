@@ -10,29 +10,32 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
     dark: '#1010a8',
   },
   secondary: {
-    main: '#000',
+    main: '#ffffff',
     light: 'rgba(0, 0, 0, 0.5)',
     dark: '#000',
   },
   text: {
-    primary: '#292929',
-    secondary: '#999999',
+    primary: '#000000',
+    secondary: '#070707',
   },
   background: {
     default: '#ffffff',
     paper: '#ffffff',
   },
   black: {
-    main: '#000',
+    main: '#ffffff',
     light: '#231f20',
     dark: '#333333',
-    contrastText: '#ffffff',
+    contrastText: '#ff0000',
   },
   white: {
     main: '#ffffff',
-    light: 'rgba(255, 255, 255, 0.3)',
+    light: 'rgba(0,0,0,0.3)',
     dark: '#e6e6e6',
     contrastText: '#000',
+  },
+  common: {
+    white: '#1414d2',
   },
 };
 export default Light;

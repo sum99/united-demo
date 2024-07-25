@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 
 export function generateUniqueId() {
   return Date.now().toString(36) + Math.random().toString(36).substring(2);
@@ -23,7 +23,7 @@ export async function getCurrencies() {
     .then(((response) => (response.data.data)));
 }
 
-export function getCountryCurrency(code:string) {
+export function getCountryCurrency(code: string) {
   const currencies = [
     { id: 'USD', country: 'US', index: 1 },
     { id: 'EUR', country: 'EU', index: 2 },

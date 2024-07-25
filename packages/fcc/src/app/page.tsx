@@ -1,25 +1,25 @@
 'use client';
 
 import { Box, Stack } from '@mui/material';
-import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import React, { useRef } from 'react';
-import GButton from '@/components/elements/GButton/GButton';
-import BookingMini from '@/components/pages/home/BookingMini';
-import WhyUs from '@/components/pages/home/WhyUs';
-import SeamlessInnovation from '@/components/pages/home/SeamlessInnovation';
-import CoreServices from '@/components/pages/home/CoreServices';
-import TextTyping from '@/components/pages/home/TextTyping';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import BookingMini from 'gac/src/components/pages/home/BookingMini';
+import WhyUs from 'gac/src/components/pages/home/WhyUs';
+import SeamlessInnovation from 'gac/src/components/pages/home/SeamlessInnovation';
+import CoreServices from 'gac/src/components/pages/home/CoreServices';
+import TextTyping from 'gac/src/components/pages/home/TextTyping';
 import { motion, Variants } from 'framer-motion';
-import FeaturedServices from '@/components/pages/home/FeaturedServices';
-import AncillaryServices from '@/components/pages/home/AncillaryServices';
-import Partners from '@/components/pages/home/Partners';
-import OurVision from '@/components/pages/home/OurVision';
-import Footer from '@/components/pages/home/Footer';
+import FeaturedServices from 'gac/src/components/pages/home/FeaturedServices';
+import AncillaryServices from 'gac/src/components/pages/home/AncillaryServices';
+import Partners from 'gac/src/components/pages/home/Partners';
+import OurVision from 'gac/src/components/pages/home/OurVision';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
+import { styled } from '@/theme/proxy/style';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../public/icons/long-arrow.svg';
 import Plane from '../../public/sample/flight.png';
@@ -123,8 +123,8 @@ export default function Home() {
                                     size={'large'}
                                     disableElevation
                                     disableRipple>
-                                  {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                     alt={'long-arrow'}/>
+                                    {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                                  alt={'long-arrow'}/>
                                 </GButton>
                             </Box>
                         </Grid>

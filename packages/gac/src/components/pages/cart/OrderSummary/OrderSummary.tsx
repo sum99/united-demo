@@ -13,22 +13,23 @@ import {
 } from '@mui/material';
 import FlightIcon from '@mui/icons-material/Flight';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
-import PulsingBlob from '@/components/elements/PulseDot';
-import GButton from '@/components/elements/GButton/GButton';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import PulsingBlob from 'gac/src/components/elements/PulseDot';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import { styled } from '@/theme/proxy/style';
-import CurrencySwitcher from '@/components/elements/CurrencySwitcher';
+import CurrencySwitcher from 'gac/src/components/elements/CurrencySwitcher';
 import { usePathname, useRouter } from 'next/navigation';
 import { getRate } from '@/services/booking/booking';
 import { BillingType, CurrencyType, LocationDataType } from '@/types/rate';
 import { BookingType, JourneyType } from '@/types/booking';
 import { getRate as getServiceRate } from 'gac/src/lib/services';
 import { NumericFormat } from 'react-number-format';
-import BookingInstructions from '@/components/pages/BookingInstructions';
+import BookingInstructions from 'gac/src/components/pages/BookingInstructions';
 import bookingSchema from '@/services/booking/schema';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import HelpIcon from '@mui/icons-material/Help';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 interface OrderSummaryProps {
     journeys: JourneyType[];
@@ -76,7 +77,7 @@ export default function OrderSummary({
   const [serviceRates, setServiceRates] = React.useState<any>([]);
   const bookingInstructionRef = useRef(null);
   const router = useRouter();
-
+  const { booker } = useBooker();
   const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
   };
@@ -162,17 +163,11 @@ export default function OrderSummary({
 
       data.journeys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
       data.currencyId = currentCurrency;
-      data.companyId = 99;
-
-      const currentBooker = JSON.parse(localStorage.getItem('booker') ?? '{}');
-      if (currentBooker?.id) {
-        data.bookerId = currentBooker.id;
-      }
 
       return bookingSchema
         .validate(data)
         .then(() => request({
-          path: 'bookings',
+          path: 'booker/bookings',
           data,
           method: 'POST',
           requestType: 'json',
@@ -180,6 +175,7 @@ export default function OrderSummary({
           .then((a) => {
             localStorage.setItem('bookingId', a.data.data.id);
             router.push('/checkout');
+            localStorage.removeItem('journeys');
           }));
     }
   };
@@ -403,7 +399,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -419,7 +415,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -435,7 +431,7 @@ export default function OrderSummary({
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
                                                     <CsTypography color={'primary'} weight={'semiBold'}>
-                                                        {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.id)}
+                                                        {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
                                             </Grid>))}
@@ -538,7 +534,7 @@ export default function OrderSummary({
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
                                             <CsTypography color={'primary'} weight={'semiBold'}>
-                                                {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.id)}
+                                                {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>
                                     </Grid>))}
@@ -553,7 +549,7 @@ export default function OrderSummary({
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
                                             <CsTypography color={'primary'} weight={'semiBold'}>
-                                                {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.id)}
+                                                {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>
                                     </Grid>))}
@@ -715,6 +711,7 @@ export default function OrderSummary({
                 <GButton
                     fullWidth
                     onClick={handleCheckout}
+                    loading={loading}
                     disabled={!isValid || loading || +(rate?.billing.grandTotal ?? 0) < 1}
                 >
                     <CsTypography weight={'semiBold'} color={'white.main'}>

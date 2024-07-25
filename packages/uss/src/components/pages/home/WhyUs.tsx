@@ -1,5 +1,5 @@
 import { Box, CardContent } from '@mui/material';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import Grid from '@mui/material/Grid';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
@@ -11,7 +11,7 @@ import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import Link from 'next/link';
 import { translate } from '@/lib/i18n';
 
@@ -65,9 +65,9 @@ const items = [
     icon: <ChatBubbleIcon fontSize="large" color={'secondary'}/>,
     title: translate('home.why_choose_us.support'),
     description: <CsTypography><CsTypography>home.why_choose_us.support_description</CsTypography> <br/>
-      US: +1-866-662-4952 <br/>
-      UK: +44-8000-124-007 <br/>
-      IN: +91-000-800-919-0604</CsTypography>,
+            US: +1-866-662-4952 <br/>
+            UK: +44-8000-124-007 <br/>
+            IN: +91-000-800-919-0604</CsTypography>,
   },
 ];
 
@@ -75,7 +75,8 @@ export default function WhyUs() {
   return <>
         <Box textAlign={'center'} mb={15}>
             <GAnimatedHeader>
-                <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>home.why_choose_us.title</CsTypography>
+                <CsTypography size={'large'} weight={'bold'}
+                              color={'secondary.main'}>home.why_choose_us.title</CsTypography>
                 <Box mb={2}/>
                 <CsTypography component={'div'} color={'primary'} size={'regular'}>
                     ----------
@@ -106,7 +107,7 @@ export default function WhyUs() {
                                         <CsTypography size={'smallish'} color={'secondary.main'} weight={'bold'}>
                                             {item.title}
                                         </CsTypography>
-                                        <Box mt={2} />
+                                        <Box mt={2}/>
                                         <CsTypography lineHeight={'1.5'}>{item.description}</CsTypography>
                                     </CardContent>
                                 </ReviewCard>

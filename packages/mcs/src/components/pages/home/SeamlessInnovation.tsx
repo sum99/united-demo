@@ -1,12 +1,12 @@
 import React from 'react';
 import { Box, BoxOwnProps } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
 import FlightIcon from '@mui/icons-material/Flight';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import { motion, Variants } from 'framer-motion';
-import GAnimatedHeader from '@/components/elements/GAnimatedHeader/GAnimatedHeader';
+import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import { translate } from '@/lib/i18n';
 import Seamless1 from '../../../../public/sample/seamless1.png';
 import Seamless2 from '../../../../public/sample/seamless2.png';
@@ -92,7 +92,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             </CsTypography>
                             <Box mb={4}/>
                             <CsTypography color={'common.white'} lineHeight={'30px'}>
-                              home.vision.details
+                                home.vision.details
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
@@ -101,8 +101,8 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             size={'large'}
                             disableElevation
                             disableRipple>
-                          {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                             alt={'long-arrow'}/>
+                            {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                            alt={'long-arrow'}/>
                         </GButton>
                     </Box>
                 </Grid>

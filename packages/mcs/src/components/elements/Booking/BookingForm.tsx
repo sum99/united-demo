@@ -13,9 +13,9 @@ import {
   TextField,
 } from '@mui/material';
 import React, { forwardRef, useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
 import { getValue, Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
@@ -24,12 +24,12 @@ import FlightLandIcon from '@mui/icons-material/FlightLand';
 import FlightIcon from '@mui/icons-material/Flight';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import PassengersPicker from '@/components/pages/home/PassengersPicker';
-import GButton from '@/components/elements/GButton/GButton';
-import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
+import PassengersPicker from 'gac/src/components/pages/home/PassengersPicker';
+import GButton from 'gac/src/components/elements/GButton/GButton';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
 import ServiceList from 'gac/src/components/pages/booking/ServiceList';
-import PulsingBlob from '@/components/elements/PulseDot';
-import { Ticket, TicketContent } from '@/components/elements/GTicket';
+import PulsingBlob from 'gac/src/components/elements/PulseDot';
+import { Ticket, TicketContent } from 'gac/src/components/elements/GTicket';
 import { useSearchParams } from 'next/navigation';
 import moment from 'moment';
 import getFlightStats, { isConnection } from '@/services/booking/booking';
@@ -41,27 +41,28 @@ import { translate } from '@/lib/i18n';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
-    <Radio
-      disableRipple
-      color="default"
-      checkedIcon={<GButton size={'medium'} style={{ border: '1px solid transparent' }}>
-        <CsTypography weight={'regular'} size={'extraSmall'}>
-          {props.label}
-        </CsTypography>
-      </GButton>}
-      icon={<GButton variant={'outlined'} size={'medium'}>
-        <CsTypography weight={'regular'} size={'extraSmall'} color={'common.black'}>
-          {props.label}
-        </CsTypography>
-      </GButton>}
-      {...props}
-    />
+        <Radio
+            disableRipple
+            color="default"
+            checkedIcon={<GButton size={'medium'} style={{ border: '1px solid transparent' }}>
+                <CsTypography weight={'regular'} size={'extraSmall'}>
+                    {props.label}
+                </CsTypography>
+            </GButton>}
+            icon={<GButton variant={'outlined'} size={'medium'}>
+                <CsTypography weight={'regular'} size={'extraSmall'} color={'common.black'}>
+                    {props.label}
+                </CsTypography>
+            </GButton>}
+            {...props}
+        />
   );
 }
 
 const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   padding: '30px 10% 0 10%',
 }));
+
 function BookingForm({ handleSubmit }: any, ref) {
   const searchParams = useSearchParams();
   const bookingRef = searchParams.get('ref');
@@ -260,443 +261,450 @@ function BookingForm({ handleSubmit }: any, ref) {
     width: '100%',
     height: '100%',
   }}>
-    <Box sx={{
-      height: '50vh',
-      backgroundBlendMode: 'overlay',
-      backgroundSize: 'cover',
-      position: 'relative',
-      width: '100%',
-      backgroundImage: 'url("/sample/booking-page.png")',
-      '&::before': {
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-      },
-    }}>
-      <Box sx={{
-        backgroundColor: '#02151BB2',
-        position: 'absolute',
-        top: 0,
-        height: '50vh;',
-        width: '100%',
-      }}>
-        <Header/>
-        <Box mb={20} />
-        <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
-                      component={'div'}>
-          booking
-        </CsTypography>
-      </Box>
-    </Box>
-    <PaddedBox>
-      <CardContent sx={{ p: '2.5rem!important' }}>
-        <Box>
-          <Box mb={5}>
-            <FormControl>
-              <RadioGroup
-                onChange={handleStopType}
-                value={stopType}
-                sx={{ flexDirection: 'row' }}
-              >
-                <FormControlLabel
-                  value="arrival"
-                  control={<BpRadio
-                    label={<>
-                      <FlightTakeoffIcon color={'secondary'}
-                                         sx={{
-                                           verticalAlign: 'bottom',
-                                           mr: 1,
-                                         }}/>
-                      <CsTypography weight={'regular'}
-                                    size={'extraSmall'}>arrival</CsTypography>
-                    </>}/>}
-                  label={''}/>
-                <FormControlLabel value="departure" control={<BpRadio
-                  label={<>
-                    <FlightLandIcon color={'secondary'}
-                                    sx={{
-                                      verticalAlign: 'bottom',
-                                      mr: 1,
-                                    }}/>
-                    <CsTypography weight={'regular'}
-                                  size={'extraSmall'}>departure</CsTypography>
-                  </>}/>} label={''}/>
-                <FormControlLabel value="connection" control={<BpRadio
-                  label={<>
-                    <ConnectingAirportsIcon color={'secondary'}
-                                            sx={{
+        <Box sx={{
+          height: '50vh',
+          backgroundBlendMode: 'overlay',
+          backgroundSize: 'cover',
+          position: 'relative',
+          width: '100%',
+          backgroundImage: 'url("/sample/booking-page.png")',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+          },
+        }}>
+            <Box sx={{
+              backgroundColor: '#02151BB2',
+              position: 'absolute',
+              top: 0,
+              height: '50vh;',
+              width: '100%',
+            }}>
+                <Header/>
+                <Box mb={20}/>
+                <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
+                              component={'div'}>
+                    booking
+                </CsTypography>
+            </Box>
+        </Box>
+        <PaddedBox>
+            <CardContent sx={{ p: '2.5rem!important' }}>
+                <Box>
+                    <Box mb={5}>
+                        <FormControl>
+                            <RadioGroup
+                                onChange={handleStopType}
+                                value={stopType}
+                                sx={{ flexDirection: 'row' }}
+                            >
+                                <FormControlLabel
+                                    value="arrival"
+                                    control={<BpRadio
+                                        label={<>
+                                            <FlightTakeoffIcon color={'secondary'}
+                                                               sx={{
+                                                                 verticalAlign: 'bottom',
+                                                                 mr: 1,
+                                                               }}/>
+                                            <CsTypography weight={'regular'}
+                                                          size={'extraSmall'}>arrival</CsTypography>
+                                        </>}/>}
+                                    label={''}/>
+                                <FormControlLabel value="departure" control={<BpRadio
+                                    label={<>
+                                        <FlightLandIcon color={'secondary'}
+                                                        sx={{
+                                                          verticalAlign: 'bottom',
+                                                          mr: 1,
+                                                        }}/>
+                                        <CsTypography weight={'regular'}
+                                                      size={'extraSmall'}>departure</CsTypography>
+                                    </>}/>} label={''}/>
+                                <FormControlLabel value="connection" control={<BpRadio
+                                    label={<>
+                                        <ConnectingAirportsIcon color={'secondary'}
+                                                                sx={{
+                                                                  verticalAlign: 'bottom',
+                                                                  mr: 1,
+                                                                }}/>
+                                        <CsTypography weight={'regular'}
+                                                      size={'extraSmall'}>connection</CsTypography>
+                                    </>}/>} label={''}/>
+                            </RadioGroup>
+                        </FormControl>
+                        <Box mb={4}/>
+                        <Grid container spacing={6}>
+                            <Grid md={6} item>
+                                <Controller
+                                    control={control}
+                                    {...register('journeys.0.flight')}
+                                    render={({ field }) => <TextField
+                                        inputProps={{ maxLength: 8 }}
+                                        value={flightNumber1}
+                                        fullWidth
+                                        label={translate('flight_info.placeholder')}
+                                        placeholder={`${translate('flight')}#`}
+                                        onChange={(e) => field.onChange(e.target.value.toUpperCase())}
+                                    />
+                                    }
+                                />
+                            </Grid>
+                            <Grid md={2} item>
+                                <Controller
+                                    control={control}
+                                    {...register('journeys.0.stops.departure.date')}
+                                    render={({ field }) => {
+                                      if (!moment.isMoment(field.value) && field.value) {
+                                        field.value = moment(field.value);
+                                      }
+                                      return <DatePicker
+                                            shouldDisableDate={shouldDisableDate}
+                                            format={'MMMM Do YYYY'}
+                                            label={translate('flight_info.departure_date')}
+                                            disablePast
+                                            slotProps={{
+                                              textField: (params) => <TextField {...params} fullWidth
+                                                                                  color={'secondary'}
+                                                                                  size={'medium'}/>,
+                                            }}
+                                            {...field}
+                                            onChange={() => false}
+                                            onAccept={(newValue) => field.onChange(newValue)}
+                                        />;
+                                    }
+                                    }
+                                />
+
+                            </Grid>
+                            <Grid md={2} item>
+                                <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant}
+                                                  bags={+bagMedium}
+                                                  main="adult" label={'adult'}/>
+                            </Grid>
+                            <Grid md={2} item>
+                                <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant}
+                                                  bags={+bagMedium}
+                                                  main="bags" label={'bags'}/>
+
+                            </Grid>
+                        </Grid>
+                    </Box>
+                    {firstFlightDetails && <><Ticket reflectColor={'white.main'} backgroundColor={'grey.100'}
+                                                     sx={{ borderColor: 'grey.200' }}>
+                        <TicketContent>
+                            <Grid container>
+                                <Grid md={1} textAlign={'left'}>
+
+                                    <Box textAlign={'left'}>
+                                        <CsTypography
+                                            weight={'bold'}>{firstFlightDetails.departureAirport.iata}</CsTypography>
+                                        <Box/>
+                                        <CsTypography
+                                            size={'tinyText'}>{firstFlightDetails.departureAirport.city}</CsTypography>
+                                    </Box>
+                                    <Box textAlign={'left'} mt={2}>
+                                        <CsTypography
+                                            translate={false}
+                                            noWrap weight={'bold'}>{moment(firstFlightDetails.departureDate)
+                                              .format('hh:mm A')}</CsTypography>
+                                        <Box/>
+                                        <CsTypography
+                                            translate={false}
+                                            noWrap
+                                            size={'tinyText'}>{moment(firstFlightDetails.departureDate)
+                                              .format('LL')}</CsTypography>
+                                    </Box>
+                                </Grid>
+                                <Grid md={10} textAlign={'center'} position={'relative'}>
+                                    <PulsingBlob right={20} top={10}/>
+                                    <Box borderTop={'dashed 1px #ccc'}
+                                         textAlign={'center'}
+                                         position={'relative'}
+                                         height={'0px'}
+                                         mt={3}
+                                         mr={5}
+                                    >
+                                        <FlightIcon color={'secondary'} sx={{
+                                          verticalAlign: 'bottom',
+                                          mr: 1,
+                                          transform: 'rotate(90deg)',
+                                          bottom: '-14px',
+                                          position: 'absolute',
+                                        }}/>
+                                    </Box>
+                                    <PulsingBlob left={0} top={10}/>
+
+                                    <Box display={'inline-block'} mt={3}>
+                                        <CsTypography size={'tinyText'}
+                                                      translate={false}>{firstFlightDuration}</CsTypography>
+                                        <Box mb={1}/>
+                                        <CsTypography translate={false}
+                                                      weight={'bold'}>{firstFlightDetails.carrierFsCode} {firstFlightDetails.flightNumber}</CsTypography>
+                                    </Box>
+                                </Grid>
+                                <Grid md={1} textAlign={'right'}>
+
+                                    <Box textAlign={'right'}>
+                                        <CsTypography
+                                            weight={'bold'}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
+                                        <Box/>
+                                        <CsTypography
+                                            size={'tinyText'}>{firstFlightDetails.arrivalAirport.city}</CsTypography>
+                                    </Box>
+                                    <Box textAlign={'right'} mt={2}>
+                                        <CsTypography
+                                            noWrap
+                                            translate={false}
+                                            weight={'bold'}>{moment(firstFlightDetails.arrivalDate)
+                                              .format('hh:mm A')}</CsTypography>
+                                        <Box/>
+                                        <CsTypography
+                                            noWrap
+                                            translate={false}
+                                            size={'tinyText'}>{moment(firstFlightDetails.arrivalDate)
+                                              .format('LL')}</CsTypography>
+                                    </Box>
+                                </Grid>
+                            </Grid>
+                        </TicketContent>
+                    </Ticket>
+                        <Box mb={5}/>
+                        <Grid container spacing={10}>
+                            <Grid item md={6}>
+                                <CsTypography size={'extraSmall'}>departure</CsTypography>
+                                <CsTypography style={{ marginLeft: 4 }} size={'extraSmall'}>terminal</CsTypography>
+                                <Box mb={3}/>
+                                <CsBaseSelect
+                                    value={firstDepartureTerminal}
+                                    options={firstFlightDetails.departureAirport.terminals.map((terminal) => ({
+                                      label: terminal.terminal_name,
+                                      value: terminal.id,
+                                    }))}/>
+                            </Grid>
+                            <Grid item md={6}>
+                                <CsTypography size={'extraSmall'}>arrival</CsTypography>
+                                <CsTypography size={'extraSmall'} style={{ marginLeft: 4 }}>terminal</CsTypography>
+                                <Box mb={3}/>
+                                <CsBaseSelect
+                                    value={firstArrivalTerminal}
+                                    options={firstFlightDetails.arrivalAirport.terminals.map((terminal) => ({
+                                      label: terminal.terminal_name,
+                                      value: terminal.id,
+                                    }))}/>
+
+                            </Grid>
+                        </Grid>
+                    </>}
+                </Box>
+                {stopType === 'connection' && <>
+                    <Divider sx={{ mt: 8 }}/>
+                    {!isConnectionFlight
+                        && <Alert severity="error" variant={'filled'}>Please note that we consider a connection service as
+                            two separate
+                            services if the layover is more than 6 hours. Kindly book this as an arrival and a departure
+                            service
+                            separately.</Alert>}
+                    <Box mt={10}>
+                        <Box mb={5}>
+                            <Box mb={4}/>
+                            <Grid container spacing={6}>
+                                <Grid md={6} item>
+                                    <Controller
+                                        control={control}
+                                        {...register('journeys.1.flight')}
+                                        render={({ field }) => <TextField
+                                            inputProps={{ maxLength: 8 }}
+                                            value={flightNumber2}
+                                            fullWidth
+                                            label={translate('flight_info.placeholder')}
+                                            placeholder="FLIGHT#"
+                                            onChange={(e) => field.onChange(e.target.value.toUpperCase())}
+                                        />
+                                        }
+                                    />
+                                </Grid>
+                                <Grid md={2} item>
+                                    <Controller
+                                        control={control}
+                                        defaultValue={flight2DepartureDate}
+                                        {...register('journeys.1.stops.departure.date')}
+                                        render={({ field }) => {
+                                          if (!moment.isMoment(field.value) && field.value) {
+                                            field.value = moment(field.value);
+                                          }
+
+                                          return <DatePicker
+                                                shouldDisableDate={shouldDisableDate}
+                                                format={'MMMM Do YYYY'}
+                                                label={'Departure Date'}
+                                                disablePast
+                                                slotProps={{
+                                                  textField: (params) => <TextField {...params} fullWidth
+                                                                                      color={'secondary'}
+                                                                                      size={'medium'}/>,
+                                                }}
+                                                {...field}
+                                                onChange={() => false}
+                                                onAccept={(newValue) => field.onChange(newValue)}
+                                            />;
+                                        }
+                                        }
+                                    />
+
+                                </Grid>
+                            </Grid>
+                        </Box>
+                        {secondFlightDetails && <><Ticket reflectColor={'white.main'} backgroundColor={'grey.100'}
+                                                          sx={{ borderColor: 'grey.200' }}>
+                            <TicketContent>
+                                <Grid container>
+                                    <Grid md={1} textAlign={'left'}>
+
+                                        <Box textAlign={'left'}>
+                                            <CsTypography
+                                                weight={'bold'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                            <Box/>
+                                            <CsTypography
+                                                size={'tinyText'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                        </Box>
+                                        <Box textAlign={'left'} mt={2}>
+                                            <CsTypography
+                                                noWrap weight={'bold'}>{moment(secondFlightDetails.departureDate)
+                                                  .format('hh:mm A')}</CsTypography>
+                                            <Box/>
+                                            <CsTypography
+                                                noWrap size={'tinyText'}>{moment(secondFlightDetails.departureDate)
+                                                  .format('LL')}</CsTypography>
+                                        </Box>
+                                    </Grid>
+                                    <Grid md={10} textAlign={'center'} position={'relative'}>
+                                        <PulsingBlob right={20} top={10}/>
+                                        <Box borderTop={'dashed 1px #ccc'}
+                                             textAlign={'center'}
+                                             position={'relative'}
+                                             height={'0px'}
+                                             mt={3}
+                                             mr={5}
+                                        >
+                                            <FlightIcon color={'secondary'} sx={{
                                               verticalAlign: 'bottom',
                                               mr: 1,
+                                              transform: 'rotate(90deg)',
+                                              bottom: '-14px',
+                                              position: 'absolute',
                                             }}/>
-                    <CsTypography weight={'regular'}
-                                  size={'extraSmall'}>connection</CsTypography>
-                  </>}/>} label={''}/>
-              </RadioGroup>
-            </FormControl>
-            <Box mb={4}/>
-            <Grid container spacing={6}>
-              <Grid md={6} item>
-                <Controller
-                  control={control}
-                  {...register('journeys.0.flight')}
-                  render={({ field }) => <TextField
-                    inputProps={{ maxLength: 8 }}
-                    value={flightNumber1}
-                    fullWidth
-                    label={translate('flight_info.placeholder')}
-                    placeholder={`${translate('flight')}#`}
-                    onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-                  />
-                  }
-                />
-              </Grid>
-              <Grid md={2} item>
-                <Controller
-                  control={control}
-                  {...register('journeys.0.stops.departure.date')}
-                  render={({ field }) => {
-                    if (!moment.isMoment(field.value) && field.value) {
-                      field.value = moment(field.value);
-                    }
-                    return <DatePicker
-                      shouldDisableDate={shouldDisableDate}
-                      format={'MMMM Do YYYY'}
-                      label={translate('flight_info.departure_date')}
-                      disablePast
-                      slotProps={{
-                        textField: (params) => <TextField {...params} fullWidth color={'secondary'}
-                                                          size={'medium'}/>,
-                      }}
-                      {...field}
-                      onChange={() => false}
-                      onAccept={(newValue) => field.onChange(newValue)}
-                    />;
-                  }
-                  }
-                />
+                                        </Box>
+                                        <PulsingBlob left={0} top={10}/>
 
-              </Grid>
-              <Grid md={2} item>
-                <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant} bags={+bagMedium}
-                                  main="adult" label={'adult'}/>
-              </Grid>
-              <Grid md={2} item>
-                <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant} bags={+bagMedium}
-                                  main="bags" label={'bags'}/>
+                                        <Box display={'inline-block'} mt={3}>
+                                            <CsTypography size={'tinyText'}>{secondFlightDuration}</CsTypography>
+                                            <Box mb={1}/>
+                                            <CsTypography
+                                                weight={'bold'}>{secondFlightDetails.carrierFsCode} {secondFlightDetails.flightNumber}</CsTypography>
+                                        </Box>
+                                    </Grid>
+                                    <Grid md={1} textAlign={'right'}>
 
-              </Grid>
-            </Grid>
-          </Box>
-          {firstFlightDetails && <><Ticket reflectColor={'white.main'} backgroundColor={'grey.100'}
-                                           sx={{ borderColor: 'grey.200' }}>
-            <TicketContent>
-              <Grid container>
-                <Grid md={1} textAlign={'left'}>
+                                        <Box textAlign={'right'}>
+                                            <CsTypography
+                                                weight={'bold'}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
+                                            <Box/>
+                                            <CsTypography
+                                                size={'tinyText'}>{secondFlightDetails.arrivalAirport.city}</CsTypography>
+                                        </Box>
+                                        <Box textAlign={'right'} mt={2}>
+                                            <CsTypography
+                                                noWrap
+                                                weight={'bold'}>{moment(secondFlightDetails.arrivalDate)
+                                                  .format('hh:mm A')}</CsTypography>
+                                            <Box/>
+                                            <CsTypography
+                                                noWrap
+                                                size={'tinyText'}>{moment(secondFlightDetails.arrivalDate)
+                                                  .format('LL')}</CsTypography>
+                                        </Box>
+                                    </Grid>
+                                </Grid>
+                            </TicketContent>
+                        </Ticket>
+                            <Box mb={5}/>
+                            <Grid container spacing={10}>
+                                <Grid item md={6}>
+                                    <CsTypography size={'extraSmall'}>Departure Terminal</CsTypography>
+                                    <Box mb={3}/>
+                                    <CsBaseSelect
+                                        value={secondDepartureTerminal}
+                                        options={secondFlightDetails.departureAirport.terminals.map((terminal) => ({
+                                          label: terminal.terminal_name,
+                                          value: terminal.id,
+                                        }))}/>
+                                </Grid>
+                                <Grid item md={6}>
+                                    <CsTypography size={'extraSmall'}>Arrival Terminal</CsTypography>
+                                    <Box mb={3}/>
+                                    <CsBaseSelect
+                                        value={secondArrivalTerminal}
+                                        options={secondFlightDetails.arrivalAirport.terminals.map((terminal) => ({
+                                          label: terminal.terminal_name,
+                                          value: terminal.id,
+                                        }))}/>
 
-                  <Box textAlign={'left'}>
-                    <CsTypography
-                      weight={'bold'}>{firstFlightDetails.departureAirport.iata}</CsTypography>
-                    <Box/>
-                    <CsTypography
-                      size={'tinyText'}>{firstFlightDetails.departureAirport.city}</CsTypography>
-                  </Box>
-                  <Box textAlign={'left'} mt={2}>
-                    <CsTypography
-                      translate={false}
-                      noWrap weight={'bold'}>{moment(firstFlightDetails.departureDate)
-                        .format('hh:mm A')}</CsTypography>
-                    <Box/>
-                    <CsTypography
-                      translate={false}
-                      noWrap
-                      size={'tinyText'}>{moment(firstFlightDetails.departureDate)
-                        .format('LL')}</CsTypography>
-                  </Box>
-                </Grid>
-                <Grid md={10} textAlign={'center'} position={'relative'}>
-                  <PulsingBlob right={20} top={10}/>
-                  <Box borderTop={'dashed 1px #ccc'}
-                       textAlign={'center'}
-                       position={'relative'}
-                       height={'0px'}
-                       mt={3}
-                       mr={5}
-                  >
-                    <FlightIcon color={'secondary'} sx={{
-                      verticalAlign: 'bottom',
-                      mr: 1,
-                      transform: 'rotate(90deg)',
-                      bottom: '-14px',
-                      position: 'absolute',
-                    }}/>
-                  </Box>
-                  <PulsingBlob left={0} top={10}/>
-
-                  <Box display={'inline-block'} mt={3}>
-                    <CsTypography size={'tinyText'} translate={false}>{firstFlightDuration}</CsTypography>
-                    <Box mb={1}/>
-                    <CsTypography translate={false}
-                      weight={'bold'}>{firstFlightDetails.carrierFsCode} {firstFlightDetails.flightNumber}</CsTypography>
-                  </Box>
-                </Grid>
-                <Grid md={1} textAlign={'right'}>
-
-                  <Box textAlign={'right'}>
-                    <CsTypography
-                      weight={'bold'}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
-                    <Box/>
-                    <CsTypography
-                      size={'tinyText'}>{firstFlightDetails.arrivalAirport.city}</CsTypography>
-                  </Box>
-                  <Box textAlign={'right'} mt={2}>
-                    <CsTypography
-                      noWrap
-                      translate={false}
-                      weight={'bold'}>{moment(firstFlightDetails.arrivalDate)
-                        .format('hh:mm A')}</CsTypography>
-                    <Box/>
-                    <CsTypography
-                      noWrap
-                      translate={false}
-                      size={'tinyText'}>{moment(firstFlightDetails.arrivalDate)
-                        .format('LL')}</CsTypography>
-                  </Box>
-                </Grid>
-              </Grid>
-            </TicketContent>
-          </Ticket>
-            <Box mb={5}/>
-            <Grid container spacing={10}>
-              <Grid item md={6}>
-                <CsTypography size={'extraSmall'}>departure</CsTypography>
-                <CsTypography style={{ marginLeft: 4 }} size={'extraSmall'}>terminal</CsTypography>
-                <Box mb={3}/>
-                <CsBaseSelect
-                  value={firstDepartureTerminal}
-                  options={firstFlightDetails.departureAirport.terminals.map((terminal) => ({
-                    label: terminal.terminal_name,
-                    value: terminal.id,
-                  }))}/>
-              </Grid>
-              <Grid item md={6}>
-                <CsTypography size={'extraSmall'}>arrival</CsTypography>
-                <CsTypography size={'extraSmall'} style={{ marginLeft: 4 }}>terminal</CsTypography>
-                <Box mb={3}/>
-                <CsBaseSelect
-                  value={firstArrivalTerminal}
-                  options={firstFlightDetails.arrivalAirport.terminals.map((terminal) => ({
-                    label: terminal.terminal_name,
-                    value: terminal.id,
-                  }))}/>
-
-              </Grid>
-            </Grid>
-          </>}
-        </Box>
-        {stopType === 'connection' && <>
-          <Divider sx={{ mt: 8 }}/>
-          {!isConnectionFlight
-            && <Alert severity="error" variant={'filled'}>Please note that we consider a connection service as two separate
-              services if the layover is more than 6 hours. Kindly book this as an arrival and a departure service
-              separately.</Alert>}
-          <Box mt={10}>
-            <Box mb={5}>
-              <Box mb={4}/>
-              <Grid container spacing={6}>
-                <Grid md={6} item>
-                  <Controller
-                    control={control}
-                    {...register('journeys.1.flight')}
-                    render={({ field }) => <TextField
-                      inputProps={{ maxLength: 8 }}
-                      value={flightNumber2}
-                      fullWidth
-                      label={translate('flight_info.placeholder')}
-                      placeholder="FLIGHT#"
-                      onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-                    />
-                    }
-                  />
-                </Grid>
-                <Grid md={2} item>
-                  <Controller
-                    control={control}
-                    defaultValue={flight2DepartureDate}
-                    {...register('journeys.1.stops.departure.date')}
-                    render={({ field }) => {
-                      if (!moment.isMoment(field.value) && field.value) {
-                        field.value = moment(field.value);
-                      }
-
-                      return <DatePicker
-                        shouldDisableDate={shouldDisableDate}
-                        format={'MMMM Do YYYY'}
-                        label={'Departure Date'}
-                        disablePast
-                        slotProps={{
-                          textField: (params) => <TextField {...params} fullWidth color={'secondary'}
-                                                            size={'medium'}/>,
-                        }}
-                        {...field}
-                        onChange={() => false}
-                        onAccept={(newValue) => field.onChange(newValue)}
-                      />;
-                    }
-                    }
-                  />
-
-                </Grid>
-              </Grid>
-            </Box>
-            {secondFlightDetails && <><Ticket reflectColor={'white.main'} backgroundColor={'grey.100'}
-                                              sx={{ borderColor: 'grey.200' }}>
-              <TicketContent>
-                <Grid container>
-                  <Grid md={1} textAlign={'left'}>
-
-                    <Box textAlign={'left'}>
-                      <CsTypography
-                        weight={'bold'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
-                      <Box/>
-                      <CsTypography
-                        size={'tinyText'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                </Grid>
+                            </Grid>
+                        </>}
                     </Box>
-                    <Box textAlign={'left'} mt={2}>
-                      <CsTypography
-                        noWrap weight={'bold'}>{moment(secondFlightDetails.departureDate)
-                          .format('hh:mm A')}</CsTypography>
-                      <Box/>
-                      <CsTypography
-                        noWrap size={'tinyText'}>{moment(secondFlightDetails.departureDate)
-                          .format('LL')}</CsTypography>
-                    </Box>
-                  </Grid>
-                  <Grid md={10} textAlign={'center'} position={'relative'}>
-                    <PulsingBlob right={20} top={10}/>
-                    <Box borderTop={'dashed 1px #ccc'}
-                         textAlign={'center'}
-                         position={'relative'}
-                         height={'0px'}
-                         mt={3}
-                         mr={5}
-                    >
-                      <FlightIcon color={'secondary'} sx={{
-                        verticalAlign: 'bottom',
-                        mr: 1,
-                        transform: 'rotate(90deg)',
-                        bottom: '-14px',
-                        position: 'absolute',
-                      }}/>
-                    </Box>
-                    <PulsingBlob left={0} top={10}/>
+                </>}
+                <Box my={7} bgcolor={'secondary.main'} color={'white.main'} p={5} borderRadius={2.5}
+                     textAlign={'center'}>
+                    <CsTypography>hint.book_pax</CsTypography>
+                </Box>
 
-                    <Box display={'inline-block'} mt={3}>
-                      <CsTypography size={'tinyText'}>{secondFlightDuration}</CsTypography>
-                      <Box mb={1}/>
-                      <CsTypography
-                        weight={'bold'}>{secondFlightDetails.carrierFsCode} {secondFlightDetails.flightNumber}</CsTypography>
-                    </Box>
-                  </Grid>
-                  <Grid md={1} textAlign={'right'}>
+                {firstFlightDetails && <ServiceList
+                    type={'departure'}
+                    terminal={firstDepartureTerminal}
+                    defaultExpanded={stopType === 'departure'}
+                    airport={firstFlightDetails.departureAirport}
+                    onAdd={(selectedServices: any) => addService('departure', selectedServices, 0)}
+                />}
 
-                    <Box textAlign={'right'}>
-                      <CsTypography
-                        weight={'bold'}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
-                      <Box/>
-                      <CsTypography
-                        size={'tinyText'}>{secondFlightDetails.arrivalAirport.city}</CsTypography>
-                    </Box>
-                    <Box textAlign={'right'} mt={2}>
-                      <CsTypography
-                        noWrap
-                        weight={'bold'}>{moment(secondFlightDetails.arrivalDate)
-                          .format('hh:mm A')}</CsTypography>
-                      <Box/>
-                      <CsTypography
-                        noWrap
-                        size={'tinyText'}>{moment(secondFlightDetails.arrivalDate)
-                          .format('LL')}</CsTypography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </TicketContent>
-            </Ticket>
-              <Box mb={5}/>
-              <Grid container spacing={10}>
-                <Grid item md={6}>
-                  <CsTypography size={'extraSmall'}>Departure Terminal</CsTypography>
-                  <Box mb={3}/>
-                  <CsBaseSelect
-                    value={secondDepartureTerminal}
-                    options={secondFlightDetails.departureAirport.terminals.map((terminal) => ({
-                      label: terminal.terminal_name,
-                      value: terminal.id,
-                    }))}/>
-                </Grid>
-                <Grid item md={6}>
-                  <CsTypography size={'extraSmall'}>Arrival Terminal</CsTypography>
-                  <Box mb={3}/>
-                  <CsBaseSelect
-                    value={secondArrivalTerminal}
-                    options={secondFlightDetails.arrivalAirport.terminals.map((terminal) => ({
-                      label: terminal.terminal_name,
-                      value: terminal.id,
-                    }))}/>
+                {firstFlightDetails && stopType !== 'connection' && <ServiceList
+                    type={'arrival'}
+                    terminal={firstArrivalTerminal}
+                    defaultExpanded={stopType === 'arrival'}
+                    airport={firstFlightDetails.arrivalAirport}
+                    onAdd={(selectedServices: any) => addService('arrival', selectedServices, 0)}
+                />}
 
-                </Grid>
-              </Grid>
-            </>}
-          </Box>
-        </>}
-        <Box my={7} bgcolor={'secondary.main'} color={'white.main'} p={5} borderRadius={2.5}
-             textAlign={'center'}>
-          <CsTypography>hint.book_pax</CsTypography>
-        </Box>
+                {secondFlightDetails && stopType === 'connection'
+                    && <ServiceList
+                        type={'connection'}
+                        terminal={secondDepartureTerminal}
+                        defaultExpanded={stopType === 'connection'}
+                        airport={secondFlightDetails.departureAirport}
+                        onAdd={(selectedServices: any) => addService('departure', selectedServices, 1)}
+                    />}
 
-        {firstFlightDetails && <ServiceList
-          type={'departure'}
-          terminal={firstDepartureTerminal}
-          defaultExpanded={stopType === 'departure'}
-          airport={firstFlightDetails.departureAirport}
-          onAdd={(selectedServices: any) => addService('departure', selectedServices, 0)}
-        />}
+                {secondFlightDetails && stopType === 'connection'
+                    && <ServiceList
+                        type={'arrival'}
+                        terminal={secondArrivalTerminal}
+                        airport={secondFlightDetails.arrivalAirport}
+                        onAdd={(selectedServices: any) => addService('arrival', selectedServices, 1)}
+                    />}
+                <Box mt={7} textAlign={'center'}>
+                    <GButton onClick={handleSubmit} color={'secondary'}
+                             disabled={!isConnectionFlight && stopType === 'connection'}>buttons.add_service_cart</GButton>
+                </Box>
 
-        {firstFlightDetails && stopType !== 'connection' && <ServiceList
-          type={'arrival'}
-          terminal={firstArrivalTerminal}
-          defaultExpanded={stopType === 'arrival'}
-          airport={firstFlightDetails.arrivalAirport}
-          onAdd={(selectedServices: any) => addService('arrival', selectedServices, 0)}
-        />}
-
-        {secondFlightDetails && stopType === 'connection'
-          && <ServiceList
-            type={'connection'}
-            terminal={secondDepartureTerminal}
-            defaultExpanded={stopType === 'connection'}
-            airport={secondFlightDetails.departureAirport}
-            onAdd={(selectedServices: any) => addService('departure', selectedServices, 1)}
-          />}
-
-        {secondFlightDetails && stopType === 'connection'
-          && <ServiceList
-            type={'arrival'}
-            terminal={secondArrivalTerminal}
-            airport={secondFlightDetails.arrivalAirport}
-            onAdd={(selectedServices: any) => addService('arrival', selectedServices, 1)}
-          />}
-        <Box mt={7} textAlign={'center'}>
-          <GButton onClick={handleSubmit} color={'secondary'}
-                   disabled={!isConnectionFlight && stopType === 'connection'}>buttons.add_service_cart</GButton>
-        </Box>
-
-      </CardContent>
-    </PaddedBox>
-    <Footer mt={30}/>
-  </div>;
+            </CardContent>
+        </PaddedBox>
+        <Footer mt={30}/>
+    </div>;
 }
 
 export default forwardRef(BookingForm);

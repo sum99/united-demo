@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import camelcaseKeys from 'camelcase-keys';
 import moment from 'moment';
 
@@ -65,5 +65,4 @@ export function getRate(data: any) {
 export function clearCart() {
   localStorage.removeItem('journeys');
   localStorage.removeItem('bookingId');
-  localStorage.removeItem('booker');
 }

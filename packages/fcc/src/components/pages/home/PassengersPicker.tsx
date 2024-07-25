@@ -4,14 +4,14 @@ import Popper from '@mui/material/Popper';
 import Grow from '@mui/material/Grow';
 import Paper from '@mui/material/Paper';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
-import { Box } from '@/theme/proxy/material';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
-import GButton from '@/components/elements/GButton/GButton';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Grid from '@mui/material/Grid';
-import GNumberInput from '@/components/elements/GNumberInput/GNumberInput';
-import { styled } from '@/theme/proxy/style';
+import GNumberInput from 'gac/src/components/elements/GNumberInput/GNumberInput';
 import { Theme } from '@mui/system';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { styled } from '@/theme/proxy/style';
+import { Box } from '@/theme/proxy/material';
 
 const BoxStyled = styled(Box)(({ theme }: { theme: Theme }) => ({
   '& button': {
@@ -21,7 +21,7 @@ const BoxStyled = styled(Box)(({ theme }: { theme: Theme }) => ({
 
 export default function PassengersPicker({
   onChange, adult, child, infant, bags, main, label, ...props
-}:any) {
+}: any) {
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLButtonElement>(null);
   const [formData, setFormData] = useState({
@@ -56,12 +56,13 @@ export default function PassengersPicker({
   return (
         <>
             <BoxStyled {...props}>
-              <Box width={'100%'} ref={anchorRef}>
-                <GButton color={'secondary'} fullWidth variant={'outlined'} onClick={handleToggle}
-                         endIcon={<KeyboardArrowDownIcon color={'primary'}/>}>
-                  <CsTypography color={'primary'}>{formData[main]} <CsTypography color={'primary'}>{label}</CsTypography></CsTypography>
-                </GButton>
-              </Box>
+                <Box width={'100%'} ref={anchorRef}>
+                    <GButton color={'secondary'} fullWidth variant={'outlined'} onClick={handleToggle}
+                             endIcon={<KeyboardArrowDownIcon color={'primary'}/>}>
+                        <CsTypography color={'primary'}>{formData[main]} <CsTypography
+                            color={'primary'}>{label}</CsTypography></CsTypography>
+                    </GButton>
+                </Box>
             </BoxStyled>
             <Popper
                 open={open}
@@ -101,7 +102,8 @@ export default function PassengersPicker({
 
                                             <Grid item md={6} mt={1}>
                                                 <CsTypography weight={'bold'}>child</CsTypography> <CsTypography
-                                                color={'grey'} weight={'bold'} translate={false}>(2y - 12y)</CsTypography>
+                                                color={'grey'} weight={'bold'} translate={false}>(2y -
+                                                12y)</CsTypography>
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
@@ -112,12 +114,13 @@ export default function PassengersPicker({
 
                                             <Grid item md={6} mt={1}>
                                                 <CsTypography weight={'bold'}>infant</CsTypography> (<CsTypography
-                                                color={'grey'} weight={'bold'} variable={{ value: '2y' }} size={'verySmall'}>passenger.below</CsTypography>)
+                                                color={'grey'} weight={'bold'} variable={{ value: '2y' }}
+                                                size={'verySmall'}>passenger.below</CsTypography>)
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
                                                     value={formData.infant} min={0} max={10} defaultValue={0}
-                                                              onChange={(e, num) => handlePassengerChange('infant', num)}/>
+                                                    onChange={(e, num) => handlePassengerChange('infant', num)}/>
                                             </Grid>
 
                                             <Grid item md={6} mt={1}>
@@ -126,7 +129,7 @@ export default function PassengersPicker({
                                             <Grid item md={6}>
                                                 <GNumberInput
                                                     value={formData.bags} min={0} max={10} defaultValue={0}
-                                                              onChange={(e, num) => handlePassengerChange('bags', num)}/>
+                                                    onChange={(e, num) => handlePassengerChange('bags', num)}/>
                                             </Grid>
 
                                         </Grid>

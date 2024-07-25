@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 
 export default function Booking() {
   return <>
-        <Box >
+        <Box>
             <Box sx={{
               top: 0,
               height: '65vh;',

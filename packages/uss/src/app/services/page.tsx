@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import {
   Box, Divider, ImageListItem as MuiImageListItem, li,
 } from '@mui/material';
@@ -9,7 +9,7 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 import { AccordionProps } from '@mui/material/Accordion';
 import styled from '@mui/material/styles/styled';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Paper from '@mui/material/Paper';
 import Image from 'next/image';
 import ImageListItemBar from '@mui/material/ImageListItemBar';
@@ -317,7 +317,7 @@ export default function Booking() {
                                     title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
                                                          component={'div'} size={'small'}
                                                          weight={'bold'}>
-                                        <CsTypography>{item.title}</CsTypography>
+                                        <CsTypography color={'white.main'}>{item.title}</CsTypography>
 
                                     </CsTypography>}/>
                             </ImageListItem>

@@ -1,12 +1,16 @@
 import { Box } from '@mui/material';
 import { BoxOwnProps } from '@mui/system';
-import { useTheme } from '@mui/material/styles';
 import Image from 'next/image';
+import React from 'react';
 
 export default function TallLogo(props: BoxOwnProps) {
-  const theme = useTheme();
-
-  return <Box display={'inline-block'} {...props}>
-      <Image src={'/logo.png'} alt={''} height={50} width={280}/>
-  </Box>;
+  return <Box display={'inline-block'} {...props} sx={{
+    backgroundColor: '#747474',
+    p: 4,
+    borderRadius: 1,
+    width: 'auto',
+    display: 'inline-block',
+  }}>
+        <Image src={'/logo.png'} width={180} height={16} alt={''}/>
+    </Box>;
 }

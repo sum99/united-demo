@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import {
   Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper,
 } from '@mui/material';
@@ -13,7 +13,7 @@ import { tableCellClasses } from '@mui/material/TableCell';
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: theme.palette.primary.dark,
-    color: theme.palette.common.white,
+    color: 'white',
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,

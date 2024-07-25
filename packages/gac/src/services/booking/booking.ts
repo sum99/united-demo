@@ -1,4 +1,4 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import camelcaseKeys from 'camelcase-keys';
 import moment from 'moment';
 
@@ -59,6 +59,16 @@ export function getRate(data: any) {
     data,
   })
     .then((a) => a)
+    .finally(() => true);
+}
+
+export function getBooking(id: number) {
+  return request({
+    method: 'GET',
+    path: `bookings/${id}`,
+    requestType: 'json',
+  })
+    .then((a) => a.data.data)
     .finally(() => true);
 }
 

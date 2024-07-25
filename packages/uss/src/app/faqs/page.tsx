@@ -1,17 +1,17 @@
 'use client';
 
 import React from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { AccordionDetails, Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import MuiAccordionSummary, { AccordionSummaryProps } from '@mui/material/AccordionSummary';
 import styled from '@mui/material/styles/styled';
 import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
 import Grid from '@mui/material/Grid';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CsLink from '@/components/elements/CsLink/CsLink';
+import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -203,7 +203,8 @@ export default function Booking() {
                             aria-controls="panel2a-content"
                             id="panel2a-header"
                         >
-                            <CsTypography weight={'bold'}>How do I book United Signature Service for my upcoming trip?</CsTypography>
+                            <CsTypography weight={'bold'}>How do I book United Signature Service for my upcoming
+                                trip?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -219,7 +220,8 @@ export default function Booking() {
                             aria-controls="panel3a-content"
                             id="panel3a-header"
                         >
-                            <CsTypography weight={'bold'}>Where will my United Signature Service concierge meet me?</CsTypography>
+                            <CsTypography weight={'bold'}>Where will my United Signature Service concierge meet
+                                me?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -292,7 +294,8 @@ export default function Booking() {
                             aria-controls="panel7a-content"
                             id="panel7a-header"
                         >
-                            <CsTypography weight={'bold'}>What if I need special assistance (such as a wheelchair)?</CsTypography>
+                            <CsTypography weight={'bold'}>What if I need special assistance (such as a
+                                wheelchair)?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
@@ -310,7 +313,8 @@ export default function Booking() {
                             aria-controls="panel8a-content"
                             id="panel8a-header"
                         >
-                            <CsTypography weight={'bold'}>Do I need to tip the United Signature Service concierge?</CsTypography>
+                            <CsTypography weight={'bold'}>Do I need to tip the United Signature Service
+                                concierge?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>

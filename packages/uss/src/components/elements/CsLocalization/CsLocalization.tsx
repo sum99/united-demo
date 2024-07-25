@@ -63,11 +63,11 @@ export default function CsLocalization() {
   }, [open]);
 
   return (
-    <Stack direction="row" spacing={2} height={'3rem'}>
+        <Stack direction="row" spacing={2} height={'3rem'}>
             <div>
                 {selectedLanguage ? <Box onClick={handleToggle} ref={anchorRef} sx={{ cursor: 'pointer' }}>
                     <Image
-                      style={{ margin: '10px 0px' }}
+                        style={{ margin: '10px 0px' }}
                         src={`/languages/${selectedLanguage?.toLowerCase()}.svg`}
                         alt="Language"
                         width={30}

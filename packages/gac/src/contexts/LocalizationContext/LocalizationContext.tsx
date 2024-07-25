@@ -30,7 +30,7 @@ export function LocalizationProvider({ children }: React.PropsWithChildren<any>)
 
   return (
         <LocalizationContext.Provider value={contextValue}>
-          {children}
+            {children}
         </LocalizationContext.Provider>
   );
 }

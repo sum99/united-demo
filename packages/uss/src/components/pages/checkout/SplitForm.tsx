@@ -7,16 +7,16 @@ import {
   ElementsConsumer,
   useElements,
 } from '@stripe/react-stripe-js';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { loadStripe } from '@stripe/stripe-js/pure';
 
 import { Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { useRouter } from 'next/navigation';
 import { clearCart } from '@/services/booking/booking';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 
 const useOptions = () => useMemo(
   () => ({
@@ -133,32 +133,35 @@ const SplitForm = ({
         <>
             <form onSubmit={handleSubmit}>
 
-              <Grid container spacing={10}>
-                <Grid md={12} item>
-                  <label>
-                    <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Card number</CsTypography>
-                    <CardNumberElement options={options} onChange={handleCard}/>
-                  </label>
-                </Grid>
-                <Grid md={6} item>
-                  <label>
-                   <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Expiration date</CsTypography>
-                    <CardExpiryElement options={options}/>
-                  </label>
-                </Grid>
-                <Grid md={6} item>
-                  <label>
-                    <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>CVC</CsTypography>
-                    <CardCvcElement options={options}/>
-                  </label>
-                </Grid>
-                <Grid md={12} item>
+                <Grid container spacing={10}>
+                    <Grid md={12} item>
+                        <label>
+                            <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Card
+                                number</CsTypography>
+                            <CardNumberElement options={options} onChange={handleCard}/>
+                        </label>
+                    </Grid>
+                    <Grid md={6} item>
+                        <label>
+                            <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Expiration
+                                date</CsTypography>
+                            <CardExpiryElement options={options}/>
+                        </label>
+                    </Grid>
+                    <Grid md={6} item>
+                        <label>
+                            <CsTypography style={{ marginBottom: '10px' }} color={'white.main'}
+                                          component={'div'}>CVC</CsTypography>
+                            <CardCvcElement options={options}/>
+                        </label>
+                    </Grid>
+                    <Grid md={12} item>
+                    </Grid>
+
                 </Grid>
 
-              </Grid>
-
-              {!canPay && brand !== 'unknown'
-                && (
+                {!canPay && brand !== 'unknown'
+                    && (
                         <Box
                             mb={2}
                             p={2}
@@ -170,17 +173,17 @@ const SplitForm = ({
                             {`${brand?.charAt(0)
                               .toUpperCase() + brand.slice(1)} is not supported!`}
                         </Box>
-                )}
+                    )}
 
                 <Box/>
                 <GButton
-                  fullWidth
+                    fullWidth
                     color="primary"
                     variant="contained"
                     type="submit"
                     disabled={!stripe || loading || !canPay}
                 >
-                   <CsTypography>{statusText}</CsTypography>
+                    <CsTypography>{statusText}</CsTypography>
                 </GButton>
             </form>
         </>

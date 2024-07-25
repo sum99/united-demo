@@ -1,10 +1,10 @@
 import React, { forwardRef } from 'react';
 import { Alert, SelectProps } from '@mui/material';
-import CsTypography, { CsTypographyProps } from '@/components/elements/CsTypography/CsTypography';
+import CsTypography, { CsTypographyProps } from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Box } from '@mui/system';
 import { Controller, RegisterOptions } from 'react-hook-form';
 import { Control } from 'react-hook-form/dist/types';
-import CsBaseSelect from '@/components/elements/CsSelect/CsBaseSelect';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
 
 interface CsSelectProps extends SelectProps {
     options?: { value: any; label: string }[];

@@ -1,14 +1,14 @@
 'use client';
 
 import React, { forwardRef } from 'react';
-import { Box, CheckboxProps } from '@/theme/proxy/material';
-import { Done } from '@/theme/proxy/icons';
-import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Controller } from 'react-hook-form';
 import { Alert, FormControlLabel } from '@mui/material';
-import CsBaseCheckbox from '@/components/elements/CsCheckbox/CsBaseCheckbox';
+import CsBaseCheckbox from 'gac/src/components/elements/CsCheckbox/CsBaseCheckbox';
+import { styled } from '@/theme/proxy/style';
+import { Done } from '@/theme/proxy/icons';
+import { Box, CheckboxProps } from '@/theme/proxy/material';
 
 type CsCheckboxProps = CheckboxProps
 

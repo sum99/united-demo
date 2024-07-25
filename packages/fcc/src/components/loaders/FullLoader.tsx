@@ -1,9 +1,9 @@
 'use client';
 
-import { Box } from '@/theme/proxy/material';
 import React from 'react';
-import TallLogo from '@/components/elements/Logos/TallLogo';
 import { LinearProgress } from '@mui/material';
+import { Box } from '@/theme/proxy/material';
+import Image from 'next/image';
 
 const SvgComponent = () => (
     <>
@@ -16,10 +16,10 @@ const SvgComponent = () => (
               width: '100%',
               textAlign: 'center',
             }}>
-            <TallLogo minWidth={'96px'} color={'#70c4bd'}/>
-            <Box />
+            <Image src={'/mini-logo.png'} width={100} height={100} alt={''}/>
+            <Box/>
             <Box sx={{ width: '20%', display: 'inline-block', marginTop: '30px' }}>
-                <LinearProgress />
+                <LinearProgress/>
             </Box>
         </div>
     </>

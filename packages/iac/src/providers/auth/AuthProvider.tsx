@@ -1,8 +1,8 @@
 'use client';
 
 import React, { ReactNode, useEffect, useState } from 'react';
-import request from '@/services/request';
-import FullLoader from '@/components/loaders/FullLoader';
+import request from 'gac/src/services/request';
+import FullLoader from 'gac/src/components/loaders/FullLoader';
 
 interface Props {
     children: ReactNode;
@@ -31,27 +31,27 @@ function AuthProvider({ children }: Props) {
   }, []);
 
   /* const { status } = useSession();
-    const pathname = usePathname();
-    const router = useRouter();
+      const pathname = usePathname();
+      const router = useRouter();
 
-    const authenticatedNeed = onlyAuth.some((path: string) => pathname.startsWith(path));
-    const unauthenticatedNeed = onlyPublic.some((path: string) => pathname.startsWith(path));
+      const authenticatedNeed = onlyAuth.some((path: string) => pathname.startsWith(path));
+      const unauthenticatedNeed = onlyPublic.some((path: string) => pathname.startsWith(path));
 
-    if (status === 'loading') {
-      return (<FullLoader loading/>);
-    }
+      if (status === 'loading') {
+        return (<FullLoader loading/>);
+      }
 
-    if (authenticatedNeed && status === 'unauthenticated') {
-      // router.replace('/login');
-      // return <></>;
-    }
+      if (authenticatedNeed && status === 'unauthenticated') {
+        // router.replace('/login');
+        // return <></>;
+      }
 
-    if (unauthenticatedNeed && status === 'authenticated') {
-      router.replace(defaultAuthPath);
-      // return <></>;
-    } */
+      if (unauthenticatedNeed && status === 'authenticated') {
+        router.replace(defaultAuthPath);
+        // return <></>;
+      } */
   if (loading) {
-    return (<FullLoader />);
+    return (<FullLoader/>);
   }
   return <>{children}</>;
 }

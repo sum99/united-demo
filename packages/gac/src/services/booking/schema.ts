@@ -1,5 +1,4 @@
 import * as Yup from 'yup';
-import { ServiceType } from '@/types/booking';
 
 const flightSchema = Yup.object().shape({
   flight: Yup.string()

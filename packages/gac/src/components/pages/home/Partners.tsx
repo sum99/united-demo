@@ -1,10 +1,10 @@
 import React from 'react';
 import { Box, BoxOwnProps } from '@mui/system';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import 'swiper/css';
 import 'swiper/css/autoplay';
-import GButton from '@/components/elements/GButton/GButton';
+import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
 import { CardContent, Stack } from '@mui/material';
@@ -64,11 +64,11 @@ export default function Partners(props: BoxOwnProps) {
             >
                 <Box sx={{ padding: '150px 20%', position: 'relative' }}>
                     <CsTypography size={'medium'} weight={'bold'} color={'primary'}>
-                       home.vision.cta
+                        home.vision.cta
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography size={'large'} weight={'bold'} color={'white.main'}>
-                      home.vision.offer
+                        home.vision.offer
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography component={'div'} color={'primary'} size={'regular'}>
@@ -84,8 +84,8 @@ export default function Partners(props: BoxOwnProps) {
                         size={'large'}
                         disableElevation
                         disableRipple>
-                      {translate('home.vision.book')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                alt={'long-arrow'}/>
+                        {translate('home.vision.book')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                              alt={'long-arrow'}/>
                     </GButton>
                 </Box>
             </Box>

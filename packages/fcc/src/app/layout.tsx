@@ -1,10 +1,10 @@
-import MuiWrapper from '@/theme/MuiWrapper';
+import MuiWrapper from 'gac/src/theme/MuiWrapper';
 import React from 'react';
-import Localization from '@/components/system/Localization';
+import Localization from 'gac/src/components/system/Localization';
 import { inter } from '@/theme/typography';
-import AuthProvider from '@/providers/auth/AuthProvider';
-import Script from 'next/script';
+import AuthProvider from 'gac/src/providers/auth/AuthProvider';
 import './global.css';
+import { BookerProvider } from 'gac/src/providers/auth/BookerProvider';
 
 export async function generateMetadata() {
   return {
@@ -20,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode, pa
         <Localization>
             <MuiWrapper>
                 <AuthProvider>
-                    {children}
+                    <BookerProvider>
+                        {children}
+                    </BookerProvider>
                 </AuthProvider>
             </MuiWrapper>
         </Localization>

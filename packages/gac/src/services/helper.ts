@@ -1,4 +1,5 @@
-import request from '@/services/request';
+import request from 'gac/src/services/request';
+import moment from 'moment';
 
 export function generateUniqueId() {
   return Date.now().toString(36) + Math.random().toString(36).substring(2);
@@ -23,7 +24,7 @@ export async function getCurrencies() {
     .then(((response) => (response.data.data)));
 }
 
-export function getCountryCurrency(code:string) {
+export function getCountryCurrency(code: string) {
   const currencies = [
     { id: 'USD', country: 'US', index: 1 },
     { id: 'EUR', country: 'EU', index: 2 },
@@ -156,3 +157,10 @@ export const shouldDisableDate = (date) => {
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   return diffDays <= 2; // Disable the next 3 days (0, 1, 2)
 };
+
+export function convertMinutes(minutes) {
+  const duration = moment.duration(minutes, 'minutes');
+  const hours = Math.floor(duration.asHours());
+  const mins = duration.minutes();
+  return `${hours} hours and ${mins} minutes`;
+}

@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
-import Footer from '@/components/pages/home/Footer';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
-import BookerDetails from '@/components/pages/cart/BookerDetails';
+import Register from 'gac/src/components/pages/auth/Register';
 
 export default function Booking() {
   const [booker, setBooker] = useState(null);
@@ -52,7 +52,11 @@ export default function Booking() {
         }}>
             <Grid container spacing={10}>
                 <Grid item md={6} textAlign={'left'}>
-                    <BookerDetails onChange={handleBooker} booker={booker}/>
+                    <CsTypography size={'large'} weight={'semiBold'} color={'primary.main'}>
+                        Register Here
+                    </CsTypography>
+                    <Box mb={5}/>
+                    <Register onChange={handleBooker} booker={booker} saveLogins/>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
                     <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>

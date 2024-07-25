@@ -1,32 +1,21 @@
 'use client';
 
-import {
-  Box, Radio, RadioProps, TextField,
-  Grid as GridMui,
-} from '@mui/material';
+import { Box } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from '@/components/pages/home/Footer';
+import Footer from 'gac/src/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import CsTypography from '@/components/elements/CsTypography/CsTypography';
-import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
-import GButton from '@/components/elements/GButton/GButton';
+import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
-import SplitForm from '@/components/pages/checkout/SplitForm';
+import Checkout from 'gac/src/components/pages/checkout/Checkout';
 
-const Grid = styled(GridMui)(({ theme }: { theme: Theme }) => ({
-  '& input, label': {
-    color: theme.palette.white.main,
-  },
-}));
 export default function Booking() {
-  const [bookerId, setBookerId] = useState<number|null>(null);
+  const [bookingId, setBookingId] = useState<number | null>(null);
 
   useEffect(() => {
     const id = localStorage.getItem('bookingId');
     if (id) {
-      setBookerId(+id);
+      setBookingId(+id);
     }
   }, []);
 
@@ -55,7 +44,6 @@ export default function Booking() {
               width: '100%',
             }}>
                 <Header/>
-                <Box mb={20} />
                 <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
                               component={'div'}>
                     Checkout
@@ -64,21 +52,27 @@ export default function Booking() {
         </Box>
 
         <Box sx={{
-          m: '5%', mx: '20%', backgroundColor: 'secondary.main', p: 10, borderRadius: 3, minWidth: '500px', display: 'inline-block', textAlign: 'left',
+          m: '5%',
+          mx: '20%',
+          backgroundColor: 'secondary.main',
+          p: 10,
+          borderRadius: 3,
+          minWidth: '500px',
+          display: 'inline-block',
+          textAlign: 'left',
         }}>
 
-            <Box sx={{ display: 'flex' }} >
+            <Box sx={{ display: 'flex' }}>
                 <Box sx={{ flexGrow: 1 }}>
-                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment Info</CsTypography></Box>
+                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment
+                        Info</CsTypography></Box>
                 <Box>
                     <Image src={Cards} alt={''} height={30}/>
                 </Box>
             </Box>
 
             <Box mb={7}/>
-
-          <SplitForm bookerId={bookerId}/>
-
+            <Checkout bookingId={bookingId}/>
         </Box>
         <Footer mt={30}/>
     </div>;

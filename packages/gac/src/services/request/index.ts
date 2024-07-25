@@ -1,6 +1,6 @@
 import querystring from 'qs';
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import RequestException from '@/services/request/request-exception';
+import RequestException from 'gac/src/services/request/request-exception';
 import { RequestOptions } from './request';
 import ErrorHandler from './error-handler';
 import response from './response';
@@ -45,10 +45,12 @@ const getService = async (options: RequestOptions): Promise<AxiosInstance> => {
 
   if (!options?.noAuth) {
     const token = localStorage.getItem('token');
+    const bookerToken = localStorage.getItem('booker-token');
     headers = {
       ...headers,
       ...{
         Authorization: `Bearer ${token}`,
+        'X-Booker-Auth': `Bearer ${bookerToken}`,
         'X-Tenant-Id': process.env.NEXT_PUBLIC_TENANT_ID,
       },
     };
