@@ -1,0 +1,86 @@
+{
+  "gac": "Globaler Flughafen-Concierge",
+  "header": {
+    "home": "Heim",
+    "about_us": "Über uns",
+    "services": "Dienstleistungen",
+    "corporate_signup": "Unternehmensanmeldung",
+    "contact_us": "Kontaktiere uns"
+  },
+  "flight_info": {
+    "placeholder": "Geben Sie Ihre Flugnummer ein, z. B. ",
+    "departure_date": "Abreisedatum",
+    "departure_date_info": "Ursprüngliches Abflugdatum"
+  },
+  "home": {
+    "welcome": "Willkommen beim Global Airport Concierge",
+    "headline": {
+      "one": "Ihr Pass",
+      "two": "Zum mühelosen Und",
+      "three": "Luxuriöses Reisen"
+    },
+    "cta": "Buchen Sie noch heute",
+    "quote_section": "WILLKOMMEN! ",
+    "services": {
+      "arrival": "Ankunft",
+      "departure": "Abfahrt",
+      "connection": "Verbindung",
+      "service_tips": "Wenn Sie mehr als einen Servicetyp benötigen, können Sie diese im nächsten Schritt einfach hinzufügen. "
+    },
+    "why_choose_us": {
+      "title": "Warum GAC wählen?",
+      "seamless_travel": "NAHTLOSES REISEN DEFINIERT",
+      "seamless_travel_description": "Willkommen in der VIP-Welt von Global Airport Concierge. ",
+      "deals": "ANGEBOTE FÜR JEDES BUDGET",
+      "deals_description": "Unglaubliche Preise für VIP Meet and Assist, Lounge, Chauffeur und andere Passagierdienste weltweit.",
+      "personalized_services": "PERSONALISIERTE DIENSTLEISTUNGEN",
+      "personalized_services_description": "Personalisieren Sie jeden Service an Ihre spezifischen Bedürfnisse. ",
+      "support": "WELTWEITER SUPPORT rund um die Uhr",
+      "support_description": "Unser Kundenservice-Support-Team steht Ihnen 24 Stunden am Tag, 365 Tage im Jahr zur Verfügung! "
+    },
+    "support": {
+      "availability": "WELTWEITER SUPPORT rund um die Uhr",
+      "description": "Unser Kundenservice-Support-Team steht Ihnen 24 Stunden am Tag, 365 Tage im Jahr zur Verfügung! "
+    },
+    "company_info": {
+      "description": "Global Airport Concierge bietet seit über zehn Jahren Flughafen-Passagierdienste mit einem erfahrenen Team von Luftfahrt- und Reiseexperten an, die sich dafür einsetzen, das Reisen reibungslos und stressfrei zu gestalten. ",
+      "learn_more": "Erfahren Sie mehr"
+    },
+    "core_services": {
+      "meet_assist": "Treffen und Unterstützen",
+      "baggage_porter_service": "Gepäckträgerservice",
+      "lounge_access": "Zugang zur Lounge",
+      "car_transfer": "Autotransfer"
+    },
+    "featured_services": "Besondere Dienstleistungen",
+    "ancillary_services": {
+      "baggage_wrap": "Gepäckverpackung",
+      "meeting_conference_rooms": "Besprechungs- und Konferenzräume"
+    },
+    "vision": {
+      "headline": "Unsere Vision",
+      "description": "Nahtlose Innovation im Personenverkehr",
+      "details": "GAC möchte die Reiselandschaft verändern, um sicherzustellen, dass Kunden relevante Produkte angeboten werden und ein personalisiertes Reiseerlebnis haben. ",
+      "cta": "Beginnen Sie Ihre Reise"
+    },
+    "additional_services": {
+      "shopper_service": "SHOPPER-SERVICE",
+      "hotel_bookings": "Hotelbuchungen"
+    },
+    "technology": {
+      "omni_api": {
+        "description": "Dynamische Produkt- und Inhaltsempfehlung für buchungsflussintegrierte Angebote",
+        "response_time": "Systemreaktionszeit ≤600 ms"
+      },
+      "agent_portal": "Zugriffskontrollierte Benutzeroberfläche für Einkäufe im Reisebüro",
+      "white_label": {
+        "description": "Auf Geräte reagierende Website für Einzelkäufe",
+        "upsell_strategies": "Erleichtert Upsell-Strategien nach der Buchung"
+      },
+      "sales_dashboard": "Sehen Sie sich Verkäufe über mehrere Vertriebskanäle in Echtzeit an"
+    },
+    "footer": {
+      "copyright": "© 2024 Global Airport Concierge"
+    }
+  }
+}
