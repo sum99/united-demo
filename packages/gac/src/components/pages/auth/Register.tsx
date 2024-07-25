@@ -23,6 +23,10 @@ export default function Register(props: any) {
     setError(null);
     setSuccess(null);
     const data = getValues();
+    data.contacts = [{
+      type: 'phone',
+      value: data.phone,
+    }];
 
     return request({
       path: 'booker/register',
@@ -34,6 +38,8 @@ export default function Register(props: any) {
         reset();
         if (props?.redirect) {
           window.location.href = props.redirect;
+        } else {
+          window.location.href = '/login';
         }
 
         if (props?.saveLogins) {
@@ -197,15 +203,11 @@ export default function Register(props: any) {
                         </GButton>
                     </Box>
                     <Box sx={{ textAlign: 'center', mt: 3 }}>
-                        <CsTypography>Already have an account? </CsTypography>
-                        <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
-                            <CsTypography>Login</CsTypography></CsLink>
 
-                        {!props?.saveLogins ? <>
-                            <CsTypography style={{ marginLeft: 10 }}>Don't have an account?</CsTypography>
-                            <CsLink
-                                href={`/register?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
-                                <CsTypography>Register now.</CsTypography></CsLink>
+                        {props?.saveLogins ? <>
+                            <CsTypography>Already have an account? </CsTypography>
+                            <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
+                                <CsTypography>Login</CsTypography></CsLink>
                         </> : null}
                     </Box>
                 </form>

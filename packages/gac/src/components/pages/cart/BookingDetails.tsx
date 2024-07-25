@@ -4,8 +4,13 @@ import {
   Accordion as AccordionMui,
   AccordionDetails,
   AccordionSummary as AccordionSummaryMui,
+  Alert,
   Box,
   CardContent,
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup,
   TextField,
   Tooltip,
 } from '@mui/material';
@@ -31,6 +36,7 @@ import Passenger from 'gac/src/components/pages/cart/Passenger';
 import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
+import CsLink from '@/components/elements/CsLink/CsLink';
 
 const orderDetails = {
   flightNumber: 'UA492',
@@ -994,7 +1000,37 @@ export default function BookingDetails() {
                                   return null;
                                 })}
                             </form>
+                            <Box mb={2}/>
 
+                            <Alert color={'info'} icon={false} >
+
+                                <ul>
+                                    <li>
+                                        <CsTypography>
+                                        <CsTypography weight={'bold'}>Returning Guest?</CsTypography> Please <CsLink href={`/login?redirect=${encodeURIComponent('/booking-details')}`}>
+                                        <CsTypography weight={'bold'}>Login</CsTypography></CsLink> to access your
+                                        account.
+                                        </CsTypography>
+                                    </li>
+                                    <li>
+                                        <CsTypography>
+
+                                        <CsTypography weight={'bold'}>New Here?</CsTypography> Join us and  <CsLink
+                                        href={`/register?redirect=${encodeURIComponent('/booking-details')}`}>
+                                        <CsTypography weight={'bold'}>Register now.</CsTypography></CsLink> for a seamless
+                                        experience.
+                                        </CsTypography>
+                                    </li>
+                                    <li>
+                                        <CsTypography>
+                                        <CsTypography weight={'bold'}>Just Browsing?</CsTypography> No problem! <CsTypography weight={'bold'}>Check out as a
+                                            guest</CsTypography> by entering your details below.
+                                        </CsTypography>
+                                    </li>
+                                </ul>
+                            </Alert>
+
+                            <Box mb={5}/>
                             <BookerDetails booker={booker}/>
                         </Box>
                     </CardContent>

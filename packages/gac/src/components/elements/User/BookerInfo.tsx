@@ -36,10 +36,10 @@ export default function BookerInfo({ booker, handleNew }: { booker: User }) {
                 Email: {booker.email}
             </CsTypography>
             <CsTypography size={'small'} component="div">
-                Updated At: {new Date(booker.updated_at).toLocaleString()}
+               Phone: {booker.contacts?.find((item) => item.type === 'phone')?.value ?? ''}
             </CsTypography>
             <Box mt={4}/>
-            <GButton onClick={handleNew}>New</GButton>
+            <GButton onClick={handleNew}>Edit</GButton>
         </CardContent>
     </Card>;
 }

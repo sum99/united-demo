@@ -36,7 +36,7 @@ import getFlightStats, { isConnection } from '@/services/booking/booking';
 import momentTz from 'moment-timezone';
 import { Controller, useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
-import { shouldDisableDate } from '@/services/helper';
+import { convertMinutes, shouldDisableDate } from '@/services/helper';
 import { translate } from '@/lib/i18n';
 
 function BpRadio(props: RadioProps | { label: string }) {
@@ -72,9 +72,8 @@ function BookingForm({ handleSubmit }: any, ref) {
     control,
     watch,
     setValue,
-    getValues,
   } = useFormContext();
-  const adult = watch('journeys.0.adult', searchParams.get('adult'));
+  const adult = watch('journeys.0.adult', searchParams.get('adult') ?? 1);
   const child = watch('journeys.0.child', searchParams.get('child'));
   const infant = watch('journeys.0.infant', searchParams.get('infant'));
   const bagMedium = watch('journeys.0.bagMedium', searchParams.get('bagMedium'));
@@ -132,10 +131,7 @@ function BookingForm({ handleSubmit }: any, ref) {
         .format('YYYY-MM-DD'))
         .then((res) => {
           setFirstFlightDetails(res.flights[0]);
-          const time1 = momentTz.tz(res.flights[0].arrivalDate, res.flights[0].arrivalAirport.time_zone);
-          const time2 = momentTz.tz(res.flights[0].departureDate, res.flights[0].departureAirport.time_zone);
-          const duration = moment.duration(time2.diff(time1))
-            .humanize();
+          const duration = convertMinutes(res.flights[0].elapsedTime);
           setFirstFlightDuration(duration);
 
           const selectedDepartureTerminal = res.flights[0].departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
@@ -191,8 +187,8 @@ function BookingForm({ handleSubmit }: any, ref) {
   useEffect(() => {
     setTimeout(() => {
       setValue('journeys.0.flight', searchParams.get('flight1[number]'));
-      setValue('journeys.0.adult', +(searchParams.get('adult') ?? 0));
-      setValue('journeys.0.child', +(searchParams.get('infant') ?? 0));
+      setValue('journeys.0.adult', +(searchParams.get('adult') ?? 1));
+      setValue('journeys.0.child', +(searchParams.get('child') ?? 0));
       setValue('journeys.0.infant', +(searchParams.get('infant') ?? 0));
       setValue('journeys.0.bagMedium', +(searchParams.get('bags') ?? 0));
       setValue('journeys.0.stops.arrival.terminalId', firstArrivalTerminal);
@@ -202,8 +198,8 @@ function BookingForm({ handleSubmit }: any, ref) {
 
       if (stopType === 'connection') {
         setValue('journeys.1.flight', searchParams.get('flight2[number]'));
-        setValue('journeys.1.adult', +(searchParams.get('adult') ?? 0));
-        setValue('journeys.1.child', +(searchParams.get('infant') ?? 0));
+        setValue('journeys.1.adult', +(searchParams.get('adult') ?? 1));
+        setValue('journeys.1.child', +(searchParams.get('child') ?? 0));
         setValue('journeys.1.infant', +(searchParams.get('infant') ?? 0));
         setValue('journeys.1.bagMedium', +(searchParams.get('bags') ?? 0));
         setValue('journeys.1.stops.departure.date', moment(searchParams.get('flight2[date]')));
@@ -212,7 +208,7 @@ function BookingForm({ handleSubmit }: any, ref) {
         setValue('journeys.1.stops.arrival.terminalId', secondArrivalTerminal);
       }
     }, 1);
-  }, [searchParams]);
+  }, [searchParams, stopType]);
 
   useEffect(() => {
     if (firstFlightDetails && secondFlightDetails) {
@@ -253,6 +249,16 @@ function BookingForm({ handleSubmit }: any, ref) {
       setValue('journeys.0', editJourney);
     }
   }, [bookingRef]);
+
+  useEffect(() => {
+    setValue('journeys.0.stops.departure.date', null);
+    setFirstFlightDetails(null);
+  }, [flightNumber1]);
+
+  useEffect(() => {
+    setValue('journeys.1.stops.departure.date', null);
+    setSecondFlightDetails(null);
+  }, [flightNumber2]);
 
   return <div ref={ref} style={{
     width: '100%',

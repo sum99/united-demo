@@ -147,7 +147,7 @@ export default function TicketComponent({ journey, onRefresh }: TicketComponentP
                     {journey.adult} {translate('adult')} |{' '}
                     {journey.child} {translate('child')} |{' '}
                     {journey.infant} {translate('infant')} |{' '}
-                    {journey.bagSmall + journey.bagMedium + journey.bagLarge} {translate('bags')}
+                    {journey.bagMedium} {translate('bags')}
                 </CsTypography>
             </Box>
             <Grid container spacing={2}>

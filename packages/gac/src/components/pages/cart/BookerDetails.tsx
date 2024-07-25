@@ -6,12 +6,13 @@ import {
   AccordionSummary as AccordionSummaryMui,
   Box,
 } from '@mui/material';
-import React from 'react';
+import React, { useState } from 'react';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import Register from 'gac/src/components/pages/auth/Register';
 import BookerInfo from 'gac/src/components/elements/User/BookerInfo';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
+import GuestRegister from '@/components/pages/auth/GuestRegister';
 
 const Accordion = styled(AccordionMui)(() => ({
   backgroundColor: 'transparent',
@@ -42,13 +43,15 @@ const AccordionSummary = styled(AccordionSummaryMui)(({ theme }: { theme: Theme 
 }));
 
 export default function BookerDetails({ booker }: any) {
-  const { refresh, logout } = useBooker();
+  const { refresh } = useBooker();
+  const [editable, setEditable] = useState(false);
 
   const handleDone = () => {
     refresh();
+    setEditable(false);
   };
   const handleNew = () => {
-    logout();
+    setEditable(true);
     refresh();
   };
   return (
@@ -60,16 +63,16 @@ export default function BookerDetails({ booker }: any) {
             }}
         >
             <AccordionSummary expandIcon={<ExpandCircleDownIcon color={'primary'}/>}>
-                <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                    Booker&apos;s details
+                <CsTypography weight={'bold'} size={'smallish'} color={'secondary.main'}>
+                    Guest&apos;s details
                 </CsTypography>
                 <Box mb={2}/>
             </AccordionSummary>
             <AccordionDetails sx={{ py: 5 }}>
                 {
-                    booker
-                      ? <BookerInfo booker={booker} handleNew={handleNew}/>
-                      : <Register handleDone={handleDone}/>
+                   (booker && !editable)
+                     ? <BookerInfo booker={booker} handleNew={handleNew}/>
+                     : <GuestRegister handleDone={handleDone} booker={booker}/>
                 }
             </AccordionDetails>
         </Accordion>

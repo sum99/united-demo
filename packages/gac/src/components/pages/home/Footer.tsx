@@ -70,7 +70,7 @@ export default function Footer(props) {
             <Grid item md={7} position={'relative'} spacing={10}>
                 <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={40}>
                     <Box>
-                        <CsTypography size={'medium'} color={'white'}
+                        <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
                         {services.map((service, index) => (
@@ -84,7 +84,7 @@ export default function Footer(props) {
                         ))}
                     </Box>
                     <Box>
-                        <CsTypography size={'medium'} color={'white'}
+                        <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={2}/>
                         {links.map((service, index) => (
@@ -97,7 +97,7 @@ export default function Footer(props) {
                             </Box>
                         ))}
                         <Box mb={15}/>
-                        <CsTypography size={'medium'} color={'white'}
+                        <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
                         {help.map((service, index) => (
@@ -120,13 +120,13 @@ export default function Footer(props) {
                     </Box>
                     <Box mb={15}/>
 
-                    <CsTypography size={'medium'} color={'white'} weight={'bold'}>
+                    <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
                         US: +1-866-662-4952<br/>
                         UK: +44-8000-124-007<br/>
                         IN: +91-000-800-919-0604<br/>
                     </CsTypography>
                     <Box mb={5}/>
-                    <CsTypography color={'white'} translate={false}>
+                    <CsTypography color={'white.main'} translate={false}>
                         customerservices@globalairportconcierge.com
                     </CsTypography>
                 </Box>
