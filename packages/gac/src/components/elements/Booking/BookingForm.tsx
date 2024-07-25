@@ -159,10 +159,7 @@ function BookingForm({ handleSubmit }: any, ref) {
         .format('YYYY-MM-DD'))
         .then((res) => {
           setSecondFlightDetails(res.flights[0]);
-          const time1 = momentTz.tz(res.flights[0].arrivalDate, res.flights[0].arrivalAirport.time_zone);
-          const time2 = momentTz.tz(res.flights[0].departureDate, res.flights[0].departureAirport.time_zone);
-          const duration = moment.duration(time2.diff(time1))
-            .humanize();
+          const duration = convertMinutes(res.flights[0].elapsedTime);
           setSecondFlightDuration(duration);
 
           const selectedDepartureTerminal = res.flights[0].departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
@@ -442,8 +439,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                     <PulsingBlob left={0} top={10}/>
 
                                     <Box display={'inline-block'} mt={3}>
-                                        <CsTypography size={'tinyText'}
-                                                      translate={false}>{firstFlightDuration}</CsTypography>
+                                        <CsTypography size={'tinyText'} >{firstFlightDuration}</CsTypography>
                                         <Box mb={1}/>
                                         <CsTypography translate={false}
                                                       weight={'bold'}>{firstFlightDetails.carrierFsCode} {firstFlightDetails.flightNumber}</CsTypography>
