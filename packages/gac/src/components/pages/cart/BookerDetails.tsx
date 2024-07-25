@@ -9,10 +9,9 @@ import {
 import React, { useState } from 'react';
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
-import Register from 'gac/src/components/pages/auth/Register';
 import BookerInfo from 'gac/src/components/elements/User/BookerInfo';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
-import GuestRegister from '@/components/pages/auth/GuestRegister';
+import GuestRegister from 'gac/src/components/pages/auth/GuestRegister';
 
 const Accordion = styled(AccordionMui)(() => ({
   backgroundColor: 'transparent',
