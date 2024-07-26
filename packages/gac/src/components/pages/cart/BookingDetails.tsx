@@ -7,10 +7,6 @@ import {
   Alert,
   Box,
   CardContent,
-  FormControl,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
   TextField,
   Tooltip,
 } from '@mui/material';
@@ -1002,30 +998,31 @@ export default function BookingDetails() {
                             </form>
                             <Box mb={2}/>
 
-                            <Alert color={'info'} icon={false} >
+                            <Alert color={'info'} icon={false}>
 
                                 <ul>
                                     <li>
-                                        <CsTypography>
-                                        <CsTypography weight={'bold'}>Returning Guest?</CsTypography> Please <CsLink href={`/login?redirect=${encodeURIComponent('/booking-details')}`}>
-                                        <CsTypography weight={'bold'}>Login</CsTypography></CsLink> to access your
-                                        account.
-                                        </CsTypography>
-                                    </li>
-                                    <li>
-                                        <CsTypography>
 
-                                        <CsTypography weight={'bold'}>New Here?</CsTypography> Join us and  <CsLink
-                                        href={`/register?redirect=${encodeURIComponent('/booking-details')}`}>
-                                        <CsTypography weight={'bold'}>Register now.</CsTypography></CsLink> for a seamless
-                                        experience.
-                                        </CsTypography>
+                                        <CsTypography weight={'bold'}>Returning Guest?</CsTypography>
+                                        <CsTypography> Please </CsTypography> <CsLink
+                                        href={`/login?redirect=${encodeURIComponent('/booking-details')}`}>
+                                        <CsTypography weight={'bold'}>Login</CsTypography></CsLink><CsTypography> to
+                                        access your
+                                        account.</CsTypography>
+
                                     </li>
                                     <li>
-                                        <CsTypography>
-                                        <CsTypography weight={'bold'}>Just Browsing?</CsTypography> No problem! <CsTypography weight={'bold'}>Check out as a
-                                            guest</CsTypography> by entering your details below.
-                                        </CsTypography>
+                                        <CsTypography weight={'bold'}>New Here?</CsTypography> <CsTypography>Join us
+                                        and </CsTypography> <CsLink
+                                        href={`/register?redirect=${encodeURIComponent('/booking-details')}`}>
+                                        <CsTypography weight={'bold'}>Register
+                                            now.</CsTypography></CsLink><CsTypography> for a seamless
+                                        experience.
+                                    </CsTypography>
+                                    </li>
+                                    <li>
+                                        <CsTypography weight={'bold'}>Just Browsing?</CsTypography>
+                                        <CsTypography>No problem! Check out as a guest by entering your details below.</CsTypography>
                                     </li>
                                 </ul>
                             </Alert>

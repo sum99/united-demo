@@ -66,7 +66,7 @@ export default function OrderSummary({
   isValid,
 }: OrderSummaryProps) {
   const pathname = usePathname();
-  const [expanded, setExpanded] = React.useState<boolean>(true);
+  const [expanded, setExpanded] = React.useState<boolean>(false);
   const [currentCurrency, setCurrentCurrency] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [rate, setRate] = useState<{
