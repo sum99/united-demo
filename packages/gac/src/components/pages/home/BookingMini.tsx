@@ -48,7 +48,7 @@ function BpRadio(props: RadioProps | { label: string }) {
                 </CsTypography>
             </GButton>}
             icon={<GButton variant={'outlined'} size={'medium'}>
-                <CsTypography weight={'regular'} size={'extraSmall'} color={'common.white'}>{props.label}</CsTypography>
+                <CsTypography weight={'regular'} size={'extraSmall'}>{props.label}</CsTypography>
             </GButton>}
             {...props}
         />
@@ -95,15 +95,15 @@ export default function BookingMini() {
 
   return (
         <Card sx={{
-          backgroundColor: 'secondary.main',
+          backgroundColor: 'grey.100',
           position: 'absolute',
           width: 'fill-available;',
-          bottom: '-230px',
+          bottom: '-231px',
           overflow: 'visible',
         }}>
             <CardHeaderStyled
                 title={<CsTypography size={'smallish'} weight={'bold'} textTransform={'uppercase'}
-                                     color={'black.main'}>home.quote_section</CsTypography>}
+                                     color={'white.main'}>home.quote_section</CsTypography>}
                 sx={{
                   backgroundColor: 'primary.main',
                   borderTopLeftRadius: '20px',
@@ -115,7 +115,7 @@ export default function BookingMini() {
                 <Grid container>
                     <Grid md={7} textAlign={'right'} sx={{
                       borderRight: 1,
-                      borderColor: 'white.light',
+                      borderColor: '#ccc',
                     }}>
                         <Box>
                             <FormControl>
@@ -168,11 +168,7 @@ export default function BookingMini() {
                                         inputProps={{ maxLength: 8 }}
                                         size={'medium'}
                                         value={flight1.number}
-                                        onChange={(e) => handleFlight1('number', e.target.value.toUpperCase())}
-                                        sx={{
-                                          fieldset: { borderColor: 'white.light' },
-                                          input: { color: 'white.main' },
-                                        }}/>
+                                        onChange={(e) => handleFlight1('number', e.target.value.toUpperCase())} />
                                 </Grid>
                                 <Grid md={4} item>
                                     <Stack direction={'row'} spacing={2}>
@@ -183,22 +179,18 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon color={'white'}/>,
+                                              openPickerIcon: () => <CalendarMonthIcon />,
                                             }}
                                             slotProps={{
                                               textField: {
                                                 fullWidth: true,
-                                                sx: {
-                                                  fieldset: { borderColor: 'white.light' },
-                                                  input: { color: 'white.main' },
-                                                },
                                               },
 
                                             }}
                                         />
                                         <Tooltip title={translate('flight_info.departure_date_info')} arrow
                                                  placement={'top'}>
-                                            <HelpIcon color={'white'} sx={{
+                                            <HelpIcon sx={{
                                               mt: '10px!important',
                                               cursor: 'pointer',
                                             }}/>
@@ -214,11 +206,7 @@ export default function BookingMini() {
                                         fullWidth
                                         size={'medium'}
                                         value={flight2.number}
-                                        onChange={(e) => handleFlight2('number', e.target.value.toUpperCase())}
-                                        sx={{
-                                          fieldset: { borderColor: 'white.light' },
-                                          input: { color: 'white.main' },
-                                        }}/>
+                                        onChange={(e) => handleFlight2('number', e.target.value.toUpperCase())} />
                                 </Grid>
                                 <Grid md={4} item>
                                     <Stack direction={'row'} spacing={2}>
@@ -228,13 +216,9 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon color={'white'}/>,
+                                              openPickerIcon: () => <CalendarMonthIcon />,
                                               textField: (params) => <TextField {...params} fullWidth
-                                                                                  size={'medium'}
-                                                                                  sx={{
-                                                                                    fieldset: { borderColor: 'white.light' },
-                                                                                    input: { color: 'white.main' },
-                                                                                  }}/>,
+                                                                                  size={'medium'} />,
                                             }}/>
                                     </Stack>
                                 </Grid>
@@ -244,12 +228,12 @@ export default function BookingMini() {
                     <Grid md={5} textAlign={'center'}>
 
                         <Box pl={15}>
-                            <CsTypography color={'common.white'}>
+                            <CsTypography >
                                 {translate('home.need_more_tips')}
                                 <Tooltip
                                     title={translate('home.service_tips')}
                                     arrow placement={'top'}>
-                                    <HelpIcon fontSize={'small'} color={'white'}
+                                    <HelpIcon fontSize={'small'}
                                               sx={{
                                                 cursor: 'pointer',
                                                 ml: 2,
