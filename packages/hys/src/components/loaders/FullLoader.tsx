@@ -16,7 +16,7 @@ const SvgComponent = () => (
               width: '100%',
               textAlign: 'center',
             }}>
-            <TallLogo minWidth={'96px'} color={'#70c4bd'}/>
+            <TallLogo sx={{ width: '250px' }} />
             <Box/>
             <Box sx={{ width: '20%', display: 'inline-block', marginTop: '30px' }}>
                 <LinearProgress/>

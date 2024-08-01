@@ -5,7 +5,7 @@ import React from 'react';
 
 export default function TallLogo(props: BoxOwnProps) {
   return <Box display={'inline-block'} {...props} sx={{
-    backgroundColor: '#747474',
+    backgroundColor: '#000',
     p: 4,
     borderRadius: 1,
     width: 'auto',

@@ -4,17 +4,19 @@ import React, {
 import { animated, useTransition } from '@react-spring/web';
 import { Box } from '@mui/material';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 
 export default function TextTyping() {
   const ref = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [items, set] = useState<string[]>([]);
+  const theme = useTheme();
   const transitions = useTransition(items, {
     from: {
       opacity: 0,
       height: 0,
       innerHeight: 0,
       transform: 'perspective(600px) rotateX(0deg)',
-      color: '#70c4bd',
+      color: `${theme.palette.primary.main}`,
     },
     enter: [
       { opacity: 1, height: 80, innerHeight: 80 },

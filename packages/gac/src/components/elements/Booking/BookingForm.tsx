@@ -32,11 +32,10 @@ import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import { Ticket, TicketContent } from 'gac/src/components/elements/GTicket';
 import { useSearchParams } from 'next/navigation';
 import moment from 'moment';
-import getFlightStats, { isConnection } from '@/services/booking/booking';
-import momentTz from 'moment-timezone';
+import getFlightStats, { isConnection } from 'gac/src/services/booking/booking';
 import { Controller, useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
-import { convertMinutes, shouldDisableDate } from '@/services/helper';
+import { convertMinutes, shouldDisableDate } from 'gac/src/services/helper';
 import { translate } from '@/lib/i18n';
 
 function BpRadio(props: RadioProps | { label: string }) {

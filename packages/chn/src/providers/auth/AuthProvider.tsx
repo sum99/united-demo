@@ -18,7 +18,6 @@ function AuthProvider({ children }: Props) {
       method: 'GET',
       requestType: 'form-data',
       responseCallback: (a) => {
-        console.log(a.data.accessToken);
         localStorage.setItem('token', a.data.accessToken);
         setLoading(false);
       },

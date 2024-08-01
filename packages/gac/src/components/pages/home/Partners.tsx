@@ -17,6 +17,7 @@ import GBlue from '@public/partners/g-blue.png';
 import DClub from '@public/partners/d-club.png';
 import UAirline from '@public/partners/u-airlines.png';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 
 const flightVariants: Variants = {
   offscreen: {
@@ -37,6 +38,7 @@ const flightVariants: Variants = {
 };
 
 export default function Partners(props: BoxOwnProps) {
+  const theme = useTheme();
   return (
         <Box position="relative">
             <Box
@@ -57,13 +59,13 @@ export default function Partners(props: BoxOwnProps) {
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    backgroundColor: 'rgba(8, 76, 97, 0.9)',
+                    backgroundColor: `${theme.palette.secondary.main}cc`,
                   },
                 }}
                 {...props}
             >
                 <Box sx={{ padding: '150px 20%', position: 'relative' }}>
-                    <CsTypography size={'medium'} weight={'bold'} color={'primary'}>
+                    <CsTypography size={'medium'} weight={'bold'} color={'white.main'}>
                         home.vision.cta
                     </CsTypography>
                     <Box mb={5}/>

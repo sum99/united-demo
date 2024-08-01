@@ -5,6 +5,7 @@ import Grid from '@mui/material/Grid';
 import Link from 'next/link';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import moment from 'moment/moment';
+import { useTheme } from '@mui/material/styles';
 
 const services = [
   { name: 'Airport By Invitation', link: '/services/exclusive-airport' },
@@ -36,6 +37,7 @@ const help = [
 ];
 
 export default function Footer(props) {
+  const theme = useTheme();
   return <><Box sx={{
     height: '700px',
     overflow: 'hidden',
@@ -51,7 +53,7 @@ export default function Footer(props) {
       left: 0,
       width: '100%',
       height: '100%',
-      backgroundColor: 'rgba(8, 76, 97, 0.97)',
+      backgroundColor: `${theme.palette.primary.main}e0`,
     },
   }} {...props}>
         <Box sx={{
@@ -116,7 +118,7 @@ export default function Footer(props) {
                 <Box textAlign={'left'} width={350} display={'inline-block'}>
                     <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
                          sx={{ borderRadius: '0px 0px 150px 150px' }}>
-                        <TallLogo width={150} color={'#084d61'} mt={10}/>
+                        <TallLogo maxWidth={150} width={'inherit'} color={'#084d61'} mt={10}/>
                     </Box>
                     <Box mb={15}/>
 

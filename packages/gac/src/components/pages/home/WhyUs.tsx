@@ -12,7 +12,6 @@ import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
-import Link from 'next/link';
 import { translate } from '@/lib/i18n';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -22,13 +21,14 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   padding: '20px',
   lineHeight: '2',
   height: '500px',
+  color: '#fff',
   textAlign: 'center',
   cursor: 'pointer',
+  '*': {
+    color: '#fff',
+  },
   ':hover': {
     background: theme.palette.secondary.main,
-    '*': {
-      color: '#fff',
-    },
   },
 }));
 
@@ -103,8 +103,8 @@ export default function WhyUs() {
                             >
                                 <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
                                     <CardContent>
-                                        <div style={{ color: 'secondary.main' }}>{item.icon}</div>
-                                        <CsTypography size={'smallish'} color={'secondary.main'} weight={'bold'}>
+                                        <div style={{ color: 'white.main' }}>{item.icon}</div>
+                                        <CsTypography size={'smallish'} weight={'bold'}>
                                             {item.title}
                                         </CsTypography>
                                         <Box mt={2}/>

@@ -8,6 +8,7 @@ import GButton from 'gac/src/components/elements/GButton/GButton';
 import { motion, Variants } from 'framer-motion';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 import Seamless1 from '../../../../public/sample/seamless1.png';
 import Seamless2 from '../../../../public/sample/seamless2.png';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
@@ -53,6 +54,8 @@ const img2: Variants = {
   },
 };
 export default function SeamlessInnovation(props: BoxOwnProps) {
+  const theme = useTheme();
+
   return <Box sx={{
     height: '770px',
     overflow: 'hidden',
@@ -68,7 +71,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
       left: 0,
       width: '100%',
       height: '100%',
-      backgroundColor: 'rgba(8, 76, 97, 0.97)',
+      backgroundColor: `${theme.palette.secondary.main}F7`,
     },
   }} {...props}>
         <Box sx={{ padding: '6% 10% 0 10%', position: 'relative' }}>

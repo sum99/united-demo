@@ -17,6 +17,7 @@ import { featuredServices } from 'gac/src/lib/services';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -38,6 +39,7 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 export default function FeaturedServices(props: BoxOwnProps) {
   const swiperRef = useRef(null);
+  const theme = useTheme();
 
   return (
         <Box
@@ -55,7 +57,7 @@ export default function FeaturedServices(props: BoxOwnProps) {
                 left: 0,
                 width: '100%',
                 height: '100%',
-                backgroundColor: 'rgba(112, 197, 188, 0.8)',
+                backgroundColor: `${theme.palette.primary.main}cc`,
               },
             }}
             {...props}
@@ -67,17 +69,17 @@ export default function FeaturedServices(props: BoxOwnProps) {
                 <Grid container mb={7}>
                     <Grid item md={10}>
                         <GAnimatedHeader>
-                            <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>
+                            <CsTypography size={'large'} weight={'bold'} color={'white.main'}>
                                 home.featured_services
                             </CsTypography>
                             <Box mb={2}/>
-                            <CsTypography component={'div'} size={'regular'} color={'secondary.main'}>
+                            <CsTypography component={'div'} size={'regular'} color={'white.main'}>
                                 <FlightIcon
                                     sx={{
                                       verticalAlign: 'bottom',
                                       mx: 3,
                                       transform: 'rotate(40deg)',
-                                      color: 'secondary.main',
+                                      color: 'white.main',
                                     }}
                                 />
                                 ----------

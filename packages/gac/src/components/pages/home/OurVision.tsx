@@ -28,11 +28,11 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   height: '230px',
   textAlign: 'center',
   cursor: 'pointer',
+  '*': {
+    color: '#fff',
+  },
   ':hover': {
     background: theme.palette.secondary.main,
-    '*': {
-      color: '#fff',
-    },
   },
 }));
 const items = [
@@ -127,7 +127,7 @@ export default function OurVision(props: BoxOwnProps) {
                                         <CardContent>
                                             <CsTypography color={'secondary.main'}>{item.icon}</CsTypography>
                                             <Box mb={4}/>
-                                            <CsTypography color={'secondary.main'} weight={'bold'} size={'smaller'}>
+                                            <CsTypography weight={'bold'} size={'smaller'}>
                                                 {item.title}
                                             </CsTypography>
                                             <Box mb={4}/>

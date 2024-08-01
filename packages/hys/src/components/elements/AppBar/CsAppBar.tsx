@@ -34,7 +34,7 @@ export default function Header() {
   return <Box sx={{ flexGrow: 1 }}>
         <AppBarStyled position="relative" color={'transparent'}>
             <Toolbar sx={{ alignItems: 'flex-start' }}>
-                <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'}/></Link>
+                <Link href={'/'} aria-label={'Home'}><TallLogo sx={{ width: '250px' }} /></Link>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
                 <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
                 <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
