@@ -54,7 +54,7 @@ export default function Footer(props) {
       left: 0,
       width: '100%',
       height: '100%',
-      backgroundColor: `${theme.palette.primary.main}e0`,
+      backgroundColor: `${theme.palette.secondary.main}e0`,
     },
   }} {...props}>
         <Box sx={{

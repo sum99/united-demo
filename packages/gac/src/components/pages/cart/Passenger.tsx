@@ -132,7 +132,8 @@ export default function Passenger({
                         title={errors?.nameSign?.message}
                     />
                 </Grid>
-                <Grid md={12} item>
+                {type === 'adult'
+                  ? <Grid md={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>Phone Number</CsTypography>}
@@ -147,7 +148,7 @@ export default function Passenger({
                         error={!!errors?.phoneNumber}
                         title={errors?.phoneNumber?.message}
                     />
-                </Grid>
+                </Grid> : null}
             </Grid>
         </Box>
   );

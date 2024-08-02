@@ -35,15 +35,13 @@ export default function GuestRegister(props: any) {
     }];
 
     return request({
-      path: props.booker ? `booker/${data.email}` : 'booker/register',
-      method: props.booker ? 'PATCH' : 'POST',
+      path: 'booker/register',
+      method: 'POST',
       requestType: 'json',
       data,
     })
       .then((a) => {
-        if (!props.booker) {
-          localStorage.setItem('booker-token', a.data.data.accessToken);
-        }
+        localStorage.setItem('booker-token', a.data.data.accessToken);
         setSuccess('Booker details updated!');
 
         if (props?.handleDone) {

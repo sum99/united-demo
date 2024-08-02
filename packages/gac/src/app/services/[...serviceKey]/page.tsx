@@ -5,9 +5,7 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import Footer from 'gac/src/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import request from 'gac/src/services/request';
 import { useParams } from 'next/navigation';
-import FullLoader from 'gac/src/components/loaders/FullLoader';
 import Grid from '@mui/material/Grid';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import FlightIcon from '@mui/icons-material/Flight';
@@ -17,6 +15,7 @@ import Image from 'next/image';
 import LongArrow from '@public/icons/long-arrow.svg';
 import { motion, Variants } from 'framer-motion';
 import allService from 'gac/src/lib/services';
+import CsLink from '@/components/elements/CsLink/CsLink';
 
 const img2: Variants = {
   offscreen: {
@@ -107,15 +106,16 @@ export default function Booking() {
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
-                        <GButton
-                            href={'/'}
-                            noHover
-                            size={'large'}
-                            disableElevation
-                            disableRipple>
-                            {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                          alt={'long-arrow'}/>
-                        </GButton>
+                        <CsLink href={'/#book'}>
+                            <GButton
+                                noHover
+                                size={'large'}
+                                disableElevation
+                                disableRipple>
+                                {translate('home.cta')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                                                                                              alt={'long-arrow'}/>
+                            </GButton>
+                        </CsLink>
                     </Box>
                 </Grid>
                 <Grid item md={6} textAlign={'center'}>

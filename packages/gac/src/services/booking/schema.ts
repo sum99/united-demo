@@ -113,10 +113,6 @@ const bookingSchema = Yup.object({
                   .matches(/^[A-Z0-9]{5,7}$/, { message: 'Invalid PNR' }),
                 classType: Yup.string().required(),
                 nameSign: Yup.string().required('Sign is required'),
-                phoneNumber: Yup.string()
-                  .min(10, 'too short')
-                  .max(15, 'too long')
-                  .required('Phone Number is required'),
               }),
             ),
             infant: Yup.array().of(
@@ -129,10 +125,6 @@ const bookingSchema = Yup.object({
                   .matches(/^[A-Z0-9]{5,7}$/, { message: 'Invalid PNR' }),
                 classType: Yup.string().required(),
                 nameSign: Yup.string().required('Sign is required'),
-                phoneNumber: Yup.string()
-                  .min(10, 'too short')
-                  .max(15, 'too long')
-                  .required('Phone Number is required'),
               }),
             ),
           }),

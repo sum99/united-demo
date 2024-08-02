@@ -1,51 +1,14 @@
 'use client';
 
-import { Box, Stack } from '@mui/material';
-import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
+import { Box } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import React, { useRef } from 'react';
 import BookingMini from 'gac/src/components/pages/home/BookingMini';
-import { Variants } from 'framer-motion';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import Link from 'next/link';
 import Grid from '@mui/material/Grid';
-import Footer from 'gac/src/components/pages/home/Footer';
-
-const flightVariants: Variants = {
-  offscreen: {
-    x: -350,
-    y: 0,
-    opacity: 0,
-  },
-  onscreen: {
-    opacity: 1,
-    x: -150,
-    y: -190,
-    transition: {
-      type: 'tween',
-      bounce: 0.4,
-      duration: 0.8,
-    },
-  },
-};
-
-const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({
-  padding: '30px 10% 0 10%',
-}));
+import Footer from '@/components/pages/home/Footer';
 
 export default function Home() {
-  const elementRef = useRef(null);
-
-  const handleBook = () => {
-    if (elementRef.current) {
-      elementRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-    }
-  };
-
   return <div style={{ width: '100%', height: '100%' }}>
         <Box
             sx={{

@@ -47,6 +47,7 @@ const nextConfig = {
   images: {
     domains: ['localhost'],
   },
+  transpilePackages: ['mui-tel-input'],
 };
 
 module.exports = nextConfig;

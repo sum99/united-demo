@@ -33,6 +33,7 @@ import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 import CsLink from '@/components/elements/CsLink/CsLink';
+import { MuiTelInput } from 'mui-tel-input';
 
 const orderDetails = {
   flightNumber: 'UA492',
@@ -478,7 +479,16 @@ export default function BookingDetails() {
                                                                         </Grid>
                                                                         <Grid md={12} item>
                                                                             <TextField
-                                                                                {...register(`journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.contactPoint.contact`)}
+                                                                                {...register(
+                                                                                  `journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.contactPoint.contact`,
+                                                                                  {
+                                                                                    required: 'Phone number is required',
+                                                                                    pattern: {
+                                                                                      value: /^\+/,
+                                                                                      message: 'Phone number must start with a "+"',
+                                                                                    },
+                                                                                  },
+                                                                                )}
                                                                                 variant="standard"
                                                                                 label={'Phone Number'}
                                                                                 placeholder={'1234567890'}
@@ -829,12 +839,17 @@ export default function BookingDetails() {
                                                                     <Grid md={12} item>
                                                                         <TextField
                                                                             variant="standard"
-                                                                            label={<CsTypography>Phone
-                                                                                Number</CsTypography>}
-                                                                            placeholder={'1234567890'}
+                                                                            label={<CsTypography>Phone Number (with country code)</CsTypography>}
+                                                                            placeholder={'+44 1234567890'}
                                                                             color={'secondary'}
                                                                             fullWidth
-                                                                            {...register(`journeys.${index}.stops.${stopItem.stopType}.contactPoint.contact`)}
+                                                                            {...register(`journeys.${index}.stops.${stopItem.stopType}.contactPoint.contact`, {
+                                                                              required: 'Phone number is required',
+                                                                              pattern: {
+                                                                                value: /^\+/,
+                                                                                message: 'Phone number must start with a "+"',
+                                                                              },
+                                                                            })}
                                                                             size={'medium'}/>
                                                                     </Grid>
                                                                     <Grid md={12} item>
