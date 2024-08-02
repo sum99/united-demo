@@ -7,10 +7,8 @@ import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import Image from 'next/image';
 import { coreServices } from 'gac/src/lib/services';
 import { translate } from '@/lib/i18n';
-import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   position: 'relative',
@@ -53,20 +51,24 @@ export default function CoreServices() {
                             <CardContent sx={{
                               position: 'absolute',
                               bottom: 0,
+                              background: 'linear-gradient(to top, black, transparent)',
+                              width: 'fill-available',
+
                             }}>
                                 <CsTypography
                                     size={'small'}
                                     weight={'bold'}
                                     color={'white.main'}>{coreService.title}</CsTypography>
+                                <br />
                                 <GButton
                                     href={`/services/${coreService.title?.toLowerCase()
                                       .replace(/ /g, '_')}`}
-                                    variant={'text'}
-                                    size={'large'}
+                                    size={'medium'}
                                     disableElevation
+                                    variant={'outlined'}
+                                    color={'white'}
                                     disableRipple>
-                                    {translate('buttons.explore')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                                         alt={'long-arrow'}/>
+                                    {translate('buttons.explore')}
                                 </GButton>
                             </CardContent>
                         </ReviewCard>

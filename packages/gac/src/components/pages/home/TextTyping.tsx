@@ -16,7 +16,7 @@ export default function TextTyping() {
       height: 0,
       innerHeight: 0,
       transform: 'perspective(600px) rotateX(0deg)',
-      color: `${theme.palette.primary.main}`,
+      color: '#ffffff',
     },
     enter: [
       { opacity: 1, height: 80, innerHeight: 80 },

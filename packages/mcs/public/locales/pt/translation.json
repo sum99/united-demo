@@ -1,0 +1,121 @@
+{
+  "gac": "Concierge Global Aeroportuário",
+  "header": {
+    "home": "Início",
+    "about_us": "Sobre Nós",
+    "services": "Serviços",
+    "corporate_signup": "Cadastro Corporativo",
+    "contact_us": "Contate-nos"
+  },
+  "flight_info": {
+    "placeholder": "Digite Seu Número de Voo, ex. UA918",
+    "departure_date": "Data de Partida",
+    "departure_date_info": "Data original de partida do voo"
+  },
+  "adult": "Adulto",
+  "child": "Criança",
+  "infant": "Bebê",
+  "bags": "Malas",
+  "search": "Pesquisar",
+  "learn_more": "Saiba Mais",
+  "arrival": "Chegada",
+  "departure": "Partida",
+  "terminal": "Terminal",
+  "connection": "Conexão",
+  "booking": "Reserva",
+  "cart": "Carrinho",
+  "flight": "VOO",
+  "home": {
+    "welcome": "Bem-vindo ao Concierge Global Aeroportuário",
+    "service_tips": "Se precisar de mais de um tipo de serviço, você pode adicionar facilmente na próxima etapa. Por enquanto, selecione o primeiro tipo de serviço que você precisa e poderá adicionar serviços adicionais na próxima página. Se precisar de mais assistência, entre em contato conosco através do menu superior.",
+    "headline": {
+      "one": "Seu Passaporte",
+      "two": "Para Uma Viagem",
+      "three": "Luxuosa e Sem Esforço"
+    },
+    "cta": "Reserve Hoje",
+    "need_more_tips": "Precisa de mais de um tipo de serviço?",
+    "quote_section": "BEM-VINDO! OBTENHA UMA COTAÇÃO INSTANTÂNEA PARA SUA PRÓXIMA VIAGEM EM APENAS ALGUNS CLIQUES.",
+    "why_choose_us": {
+      "title": "Por Que Escolher GAC",
+      "seamless_travel": "VIAGEM SEM ESFORÇO DEFINIDA",
+      "seamless_travel_description": "Bem-vindo ao mundo VIP do Concierge Global Aeroportuário. Com serviços de concierge disponíveis em mais de 35 aeroportos indianos e 1000 aeroportos internacionais.",
+      "deals": "OFERTAS PARA TODOS OS ORÇAMENTOS",
+      "deals_description": "Preços incríveis em serviços de Meet and Assist VIP, Lounge, Chauffeur e outros serviços para passageiros em todo o mundo.",
+      "personalized_services": "SERVIÇOS PERSONALIZADOS",
+      "personalized_services_description": "Personalize cada serviço de acordo com suas necessidades específicas. Escolha entre uma seleção de serviços adicionais e opções de marca personalizada. Deixe-nos saber suas preferências e faremos o nosso melhor para atendê-las!",
+      "support": "SUPORTE MUNDIAL 24/7",
+      "support_description": "Nossa equipe de Atendimento ao Cliente está disponível 24 horas por dia, 365 dias por ano! Contate-nos em:"
+    },
+    "support": {
+      "availability": "SUPORTE MUNDIAL 24/7",
+      "description": "Nossa equipe de Atendimento ao Cliente está disponível 24 horas por dia, 365 dias por ano! Contate-nos em:"
+    },
+    "company_info": {
+      "description": "O Concierge Global Aeroportuário tem oferecido serviços a passageiros de aeroportos por mais de dez anos, com uma equipe experiente de profissionais de aviação e viagens dedicados a tornar a viagem sem esforço e sem estresse. Durante esse tempo, transformamos experiências em aeroportos ao redor do mundo, com escritórios nos EUA e na Europa, e uma rede de mais de 1000 aeroportos em todo o mundo."
+    },
+    "core_services": "Serviços Principais",
+    "featured_services": "Serviços em Destaque",
+    "ancillary_services": "Serviços Auxiliares",
+    "vision": {
+      "headline": "Nossa Visão",
+      "offer": "Explore Tudo o Que o GAC Tem a Oferecer",
+      "description": "Inovação sem esforço em serviços de passageiros",
+      "details": "O GAC visa mudar o cenário das viagens para garantir que os clientes tenham acesso a produtos relevantes e uma experiência de viagem personalizada. Acesse uma ampla gama de produtos e serviços de otimização através dos nossos diversos serviços tecnológicos, todos impulsionados por um motor de recomendação de última geração e complementados por recursos avançados de aprendizado de máquina e merchandising.",
+      "cta": "COMECE SUA JORNADA",
+      "book": "Reserve Nossos Serviços"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "OMNI API",
+        "description": "Recomendação dinâmica de produtos e conteúdo para ofertas integradas no fluxo de reservas Tempo de resposta do sistema ≤600ms"
+      },
+      "agent_portal": {
+        "title": "PORTAL DE AGENTE",
+        "description": "Interface controlada para compras de agentes de viagens"
+      },
+      "white_label": {
+        "title": "WHITE LABEL",
+        "description": "Website adaptável para compras autônomas Facilita estratégias de venda adicional pós-reserva"
+      },
+      "sales_dashboard": {
+        "title": "PAINEL DE VENDAS",
+        "description": "Veja as vendas em vários canais de vendas em tempo real"
+      }
+    }
+  },
+  "copyright": "© {{year}} Concierge Global Aeroportuário",
+  "hint": {
+    "book_pax": "Certifique-se de que o número de passageiros e malas está correto para obter uma cotação precisa"
+  },
+  "headings": {
+    "service_box": "Adicionar Serviços de {{type}} Para {{airportName}}",
+    "discover_services": "Descubra Serviços",
+    "itinerary": "Itinerário de Serviços GAC",
+    "journey_ticket": "Serviços Para {{flight}}",
+    "order_summary": "Resumo do Pedido"
+  },
+  "buttons": {
+    "add_service_cart": "Adicionar Serviços ao Carrinho",
+    "explore": "Explorar",
+    "remove": "Remover",
+    "apply": "Aplicar",
+    "checkout": "Finalizar Compra"
+  },
+  "error": {
+    "invalid_flight": "Número de voo ou data inválidos!"
+  },
+  "billing": {
+    "fare_summary": "Resumo de Tarifas",
+    "ad_hour_charge": "Taxa de Hora Adicional",
+    "surcharge": "Sobretaxa",
+    "total": "TOTAL"
+  },
+  "placeholders": {
+    "promo": "Código Promocional"
+  },
+  "passenger": {
+    "title": "Escolher Passageiros",
+    "below": "Abaixo de {{value}}"
+  }
+}

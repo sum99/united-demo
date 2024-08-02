@@ -27,11 +27,7 @@ const translateText = async (text: string, targetLanguage: string = 'en') => {
     if (cachedTranslation) {
       return cachedTranslation;
     }
-  } catch (redisError) {
-    console.error('Error accessing Redis:', redisError);
-  }
 
-  try {
     const chunks = chunkText(text);
     const translatedChunks = await Promise.all(chunks.map(async (chunk) => {
       const response = await fetch(`${endpoint}&to=${targetLanguage}`, {
@@ -51,16 +47,11 @@ const translateText = async (text: string, targetLanguage: string = 'en') => {
 
     const translatedText = translatedChunks.join(' ');
 
-    try {
-      await redis.set(cacheKey, translatedText); // Cache indefinitely
-    } catch (redisError) {
-      console.error('Error setting Redis cache:', redisError);
-    }
+    await redis.set(cacheKey, translatedText);
 
     return translatedText;
-  } catch (error) {
-    console.error('Error translating text:', error);
-    return text;
+  } catch (redisError) {
+    console.error('Error accessing Redis:', redisError);
   }
 };
 

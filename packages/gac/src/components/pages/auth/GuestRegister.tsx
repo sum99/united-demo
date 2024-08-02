@@ -50,10 +50,10 @@ export default function GuestRegister(props: any) {
           props.handleDone(a);
         }
       })
-      .catch(() => {
-        setError('Something went wrong, Try again!');
+      .catch((error:any) => {
+        setError(error.message);
       })
-      .finally((a) => {
+      .finally(() => {
         setLoading(false);
       });
   };

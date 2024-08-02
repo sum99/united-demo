@@ -1022,7 +1022,7 @@ export default function BookingDetails() {
                                     </li>
                                     <li>
                                         <CsTypography weight={'bold'}>Just Browsing?</CsTypography>
-                                        <CsTypography>No problem! Check out as a guest by entering your details below.</CsTypography>
+                                        <CsTypography> No problem! Check out as a guest by entering your details below.</CsTypography>
                                     </li>
                                 </ul>
                             </Alert>

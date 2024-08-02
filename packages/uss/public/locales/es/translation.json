@@ -1,0 +1,121 @@
+{
+  "gac": "Conserjería Global de Aeropuertos",
+  "header": {
+    "home": "Inicio",
+    "about_us": "Sobre Nosotros",
+    "services": "Servicios",
+    "corporate_signup": "Registro Corporativo",
+    "contact_us": "Contáctanos"
+  },
+  "flight_info": {
+    "placeholder": "Ingrese Su Número de Vuelo, ej. UA918",
+    "departure_date": "Fecha de Salida",
+    "departure_date_info": "Fecha original de salida del vuelo"
+  },
+  "adult": "Adulto",
+  "child": "Niño",
+  "infant": "Bebé",
+  "bags": "Maletas",
+  "search": "Buscar",
+  "learn_more": "Saber Más",
+  "arrival": "Llegada",
+  "departure": "Salida",
+  "terminal": "Terminal",
+  "connection": "Conexión",
+  "booking": "Reserva",
+  "cart": "Carrito",
+  "flight": "VUELO",
+  "home": {
+    "welcome": "Bienvenido a Conserjería Global de Aeropuertos",
+    "service_tips": "Si necesita más de un tipo de servicio, puede añadirlos fácilmente en el siguiente paso. Por ahora, seleccione el primer tipo de servicio que necesite y podrá añadir servicios adicionales en la siguiente página. Si necesita más ayuda, contáctenos desde el menú superior.",
+    "headline": {
+      "one": "Su Pasaporte",
+      "two": "Para un Viaje",
+      "three": "Lujo y Sin Esfuerzo"
+    },
+    "cta": "Reserve Hoy",
+    "need_more_tips": "¿Necesita más de un tipo de servicio?",
+    "quote_section": "¡BIENVENIDO! OBTENGA UNA COTIZACIÓN INSTANTÁNEA PARA SU PRÓXIMO VIAJE EN SOLO UNOS CLICS.",
+    "why_choose_us": {
+      "title": "Por Qué Elegir GAC",
+      "seamless_travel": "VIAJE SIN ESFUERZO DEFINIDO",
+      "seamless_travel_description": "Bienvenido al mundo VIP de Conserjería Global de Aeropuertos. Con servicios de conserjería disponibles en más de 35 aeropuertos en India y 1000 aeropuertos internacionales.",
+      "deals": "OFERTAS PARA CADA PRESUPUESTO",
+      "deals_description": "Precios increíbles en servicios de Meet and Assist VIP, Salas VIP, Chauffeur y otros servicios para pasajeros en todo el mundo.",
+      "personalized_services": "SERVICIOS PERSONALIZADOS",
+      "personalized_services_description": "Personalice cada servicio a sus necesidades específicas. Elija entre una selección de servicios adicionales y opciones de marca personalizada. ¡Háganos saber sus preferencias y haremos todo lo posible para satisfacerlas!",
+      "support": "SOPORTE MUNDIAL 24/7",
+      "support_description": "¡Nuestro equipo de Atención al Cliente está disponible las 24 horas del día, los 365 días del año! Contáctenos en:"
+    },
+    "support": {
+      "availability": "SOPORTE MUNDIAL 24/7",
+      "description": "¡Nuestro equipo de Atención al Cliente está disponible las 24 horas del día, los 365 días del año! Contáctenos en:"
+    },
+    "company_info": {
+      "description": "Conserjería Global de Aeropuertos ha estado ofreciendo servicios a pasajeros en aeropuertos por más de diez años, con un equipo experimentado de profesionales de la aviación y el viaje dedicados a hacer el viaje sin esfuerzo y sin estrés. Durante este tiempo, hemos transformado las experiencias en aeropuertos en todo el mundo, con oficinas en los EE. UU. y Europa, y una red de más de 1000 aeropuertos en todo el mundo."
+    },
+    "core_services": "Servicios Principales",
+    "featured_services": "Servicios Destacados",
+    "ancillary_services": "Servicios Auxiliares",
+    "vision": {
+      "headline": "Nuestra Visión",
+      "offer": "Explora Todo lo que GAC Tiene para Ofrecer",
+      "description": "Innovación sin esfuerzo en servicios para pasajeros",
+      "details": "GAC busca cambiar el panorama del viaje para asegurar que los clientes tengan acceso a productos relevantes y una experiencia de viaje personalizada. Acceda a una amplia gama de productos y servicios de optimización a través de nuestros diversos servicios tecnológicos, todos impulsados por un motor de recomendación de última generación y complementados con funciones avanzadas de aprendizaje automático y comercialización.",
+      "cta": "EMPIEZA TU VIAJE",
+      "book": "Reserva Nuestros Servicios"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "OMNI API",
+        "description": "Recomendación dinámica de productos y contenido para ofertas integradas en el flujo de reservas Tiempo de respuesta del sistema ≤600ms"
+      },
+      "agent_portal": {
+        "title": "PORTAL DE AGENTES",
+        "description": "Interfaz controlada para compras de agentes de viajes"
+      },
+      "white_label": {
+        "title": "MARCA BLANCA",
+        "description": "Sitio web adaptado a dispositivos para compras independientes Facilita estrategias de venta adicional después de la reserva"
+      },
+      "sales_dashboard": {
+        "title": "TABLERO DE VENTAS",
+        "description": "Vea las ventas en múltiples canales de ventas en tiempo real"
+      }
+    }
+  },
+  "copyright": "© {{year}} Conserjería Global de Aeropuertos",
+  "hint": {
+    "book_pax": "Asegúrese de que el número de pasajeros y maletas sea correcto para obtener una cotización precisa"
+  },
+  "headings": {
+    "service_box": "Agregar Servicios de {{type}} Para {{airportName}}",
+    "discover_services": "Descubre Servicios",
+    "itinerary": "Itinerario de Servicios de GAC",
+    "journey_ticket": "Servicios Para {{flight}}",
+    "order_summary": "Resumen del Pedido"
+  },
+  "buttons": {
+    "add_service_cart": "Agregar Servicios al Carrito",
+    "explore": "Explorar",
+    "remove": "Eliminar",
+    "apply": "Aplicar",
+    "checkout": "Pagar"
+  },
+  "error": {
+    "invalid_flight": "¡Número de vuelo o fecha inválidos!"
+  },
+  "billing": {
+    "fare_summary": "Resumen de Tarifas",
+    "ad_hour_charge": "Cargo por Hora Adicional",
+    "surcharge": "Recargo",
+    "total": "TOTAL"
+  },
+  "placeholders": {
+    "promo": "Código Promocional"
+  },
+  "passenger": {
+    "title": "Elegir Pasajeros",
+    "below": "Menores de {{value}}"
+  }
+}

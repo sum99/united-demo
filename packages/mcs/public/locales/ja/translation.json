@@ -1,0 +1,121 @@
+{
+  "gac": "グローバル空港コンシェルジュ",
+  "header": {
+    "home": "ホーム",
+    "about_us": "私たちについて",
+    "services": "サービス",
+    "corporate_signup": "法人登録",
+    "contact_us": "お問い合わせ"
+  },
+  "flight_info": {
+    "placeholder": "フライト番号を入力してください 例: UA918",
+    "departure_date": "出発日",
+    "departure_date_info": "フライトの元の出発日"
+  },
+  "adult": "大人",
+  "child": "子供",
+  "infant": "乳児",
+  "bags": "バッグ",
+  "search": "検索",
+  "learn_more": "詳細を見る",
+  "arrival": "到着",
+  "departure": "出発",
+  "terminal": "ターミナル",
+  "connection": "接続",
+  "booking": "予約",
+  "cart": "カート",
+  "flight": "フライト",
+  "home": {
+    "welcome": "グローバル空港コンシェルジュへようこそ",
+    "service_tips": "複数のサービスを希望する場合は、次のステップで簡単に追加できます。まずは希望する最初のサービスを選択してください。次のページで追加のサービスを追加できます。さらなる支援が必要な場合は、トップメニューからお問い合わせください。",
+    "headline": {
+      "one": "あなたのパスポート",
+      "two": "手間のかからない",
+      "three": "贅沢な旅行へ"
+    },
+    "cta": "今すぐ予約",
+    "need_more_tips": "複数のサービスが必要ですか？",
+    "quote_section": "ようこそ！次の旅行の即時見積もりを数クリックで取得できます。",
+    "why_choose_us": {
+      "title": "GACを選ぶ理由",
+      "seamless_travel": "シームレスな旅行",
+      "seamless_travel_description": "グローバル空港コンシェルジュのVIP世界へようこそ。インドの35以上の空港と1000の国際空港でコンシェルジュサービスを提供しています。",
+      "deals": "あらゆる予算に対応するお得な情報",
+      "deals_description": "VIP Meet and Assist、ラウンジ、運転手、その他のパッセンジャーサービスの驚異的な価格。",
+      "personalized_services": "パーソナライズされたサービス",
+      "personalized_services_description": "それぞれのサービスを特定のニーズに合わせてパーソナライズできます。追加のサービスやカスタムブランディングオプションから選択してください。ご希望をお知らせいただければ、できる限り対応いたします！",
+      "support": "24/7世界中のサポート",
+      "support_description": "私たちのカスタマーサービスサポートチームは年中無休で24時間利用可能です！連絡先は以下の通りです："
+    },
+    "support": {
+      "availability": "24/7世界中のサポート",
+      "description": "私たちのカスタマーサービスサポートチームは年中無休で24時間利用可能です！連絡先は以下の通りです："
+    },
+    "company_info": {
+      "description": "グローバル空港コンシェルジュは、10年以上にわたり空港の乗客サービスを提供してきました。航空および旅行の専門家の経験豊富なチームが、シームレスでストレスのない旅行を提供するために専念しています。この間、私たちは世界中の空港体験を変革し、米国とヨーロッパにオフィスを構え、1000以上の空港のネットワークを構築しました。"
+    },
+    "core_services": "主要サービス",
+    "featured_services": "注目のサービス",
+    "ancillary_services": "補助サービス",
+    "vision": {
+      "headline": "私たちのビジョン",
+      "offer": "GACが提供するすべてを探る",
+      "description": "パッセンジャーサービスのシームレスな革新",
+      "details": "GACは、顧客が関連製品を提供され、パーソナライズされた旅行体験を提供されるように、旅行の風景を変えることを目指しています。最新の推奨エンジンと高度な機械学習およびマーチャンダイジング機能により、さまざまな技術サービスを通じて幅広い製品と最適化サービスにアクセスできます。",
+      "cta": "あなたの旅を始めよう",
+      "book": "私たちのサービスを予約する"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "OMNI API",
+        "description": "予約フロー統合オファーのための動的な製品およびコンテンツの推奨 システム応答時間≤600ms"
+      },
+      "agent_portal": {
+        "title": "エージェントポータル",
+        "description": "旅行代理店購入のためのアクセス制御されたUI"
+      },
+      "white_label": {
+        "title": "ホワイトラベル",
+        "description": "スタンドアロン購入用のデバイス対応ウェブサイト 予約後のアップセル戦略を促進"
+      },
+      "sales_dashboard": {
+        "title": "セールスダッシュボード",
+        "description": "複数の販売チャネルにわたる売上をリアルタイムで表示"
+      }
+    }
+  },
+  "copyright": "© {{year}} グローバル空港コンシェルジュ",
+  "hint": {
+    "book_pax": "正確な見積もりを得るために、乗客と荷物の数が正しいことを確認してください"
+  },
+  "headings": {
+    "service_box": "{{airportName}}の{{type}}サービスを追加する",
+    "discover_services": "サービスを発見する",
+    "itinerary": "GACサービスの旅程",
+    "journey_ticket": "{{flight}}のサービス",
+    "order_summary": "注文概要"
+  },
+  "buttons": {
+    "add_service_cart": "カートにサービスを追加",
+    "explore": "探る",
+    "remove": "削除",
+    "apply": "適用",
+    "checkout": "チェックアウト"
+  },
+  "error": {
+    "invalid_flight": "無効なフライト番号または日付！"
+  },
+  "billing": {
+    "fare_summary": "運賃の概要",
+    "ad_hour_charge": "追加時間料金",
+    "surcharge": "追加料金",
+    "total": "合計"
+  },
+  "placeholders": {
+    "promo": "プロモーションコード"
+  },
+  "passenger": {
+    "title": "乗客を選択する",
+    "below": "{{value}}以下"
+  }
+}

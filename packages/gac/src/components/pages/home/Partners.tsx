@@ -82,6 +82,7 @@ export default function Partners(props: BoxOwnProps) {
                     </CsTypography>
                     <Box mb={5}/>
                     <GButton
+                        href={'#book'}
                         noHover
                         size={'large'}
                         disableElevation

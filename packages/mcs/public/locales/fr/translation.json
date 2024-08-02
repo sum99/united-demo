@@ -1,0 +1,121 @@
+{
+  "gac": "Conciergerie Aéroportuaire Mondiale",
+  "header": {
+    "home": "Accueil",
+    "about_us": "À Propos",
+    "services": "Services",
+    "corporate_signup": "Inscription Entreprise",
+    "contact_us": "Nous Contacter"
+  },
+  "flight_info": {
+    "placeholder": "Entrez Votre Numéro de Vol ex. UA918",
+    "departure_date": "Date de Départ",
+    "departure_date_info": "Date de départ initiale du vol"
+  },
+  "adult": "Adulte",
+  "child": "Enfant",
+  "infant": "Nourrisson",
+  "bags": "Bagages",
+  "search": "Rechercher",
+  "learn_more": "En Savoir Plus",
+  "arrival": "Arrivée",
+  "departure": "Départ",
+  "terminal": "Terminal",
+  "connection": "Correspondance",
+  "booking": "Réservation",
+  "cart": "Panier",
+  "flight": "VOL",
+  "home": {
+    "welcome": "Bienvenue à la Conciergerie Aéroportuaire Mondiale",
+    "service_tips": "Si vous avez besoin de plus d'un type de service, vous pouvez facilement les ajouter à l'étape suivante. Veuillez simplement sélectionner le premier type de service dont vous avez besoin pour l'instant et vous pourrez ajouter des services supplémentaires sur la page suivante. Si vous avez besoin de plus d'aide, veuillez nous contacter depuis le menu du haut.",
+    "headline": {
+      "one": "Votre Passeport",
+      "two": "Pour un Voyage",
+      "three": "Luxe et Sans Effort"
+    },
+    "cta": "Réservez Aujourd'hui",
+    "need_more_tips": "Besoin de plus d'un type de service?",
+    "quote_section": "BIENVENUE ! OBTENEZ UN DEVIS INSTANTANÉ POUR VOTRE PROCHAIN VOYAGE EN QUELQUES CLICS.",
+    "why_choose_us": {
+      "title": "Pourquoi Choisir GAC",
+      "seamless_travel": "VOYAGE SANS EFFORT DÉFINI",
+      "seamless_travel_description": "Bienvenue dans le monde VIP de la Conciergerie Aéroportuaire Mondiale. Avec des services de conciergerie disponibles dans plus de 35 aéroports en Inde et 1000 aéroports internationaux.",
+      "deals": "OFFRES POUR TOUS LES BUDGETS",
+      "deals_description": "Des prix incroyables sur les services de Meet and Assist VIP, Lounge, Chauffeur et autres services pour passagers dans le monde entier.",
+      "personalized_services": "SERVICES PERSONNALISÉS",
+      "personalized_services_description": "Personnalisez chaque service selon vos besoins spécifiques. Choisissez parmi une sélection de services supplémentaires et d'options de branding personnalisé. Faites-nous part de vos préférences et nous ferons de notre mieux pour les satisfaire !",
+      "support": "SUPPORT MONDIAL 24/7",
+      "support_description": "Notre équipe de Support Client est disponible 24 heures sur 24, 365 jours par an ! Contactez-nous au:"
+    },
+    "support": {
+      "availability": "SUPPORT MONDIAL 24/7",
+      "description": "Notre équipe de Support Client est disponible 24 heures sur 24, 365 jours par an ! Contactez-nous au:"
+    },
+    "company_info": {
+      "description": "La Conciergerie Aéroportuaire Mondiale propose des services aux passagers dans les aéroports depuis plus de dix ans, avec une équipe expérimentée de professionnels de l'aviation et du voyage dédiée à rendre les voyages fluides et sans stress. Au cours de cette période, nous avons transformé les expériences dans les aéroports à travers le monde, avec des bureaux aux États-Unis et en Europe, et un réseau de plus de 1000 aéroports dans le monde."
+    },
+    "core_services": "Services de Base",
+    "featured_services": "Services en Vedette",
+    "ancillary_services": "Services Annexes",
+    "vision": {
+      "headline": "Notre Vision",
+      "offer": "Découvrez Tout Ce Que GAC A à Offrir",
+      "description": "Innovation sans effort dans les services aux passagers",
+      "details": "GAC vise à changer le paysage des voyages pour s'assurer que les clients se voient proposer des produits pertinents et bénéficient d'une expérience de voyage personnalisée. Accédez à une large gamme de produits et de services d'optimisation via nos divers services technologiques, tous alimentés par un moteur de recommandation de pointe et complétés par des fonctionnalités avancées d'apprentissage automatique et de marchandisage.",
+      "cta": "COMMENCEZ VOTRE VOYAGE",
+      "book": "Réservez Nos Services"
+    },
+    "technology": {
+      "omni_api": {
+        "title": "OMNI API",
+        "description": "Recommandation dynamique de produits et de contenu pour des offres intégrées dans le flux de réservation Temps de réponse du système ≤600ms"
+      },
+      "agent_portal": {
+        "title": "PORTAIL AGENT",
+        "description": "Interface contrôlée pour les achats d'agents de voyages"
+      },
+      "white_label": {
+        "title": "MARQUE BLANCHE",
+        "description": "Site web adaptatif pour achats autonomes Facilite les stratégies de vente additionnelle après la réservation"
+      },
+      "sales_dashboard": {
+        "title": "TABLEAU DE BORD DES VENTES",
+        "description": "Voir les ventes sur plusieurs canaux de vente en temps réel"
+      }
+    }
+  },
+  "copyright": "© {{year}} Conciergerie Aéroportuaire Mondiale",
+  "hint": {
+    "book_pax": "Veuillez vous assurer que le nombre de passagers et de bagages est correct pour obtenir une estimation précise"
+  },
+  "headings": {
+    "service_box": "Ajouter des Services de {{type}} Pour {{airportName}}",
+    "discover_services": "Découvrir les Services",
+    "itinerary": "Itinéraire des Services GAC",
+    "journey_ticket": "Services Pour {{flight}}",
+    "order_summary": "Résumé de la Commande"
+  },
+  "buttons": {
+    "add_service_cart": "Ajouter des Services au Panier",
+    "explore": "Explorer",
+    "remove": "Retirer",
+    "apply": "Appliquer",
+    "checkout": "Passer à la Caisse"
+  },
+  "error": {
+    "invalid_flight": "Numéro de vol ou date invalide !"
+  },
+  "billing": {
+    "fare_summary": "Résumé des Tarifs",
+    "ad_hour_charge": "Frais d'Heure Supplémentaire",
+    "surcharge": "Supplément",
+    "total": "TOTAL"
+  },
+  "placeholders": {
+    "promo": "Code Promo"
+  },
+  "passenger": {
+    "title": "Choisir les Passagers",
+    "below": "En dessous de {{value}}"
+  }
+}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import moment from 'moment/moment';
 import { useTheme } from '@mui/material/styles';
+import allService from 'gac/src/lib/services';
 
 const services = [
   { name: 'Airport By Invitation', link: '/services/exclusive-airport' },
@@ -75,11 +76,11 @@ export default function Footer(props) {
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
-                        {services.map((service, index) => (
+                        {allService().slice(0, 8).map((service, index) => (
                             <Box key={index} mb={2}>
-                                <Link href={service.link} style={{ textDecoration: 'none' }}>
+                                <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        {service.name}
+                                        {service.title}
                                     </CsTypography>
                                 </Link>
                             </Box>
@@ -89,11 +90,11 @@ export default function Footer(props) {
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={2}/>
-                        {links.map((service, index) => (
+                        {allService().slice(8, 12).map((service, index) => (
                             <Box key={index} mb={2}>
-                                <Link href={service.link} style={{ textDecoration: 'none' }}>
+                                <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        {service.name}
+                                        {service.title}
                                     </CsTypography>
                                 </Link>
                             </Box>
@@ -102,11 +103,11 @@ export default function Footer(props) {
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
-                        {help.map((service, index) => (
+                        {allService().slice(12, 16).map((service, index) => (
                             <Box key={index} mb={2}>
-                                <Link href={service.link} style={{ textDecoration: 'none' }}>
+                                <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        {service.name}
+                                        {service.title}
                                     </CsTypography>
                                 </Link>
                             </Box>

@@ -44,8 +44,15 @@ export default function Booking() {
   const { serviceKey } = useParams();
 
   useEffect(() => {
-    setService(allService().find((item) => (item.title?.toLowerCase().replace(/ /g, '_') === decodeURIComponent(serviceKey[0]))));
+    setService(allService().find((item) => {
+      console.log(item.title?.toLowerCase().replace(/ /g, '_'), decodeURIComponent(serviceKey[0]));
+      return (item.title?.toLowerCase().replace(/ /g, '_') === decodeURIComponent(serviceKey[0]));
+    }));
   }, [serviceKey]);
+
+  if (!service) {
+    return null;
+  }
 
   return <>
         <Box sx={{

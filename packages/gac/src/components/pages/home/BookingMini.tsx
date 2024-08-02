@@ -94,13 +94,15 @@ export default function BookingMini() {
   };
 
   return (
-        <Card sx={{
-          backgroundColor: 'grey.100',
-          position: 'absolute',
-          width: 'fill-available;',
-          bottom: '-231px',
-          overflow: 'visible',
-        }}>
+        <Card
+            id={'book'}
+            sx={{
+              backgroundColor: 'grey.100',
+              position: 'absolute',
+              width: 'fill-available;',
+              bottom: '-231px',
+              overflow: 'visible',
+            }}>
             <CardHeaderStyled
                 title={<CsTypography size={'smallish'} weight={'bold'} textTransform={'uppercase'}
                                      color={'white.main'}>home.quote_section</CsTypography>}
