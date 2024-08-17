@@ -76,7 +76,7 @@ export default function Footer(props) {
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
                         <Box mb={5}/>
-                        {allService().slice(0, 8).map((service, index) => (
+                        {allService().map((service, index) => (
                             <Box key={index} mb={2}>
                                 <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
@@ -88,30 +88,68 @@ export default function Footer(props) {
                     </Box>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>headings.discover_services</CsTypography>
+                                      weight={'bold'}>Useful Links</CsTypography>
                         <Box mb={2}/>
-                        {allService().slice(8, 12).map((service, index) => (
-                            <Box key={index} mb={2}>
-                                <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
+                            <Box mb={2}>
+                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        {service.title}
+                                        Access your booking/quote
                                     </CsTypography>
                                 </Link>
                             </Box>
-                        ))}
+                              <Box mb={2}>
+                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
+                                    <CsTypography size="verySmall" color="white.main">
+                                        Customer Testimonials
+                                    </CsTypography>
+                                </Link>
+                            </Box>
+                              <Box mb={2}>
+                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
+                                    <CsTypography size="verySmall" color="white.main">
+                                        Our Partners
+                                    </CsTypography>
+                                </Link>
+                            </Box>
+                              <Box mb={2}>
+                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
+                                    <CsTypography size="verySmall" color="white.main">
+                                        Corporate Signup
+                                    </CsTypography>
+                                </Link>
+                            </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>headings.discover_services</CsTypography>
+                                      weight={'bold'}>Help</CsTypography>
                         <Box mb={5}/>
-                        {allService().slice(12, 16).map((service, index) => (
-                            <Box key={index} mb={2}>
-                                <Link href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`} style={{ textDecoration: 'none' }}>
-                                    <CsTypography size="verySmall" color="white.main">
-                                        {service.title}
-                                    </CsTypography>
-                                </Link>
-                            </Box>
-                        ))}
+                        <Box mb={2}>
+                            <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    Terms & Conditions
+                                </CsTypography>
+                            </Link>
+                        </Box>
+                        <Box mb={2}>
+                            <Link href={'/faqs'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    FAQ’s
+                                </CsTypography>
+                            </Link>
+                        </Box>
+                        <Box mb={2}>
+                            <Link href={'/privacy-policy'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    Privacy Policy
+                                </CsTypography>
+                            </Link>
+                        </Box>
+                        <Box mb={2}>
+                            <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    Contact Us
+                                </CsTypography>
+                            </Link>
+                        </Box>
                     </Box>
                 </Stack>
             </Grid>

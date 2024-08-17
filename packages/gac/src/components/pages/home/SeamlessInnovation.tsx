@@ -100,6 +100,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             <Box mb={4}/>
                         </GAnimatedHeader>
                         <GButton
+                            href={'/about-us'}
                             noHover
                             size={'large'}
                             disableElevation

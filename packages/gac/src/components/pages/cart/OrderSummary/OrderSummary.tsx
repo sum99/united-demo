@@ -29,7 +29,6 @@ import bookingSchema from '@/services/booking/schema';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import HelpIcon from '@mui/icons-material/Help';
-import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 interface OrderSummaryProps {
     journeys: JourneyType[];
@@ -69,6 +68,8 @@ export default function OrderSummary({
   const [expanded, setExpanded] = React.useState<boolean>(false);
   const [currentCurrency, setCurrentCurrency] = useState<number>(1);
   const [loading, setLoading] = useState(false);
+  const [promo, setPromo] = useState<any>('');
+  const [currentPromo, setCurrentPromo] = useState<any>('');
   const [rate, setRate] = useState<{
         billing: BillingType,
         currency: CurrencyType,
@@ -77,9 +78,16 @@ export default function OrderSummary({
   const [serviceRates, setServiceRates] = React.useState<any>([]);
   const bookingInstructionRef = useRef(null);
   const router = useRouter();
-  const { booker } = useBooker();
   const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
+  };
+
+  const changePromo = (value: string) => {
+    setPromo(value);
+  };
+  const handlePromo = () => {
+    localStorage.setItem('promo', promo);
+    setCurrentPromo(promo);
   };
 
   useEffect(() => {
@@ -89,6 +97,7 @@ export default function OrderSummary({
         currencyId: currentCurrency,
         companyId: 99,
         bookerId: 1,
+        promoCode: currentPromo,
         journeys,
       })
         .then((data) => {
@@ -136,7 +145,7 @@ export default function OrderSummary({
       setRate(null);
       setServiceRates([]);
     }
-  }, [journeys, currentCurrency]);
+  }, [journeys, currentCurrency, currentPromo]);
 
   const getServiceIndividualRate = (index, stopType, terminalId, serviceId) => {
     const availableRate = serviceRates[index]?.[stopType]?.[terminalId]?.[serviceId];
@@ -179,6 +188,11 @@ export default function OrderSummary({
           }));
     }
   };
+
+  useEffect(() => {
+    setPromo(localStorage.getItem('promo'));
+    setCurrentPromo(localStorage.getItem('promo'));
+  }, []);
 
   return <Card sx={{
     backgroundColor: 'secondary.main',
@@ -694,15 +708,21 @@ export default function OrderSummary({
                 <Grid container mt={2} mb={7} spacing={3}>
                     <Grid md={8} item>
                         <TextField
+                            onChange={(e: any) => changePromo(e.target.value.toUpperCase())}
                             placeholder={translate('placeholders.promo')}
                             fullWidth
                             size={'medium'}
                             sx={{ color: 'white.main' }}
+                            value={promo}
                         />
                     </Grid>
                     <Grid md={4} item>
                         <GButton fullWidth>
-                            <CsTypography weight={'semiBold'} color={'white.main'}>
+                            <CsTypography
+                                weight={'semiBold'}
+                                color={'white.main'}
+                                onClick={handlePromo}
+                            >
                                 buttons.apply
                             </CsTypography>
                         </GButton>

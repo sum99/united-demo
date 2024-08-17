@@ -1,7 +1,7 @@
 import { PaletteColorOptions, PaletteOptions } from '@mui/material/styles/createPalette';
 import { alpha } from '@mui/material';
 
-const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions } = {
+const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions, background: PaletteColorOptions | any } = {
   mode: 'light',
   primary: {
     main: '#F8AB01',
@@ -20,6 +20,8 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
   background: {
     default: '#ffffff',
     paper: '#ffffff',
+    box: '#08467d',
+    text: '#fff',
   },
   black: {
     main: '#000000',

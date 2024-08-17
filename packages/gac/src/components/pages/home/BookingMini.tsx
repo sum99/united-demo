@@ -97,7 +97,7 @@ export default function BookingMini() {
         <Card
             id={'book'}
             sx={{
-              backgroundColor: 'grey.100',
+              backgroundColor: 'background.box',
               position: 'absolute',
               width: 'fill-available;',
               bottom: '-231px',
@@ -113,7 +113,7 @@ export default function BookingMini() {
                 }}
             />
 
-            <CardContent sx={{ p: '2.5rem!important' }}>
+            <CardContent sx={{ p: '2.5rem!important', color: 'background.text' }}>
                 <Grid container>
                     <Grid md={7} textAlign={'right'} sx={{
                       borderRight: 1,
@@ -165,6 +165,7 @@ export default function BookingMini() {
                             <Grid container spacing={6} pr={6}>
                                 <Grid md={8} item>
                                     <TextField
+                                        sx={{ input: { color: 'background.text' } }}
                                         label={translate('flight_info.placeholder')}
                                         fullWidth
                                         inputProps={{ maxLength: 8 }}
@@ -181,11 +182,12 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'background.text' }} />,
                                             }}
                                             slotProps={{
                                               textField: {
                                                 fullWidth: true,
+                                                sx: { input: { color: 'background.text' } },
                                               },
 
                                             }}
@@ -230,7 +232,7 @@ export default function BookingMini() {
                     <Grid md={5} textAlign={'center'}>
 
                         <Box pl={15}>
-                            <CsTypography >
+                            <CsTypography color={'background.text'}>
                                 {translate('home.need_more_tips')}
                                 <Tooltip
                                     title={translate('home.service_tips')}
@@ -279,7 +281,9 @@ export default function BookingMini() {
                                 size={'large'}
                                 disableElevation
                                 disableRipple>
-                                {translate('search')}<Box component={'span'} mr={3}/><Image src={LongArrow}
+                               <CsTypography color={'background.text'}>search</CsTypography>
+
+                                <Box component={'span'} mr={3}/><Image src={LongArrow}
                                                                                             alt={'long-arrow'}/>
                             </GButton>
                         </Box>

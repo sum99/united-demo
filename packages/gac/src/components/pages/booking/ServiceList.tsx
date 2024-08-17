@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Accordion as MuiAccordion,
   AccordionDetails,
@@ -21,6 +21,8 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import CheckBoxIcon from '@mui/icons-material/CheckCircle';
 import { useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
+import { Help } from '@mui/icons-material';
+import ServiceHelpDialog from '@/components/pages/booking/ServiceHelpDialog';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -71,6 +73,7 @@ export default function ServiceList({
   const [selectedServices, setSelectedServices] = useState<any>([]);
   const { watch } = useFormContext();
   const journey: JourneyType = watch('journeys.0', null);
+  const helpRef = useRef(null);
 
   const fixFields = (serviceItems: any) => serviceItems.map((service: any) => {
     const updatedFields = service.fields.map((field: any) => {
@@ -95,22 +98,43 @@ export default function ServiceList({
     };
   });
 
+  const handleServiceHelp = (e: any, item:any) => {
+    e.stopPropagation();
+    helpRef.current?.handleOpen(item);
+  };
   const handleAdd = (service: any) => {
-    if (+(rates?.[service.id]?.price) < 1) {
+    if (+(rates?.[service.serviceId]?.price) < 1) {
       setSnackErrorOpen(true);
-      setError('Please contact GAC service desk to get an exact quotation. You can email at customerservices@globalairportconcierge.com or call us on UK: +44 8000 124 007 US: +1 866 662 4952 ');
-    } else {
-      setSelectedServices((currentSelectedServices: any) => {
-        const exists = currentSelectedServices.find(
-          (s: any) => s.id === service.id,
-        );
-
-        if (exists) {
-          return currentSelectedServices.filter((s: any) => s.id !== service.id);
-        }
-        return [...currentSelectedServices, service];
-      });
+      return setError('Please contact GAC service desk to get an exact quotation. You can email at customerservices@globalairportconcierge.com or call us on UK: +44 8000 124 007 US: +1 866 662 4952 ');
     }
+    if (service.service.serviceName === 'Porter Service') {
+      const meetAndAssistExist = selectedServices.find((item) => item.service.serviceName === 'Meet & Assist');
+
+      if (!meetAndAssistExist) {
+        setSnackErrorOpen(true);
+        return setError('Please note that this service can not be booked as a standalone service.It has to be booked with the meet & assist service!');
+      }
+    }
+
+    setSelectedServices((currentSelectedServices: any) => {
+      const exists = currentSelectedServices.find(
+        (s: any) => s.id === service.id,
+      );
+
+      if (exists) {
+        let newList = currentSelectedServices.filter((s: any) => s.id !== service.id);
+
+        if (service.service.serviceName === 'Meet & Assist') {
+          const porterServiceExist = selectedServices.find((item) => item.service.serviceName === 'Porter Service');
+          if (porterServiceExist) {
+            newList = newList.filter((s: any) => s.id !== porterServiceExist.id);
+          }
+        }
+
+        return newList;
+      }
+      return [...currentSelectedServices, service];
+    });
   };
 
   useEffect(() => {
@@ -139,7 +163,9 @@ export default function ServiceList({
     setIsOpenDepartureService(defaultExpanded);
   }, [defaultExpanded]);
 
-  return <Accordion
+  return <>
+      <ServiceHelpDialog ref={helpRef} />
+      <Accordion
         expanded={openDepartureService}
         sx={{
           borderRadius: '10px!important',
@@ -178,7 +204,7 @@ export default function ServiceList({
             >
                 <Alert
                     sx={{ width: '570px', textAlign: 'center' }}
-                    severity="info"
+                    severity="warning"
                     variant="filled"
                 >
                     <CsTypography>{error}</CsTypography>
@@ -202,6 +228,19 @@ export default function ServiceList({
                             style={{ objectFit: 'cover' }}
                             fill
                         />
+                        <Box sx={{
+                          display: 'inline-block',
+                          width: '27px',
+                          height: '27px',
+                          borderRadius: '100%',
+                          zIndex: 6,
+                          margin: 3,
+                          backgroundColor: '#fff',
+                        }}
+                        onClick={(e) => handleServiceHelp(e, item)}
+                        >
+                            <Help />
+                        </Box>
                         <Box
                             className={'serviceHover'}
                             sx={{
@@ -255,5 +294,6 @@ export default function ServiceList({
             </ImageList>
             <Box mt={7}/>
         </AccordionDetails>
-    </Accordion>;
+    </Accordion>
+      </>;
 }

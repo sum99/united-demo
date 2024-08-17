@@ -11,6 +11,7 @@ import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocaliz
 import Link from 'next/link';
 import allService from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
+import CsLink from '@/components/elements/CsLink/CsLink';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
@@ -58,10 +59,11 @@ export default function Header() {
                 >
                     {services.map((service, index) => (
                         <MenuItem onClick={handleCloseServiceMenu} key={index} sx={{ display: 'block' }}>
-                            <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }}
-                                  href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
+                            <CsLink style={{ textDecoration: 'none', color: 'black', display: 'block' }}
+                                    target={service.url ? '_blank' : '_self'}
+                                  href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
                                 {service.title}
-                            </Link>
+                            </CsLink>
                         </MenuItem>
                     ))}
                 </Menu>

@@ -106,7 +106,7 @@ export default function Booking() {
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
-                        <CsLink href={'/#book'}>
+                        <CsLink href={'/booking'}>
                             <GButton
                                 noHover
                                 size={'large'}

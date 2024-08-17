@@ -103,6 +103,7 @@ export default function OurVision(props: BoxOwnProps) {
                     </CsTypography>
                     <Box mb={4}/>
                     <GButton
+                        href={'/about-us'}
                         noHover
                         size={'large'}
                         disableElevation

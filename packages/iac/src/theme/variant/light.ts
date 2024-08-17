@@ -19,6 +19,7 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
   background: {
     default: '#ffffff',
     paper: '#ffffff',
+    box: '#ededed',
   },
   black: {
     main: '#000000',
