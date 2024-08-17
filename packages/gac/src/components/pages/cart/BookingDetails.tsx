@@ -205,7 +205,7 @@ export default function BookingDetails() {
                                                               color={'secondary.main'}>
                                                     {journey.flight}
                                                 </CsTypography>
-                                                <Accordion defaultExpanded={index === 0}>
+                                                <Accordion defaultExpanded>
                                                     <AccordionSummary aria-controls="panel1bh-content"
                                                                       id="panel1bh-header">
                                                         <Box
@@ -426,6 +426,7 @@ export default function BookingDetails() {
                                                           }
 
                                                           return <Accordion
+                                                              defaultExpanded
                                                                 onChange={handleChange(expanded)}
                                                                 sx={{
                                                                   borderRadius: '10px!important',
@@ -514,6 +515,7 @@ export default function BookingDetails() {
                                                             </Accordion>;
                                                         })}
                                                         <Accordion
+                                                            defaultExpanded
                                                             sx={{
                                                               borderRadius: '10px!important',
                                                               overflow: 'hidden',
@@ -560,6 +562,7 @@ export default function BookingDetails() {
                                                         {+journey.child ? <>
                                                             <Box mb={5}/>
                                                             <Accordion
+                                                                defaultExpanded
                                                                 sx={{
                                                                   borderRadius: '10px!important',
                                                                   overflow: 'hidden',
@@ -610,6 +613,7 @@ export default function BookingDetails() {
                                                             <Box mb={5}/>
 
                                                             <Accordion
+                                                                defaultExpanded
                                                                 sx={{
                                                                   borderRadius: '10px!important',
                                                                   overflow: 'hidden',
@@ -668,7 +672,7 @@ export default function BookingDetails() {
                                             <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
                                                 {journey.flight}
                                             </CsTypography>
-                                            <Accordion defaultExpanded={index === 0}>
+                                            <Accordion defaultExpanded>
                                                 <AccordionSummary id="panel1bh-header">
                                                     <Box
                                                         className={'PassengerContent'}
@@ -792,6 +796,7 @@ export default function BookingDetails() {
                                                       }
 
                                                       return <Accordion
+                                                          defaultExpanded
                                                             onChange={handleChange(expanded)}
                                                             sx={{
                                                               borderRadius: '10px!important',
@@ -870,6 +875,7 @@ export default function BookingDetails() {
                                                         </Accordion>;
                                                     })}
                                                     <Accordion
+                                                        defaultExpanded
                                                         sx={{
                                                           borderRadius: '10px!important',
                                                           overflow: 'hidden',
@@ -916,6 +922,7 @@ export default function BookingDetails() {
                                                     {+journey.child ? <>
                                                         <Box mb={5}/>
                                                         <Accordion
+                                                            defaultExpanded
                                                             sx={{
                                                               borderRadius: '10px!important',
                                                               overflow: 'hidden',
@@ -962,6 +969,7 @@ export default function BookingDetails() {
                                                         <Box mb={5}/>
 
                                                         <Accordion
+                                                            defaultExpanded
                                                             sx={{
                                                               borderRadius: '10px!important',
                                                               overflow: 'hidden',

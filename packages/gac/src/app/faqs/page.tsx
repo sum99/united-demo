@@ -3,11 +3,28 @@
 import React from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Footer from 'gac/src/components/pages/home/Footer';
-import { Box } from '@mui/material';
+import { Box, CardContent, CardMedia } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Image from 'next/image';
+import { coreServices } from '@/lib/services';
+import GButton from '@/components/elements/GButton/GButton';
+import { translate } from '@/lib/i18n';
+import { styled } from '@/theme/proxy/style';
+import Card from '@mui/material/Card';
+import { Theme } from '@mui/system';
 
+const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
+  position: 'relative',
+  border: '0',
+  background: theme.palette.primary.main,
+  borderRadius: '10px',
+  padding: '0px',
+  lineHeight: '2',
+  height: '500px',
+  textAlign: 'center',
+
+}));
 export default function Booking() {
   return <>
         <Box sx={{
@@ -44,70 +61,107 @@ export default function Booking() {
           padding: '6% 10% 0 10%',
           position: 'relative',
         }}>
-            <Grid container spacing={10}>
-                <Grid item md={6} textAlign={'left'}>
-                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        We Are Worldwide
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge has been offering airport passenger services for over ten years, with
-                        an
-                        experienced team of aviation and travel professionals dedicated to making travel seamless and
-                        stress-free.
-                        During this time, we have transformed airport experiences across the globe, with offices in the
-                        US and
-                        Europe, and a network of over 1000 airports worldwide.
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We work closely with travel agencies, airlines, corporations, card issuers & banks,
-                        entertainment & events
-                        companies, and individual travellers to provide specialised travel services from long-standing
-                        partnerships
-                        to numerous publications.
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge is a leader in airport passenger services with a proven track record of
-                        innovation,
-                        customer satisfaction and service excellence.
-                    </CsTypography>
-                </Grid>
-                <Grid item md={6} textAlign={'left'}>
-                    <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>
-                </Grid>
-            </Grid>
-            <Box mb={5}/>
-            <Grid container spacing={10}>
-                <Grid item md={6} textAlign={'right'}>
-                    <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>
-                </Grid>
-                <Grid item md={6} textAlign={'left'}>
-                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        High Level Of Service
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We are a fully licensed, security cleared official provider of airport services, who actively
-                        work with
-                        local teams and aviation representatives to better the on-ground experience of air travel. Our
-                        in-house
-                        development team provides custom technology solutions to travel partners worldwide and works
-                        hand in hand
-                        with airports, consulting them on how to best provide a market leading passenger service
-                        offering. We also
-                        actively work with local vendors to provide them with the skills and technology that can help
-                        them achieve a
-                        high level of service.
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Our goal is to transform the airport to a customer service experience equivalent to the best in
-                        class venues
-                        and make travel accessible to all, through a one stop shop providing 24/7 customer and
-                        operational support.
-                    </CsTypography>
+            <Grid container>
+                <Grid container spacing={2}>
+
+                    <Grid container>
+                          <Grid md={4} sm={12} item>
+                            <ReviewCard variant={'outlined'} sx={{ mr: '30px' }}>
+                                <CardMedia
+                                    sx={{ height: 'inherit' }}
+                                    image='/service_image/meet_&_assist.jpg'
+                                    title='Meet and Greet'
+                                />
+                                <CardContent sx={{
+                                  position: 'absolute',
+                                  bottom: 0,
+                                  background: 'linear-gradient(to top, black, transparent)',
+                                  width: 'fill-available',
+
+                                }}>
+                                    <CsTypography
+                                        size={'small'}
+                                        weight={'bold'}
+                                        color={'white.main'}>Meet and Greet</CsTypography>
+                                    <br />
+                                    <GButton
+                                        target='_blank'
+                                        href={'https://globalairportconcierge.zendesk.com/hc/en-gb/sections/360001083100-Meet-and-Greet'}
+                                        size={'medium'}
+                                        disableElevation
+                                        variant={'outlined'}
+                                        color={'white'}
+                                        disableRipple>
+                                        {translate('See Our FAQ')}
+                                    </GButton>
+                                </CardContent>
+                            </ReviewCard>
+                        </Grid>
+                          <Grid md={4} sm={12} item>
+                            <ReviewCard variant={'outlined'} sx={{ mr: '30px' }}>
+                                <CardMedia
+                                    sx={{ height: 'inherit' }}
+                                    image='/service_image/signature_service.png'
+                                    title='United Signature Service'
+                                />
+                                <CardContent sx={{
+                                  position: 'absolute',
+                                  bottom: 0,
+                                  background: 'linear-gradient(to top, black, transparent)',
+                                  width: 'fill-available',
+
+                                }}>
+                                    <CsTypography
+                                        size={'small'}
+                                        weight={'bold'}
+                                        color={'white.main'}>United Signature Service</CsTypography>
+                                    <br />
+                                    <GButton
+                                        target='_blank'
+                                        href={'https://globalairportconcierge.zendesk.com/hc/en-gb/sections/360001083300-United-Signature-Service'}
+                                        size={'medium'}
+                                        disableElevation
+                                        variant={'outlined'}
+                                        color={'white'}
+                                        disableRipple>
+                                        {translate('See Our FAQ')}
+                                    </GButton>
+                                </CardContent>
+                            </ReviewCard>
+                        </Grid>
+                          <Grid md={4} sm={12} item>
+                            <ReviewCard variant={'outlined'} sx={{ mr: '30px' }}>
+                                <CardMedia
+                                    sx={{ height: 'inherit' }}
+                                    image='/service_image/airport_by_invitation.jpg'
+                                    title='Airport by Invitation'
+                                />
+                                <CardContent sx={{
+                                  position: 'absolute',
+                                  bottom: 0,
+                                  background: 'linear-gradient(to top, black, transparent)',
+                                  width: 'fill-available',
+
+                                }}>
+                                    <CsTypography
+                                        size={'small'}
+                                        weight={'bold'}
+                                        color={'white.main'}>Airport by Invitation</CsTypography>
+                                    <br />
+                                    <GButton
+                                        target='_blank'
+                                        href={'https://globalairportconcierge.zendesk.com/hc/en-gb/sections/360001083300-United-Signature-Service'}
+                                        size={'medium'}
+                                        disableElevation
+                                        variant={'outlined'}
+                                        color={'white'}
+                                        disableRipple>
+                                        {translate('See Our FAQ')}
+                                    </GButton>
+                                </CardContent>
+                            </ReviewCard>
+                        </Grid>
+                    </Grid>
                 </Grid>
             </Grid>
         </Box>

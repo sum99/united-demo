@@ -98,14 +98,7 @@ export default function Footer(props) {
                                 </Link>
                             </Box>
                               <Box mb={2}>
-                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
-                                    <CsTypography size="verySmall" color="white.main">
-                                        Customer Testimonials
-                                    </CsTypography>
-                                </Link>
-                            </Box>
-                              <Box mb={2}>
-                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
+                                <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
                                         Our Partners
                                     </CsTypography>

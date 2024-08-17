@@ -22,7 +22,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckCircle';
 import { useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
 import { Help } from '@mui/icons-material';
-import ServiceHelpDialog from '@/components/pages/booking/ServiceHelpDialog';
+import ServiceHelpDialog from 'gac/src/components/pages/booking/ServiceHelpDialog';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
