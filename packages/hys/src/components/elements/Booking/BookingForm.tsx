@@ -13,7 +13,7 @@ import {
   TextField,
 } from '@mui/material';
 import React, { forwardRef, useEffect, useState } from 'react';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { getValue, Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';

@@ -112,7 +112,7 @@ export default function ServiceList({
 
       if (!meetAndAssistExist) {
         setSnackErrorOpen(true);
-        return setError('Please note that this service can not be booked as a standalone service.It has to be booked with the meet & assist service!');
+        return setError('Please note that this service can not be booked as a standalone service. It has to be booked with the meet & assist service!');
       }
     }
 

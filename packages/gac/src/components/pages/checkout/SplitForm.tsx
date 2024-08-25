@@ -107,15 +107,16 @@ const SplitForm = ({
         if (onSuccess) {
           onSuccess(confirmation?.paymentIntent);
         }
+        router.push('/payment-status');
       }
     } catch (err) {
       // eslint-disable-next-line no-console
       setStatusText('Pay Now');
       console.log(err);
+      alert('Something went wrong, Please contact GAC!');
     } finally {
       setLoading(false);
       clearCart();
-      router.push('/payment-status');
     }
   };
 

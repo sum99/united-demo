@@ -5,7 +5,7 @@ import {
   Grid as GridMui,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { Theme } from '@mui/system';
 import GButton from 'gac/src/components/elements/GButton/GButton';

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import { Box, Divider, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import GButton from 'gac/src/components/elements/GButton/GButton';

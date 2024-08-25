@@ -11,7 +11,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
@@ -27,13 +27,12 @@ import { JourneyType } from '@/types/booking';
 import moment from 'moment';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import bookingSchema from '@/services/booking/schema';
+import bookingSchema from 'gac/src/services/booking/schema';
 import Passenger from 'gac/src/components/pages/cart/Passenger';
 import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 import CsLink from '@/components/elements/CsLink/CsLink';
-import { MuiTelInput } from 'mui-tel-input';
 
 const orderDetails = {
   flightNumber: 'UA492',

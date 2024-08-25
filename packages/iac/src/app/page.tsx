@@ -18,7 +18,7 @@ import FeaturedServices from 'gac/src/components/pages/home/FeaturedServices';
 import AncillaryServices from 'gac/src/components/pages/home/AncillaryServices';
 import Partners from 'gac/src/components/pages/home/Partners';
 import OurVision from 'gac/src/components/pages/home/OurVision';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../public/icons/long-arrow.svg';

@@ -23,7 +23,7 @@ export default function Header() {
     setCartCount(currentJourneys.length ?? 0);
   }, []);
 
-  return <Box sx={{ flexGrow: 1 }}>
+  return <Box sx={{ flexGrow: 1, mb: 40 }}>
         <AppBarStyled position="relative">
             <Toolbar sx={{ alignItems: 'flex-start' }}>
                 <Link href={'/'} aria-label={'Home'}>

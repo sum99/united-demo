@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import { Box } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import request from 'gac/src/services/request';

@@ -481,7 +481,7 @@ function BookingInstructions({ handleClose }: any, ref: React.Ref<unknown> | und
                 <CsTypography size={'extraSmall'}>
                     <CsTypographyMui> Please tick the box below to confirm that you have read and agreed to comply with
                         the</CsTypographyMui> <a
-                    href="https://www.globalairportconcierge.com/terms-conditions" target={'_blank'}> <CsTypographyMui>Terms
+                    href="/terms-conditions" target={'_blank'}> <CsTypographyMui>Terms
                     and Conditions</CsTypographyMui></a>
                     <CsTypographyMui>of Global Airport Concierge.</CsTypographyMui>
                 </CsTypography>

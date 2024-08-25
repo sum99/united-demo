@@ -2,7 +2,7 @@
 
 import React from 'react';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import Footer from 'gac/src/components/pages/home/Footer';
+import Footer from '@/components/pages/home/Footer';
 import {
   Box, List, ListItem, ListItemText, Typography,
 } from '@mui/material';

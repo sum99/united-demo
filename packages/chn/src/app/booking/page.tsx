@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import bookingSchema, { bookingBasicSchema } from '@/services/booking/schema';
+import bookingSchema, { bookingBasicSchema } from 'gac/src/services/booking/schema';
 import { getJourney } from '@/services/booking/booking';
 import { useRouter } from 'next/navigation';
 import { generateUniqueId } from '@/services/helper';

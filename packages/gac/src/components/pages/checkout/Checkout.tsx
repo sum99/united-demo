@@ -50,7 +50,7 @@ export default function Checkout({ bookingId }) {
                         Confirm the Booking
                     </GButton>
                 </CsTypography>
-              : <SplitForm bookerId={bookingId}/>}
+              : <SplitForm bookingId={bookingId}/>}
         </Box>
     </>;
 }

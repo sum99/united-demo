@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useRouter } from 'next/navigation';
 import BookingForm from 'gac/src/components/elements/Booking/BookingForm';
-import bookingSchema, { bookingBasicSchema } from '@/services/booking/schema';
+import bookingSchema, { bookingBasicSchema } from 'gac/src/services/booking/schema';
 import { getJourney } from '@/services/booking/booking';
 import { generateUniqueId } from '@/services/helper';
 import { JourneyType } from '@/types/booking';

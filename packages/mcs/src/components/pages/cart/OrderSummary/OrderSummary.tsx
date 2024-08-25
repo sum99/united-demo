@@ -24,7 +24,7 @@ import { BookingType, JourneyType } from '@/types/booking';
 import { getRate as getServiceRate } from 'gac/src/lib/services';
 import { NumericFormat } from 'react-number-format';
 import BookingInstructions from 'gac/src/components/pages/BookingInstructions';
-import bookingSchema from '@/services/booking/schema';
+import bookingSchema from 'gac/src/services/booking/schema';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 

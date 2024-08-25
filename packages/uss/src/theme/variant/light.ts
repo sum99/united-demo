@@ -2,7 +2,11 @@ import { PaletteColorOptions, PaletteOptions } from '@mui/material/styles/create
 import { alpha } from '@mui/material';
 import { darken } from '@mui/system/colorManipulator';
 
-const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions } = {
+const Light: PaletteOptions | {
+    black: PaletteColorOptions,
+    white: PaletteColorOptions,
+    background: PaletteColorOptions | any
+} = {
   mode: 'light',
   primary: {
     main: '#1414d2',
@@ -10,7 +14,7 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
     dark: '#1010a8',
   },
   secondary: {
-    main: '#ffffff',
+    main: '#3e3e3e',
     light: 'rgba(0, 0, 0, 0.5)',
     dark: '#000',
   },

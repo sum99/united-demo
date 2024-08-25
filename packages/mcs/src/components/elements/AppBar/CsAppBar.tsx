@@ -17,7 +17,7 @@ const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
 }));
 
 export default function Header() {
-  return <Box sx={{ flexGrow: 1 }}>
+  return <Box sx={{ flexGrow: 1, mb: 30 }}>
         <AppBarStyled position="relative" color={'black'}>
             <Toolbar sx={{ alignItems: 'flex-start' }}>
                 <Link href={'/'} aria-label={'Home'}><TallLogo/></Link>

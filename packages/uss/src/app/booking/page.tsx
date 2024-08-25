@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import dynamic from 'next/dynamic';
-import bookingSchema, { bookingBasicSchema } from '@/services/booking/schema';
+import bookingSchema, { bookingBasicSchema } from 'gac/src/services/booking/schema';
 import { getJourney } from '@/services/booking/booking';
 import { Skeleton } from '@mui/material';
 import { useRouter } from 'next/navigation';
