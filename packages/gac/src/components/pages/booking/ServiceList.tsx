@@ -292,7 +292,7 @@ export default function ServiceList({
                                 }}
                                 title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
                                                      component={'div'} size={'small'}
-                                                     weight={'bold'}><CsTypography>{item.service.serviceName}</CsTypography>
+                                                     weight={'bold'}><CsTypography color={'white.main'}>{item.service.serviceName}</CsTypography>
                                     {selectedServices.find((selectedService) => selectedService.serviceId === item.service.id)
                                         && <CheckBoxIcon color={'success'} sx={{ verticalAlign: 'middle' }}/>}
 
