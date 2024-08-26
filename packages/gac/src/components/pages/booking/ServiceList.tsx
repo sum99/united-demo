@@ -3,7 +3,8 @@ import {
   Accordion as MuiAccordion,
   AccordionDetails,
   AccordionProps,
-  AccordionSummary, Alert,
+  AccordionSummary,
+  Alert,
   Box,
   ImageListItem as MuiImageListItem,
   Snackbar,
@@ -98,7 +99,7 @@ export default function ServiceList({
     };
   });
 
-  const handleServiceHelp = (e: any, item:any) => {
+  const handleServiceHelp = (e: any, item: any) => {
     e.stopPropagation();
     helpRef.current?.handleOpen(item);
   };
@@ -108,11 +109,17 @@ export default function ServiceList({
       return setError('Please contact GAC service desk to get an exact quotation. You can email at customerservices@globalairportconcierge.com or call us on UK: +44 8000 124 007 US: +1 866 662 4952 ');
     }
     if (service.service.serviceName === 'Porter Service') {
-      const meetAndAssistExist = selectedServices.find((item) => item.service.serviceName === 'Meet & Assist');
+      const meetAndAssistExist = selectedServices.find((item) => item.service.serviceName === 'Meet & Assist' || item.service.serviceName === 'United Signature Service');
+      const unitedSignatureServiceExist = services.find((item) => item.service.serviceName === 'United Signature Service');
 
-      if (!meetAndAssistExist) {
+      if (!meetAndAssistExist && !unitedSignatureServiceExist) {
         setSnackErrorOpen(true);
         return setError('Please note that this service can not be booked as a standalone service. It has to be booked with the meet & assist service!');
+      }
+
+      if (!meetAndAssistExist && unitedSignatureServiceExist) {
+        setSnackErrorOpen(true);
+        return setError('Please note that this service can not be booked as a standalone service. It has to be booked with the United Signature Service or with our standard meet & assist service!');
       }
     }
 
@@ -124,7 +131,7 @@ export default function ServiceList({
       if (exists) {
         let newList = currentSelectedServices.filter((s: any) => s.id !== service.id);
 
-        if (service.service.serviceName === 'Meet & Assist') {
+        if (service.service.serviceName === 'Meet & Assist' || service.service.serviceName === 'United Signature Service') {
           const porterServiceExist = selectedServices.find((item) => item.service.serviceName === 'Porter Service');
           if (porterServiceExist) {
             newList = newList.filter((s: any) => s.id !== porterServiceExist.id);
@@ -164,136 +171,137 @@ export default function ServiceList({
   }, [defaultExpanded]);
 
   return <>
-      <ServiceHelpDialog ref={helpRef} />
-      <Accordion
-        expanded={openDepartureService}
-        sx={{
-          borderRadius: '10px!important',
-          overflow: 'hidden',
-          marginBottom: '1rem',
-        }}
-        onChange={(_a, isOpen) => setIsOpenDepartureService(isOpen)}
-    >
-        <AccordionSummary
-            expandIcon={<ExpandMoreIcon/>}
+        <ServiceHelpDialog ref={helpRef}/>
+        <Accordion
+            expanded={openDepartureService}
             sx={{
-              pl: 10,
-              backgroundColor: openDepartureService ? 'primary.main' : 'grey.300',
+              borderRadius: '10px!important',
+              overflow: 'hidden',
+              marginBottom: '1rem',
             }}
+            onChange={(_a, isOpen) => setIsOpenDepartureService(isOpen)}
         >
-            <Box sx={{ flexGrow: 1 }}>
-                <CsTypography weight={'bold'} size={'regular'}>Add {type} Services For {airport.name}</CsTypography>
-            </Box>
-            <Box>
-                {selectedServices.length > 0
-                    && <CsTypography size={'extraSmall'}>{selectedServices.length} <CsTypography>Selected</CsTypography></CsTypography>}
-            </Box>
-
-        </AccordionSummary>
-        <AccordionDetails sx={{
-          backgroundColor: 'grey.300',
-          p: 5,
-          textAlign: 'center',
-        }}>
-            <Snackbar
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-                color={'error'}
-                open={snackErrorOpen}
-                autoHideDuration={6000}
-                onClose={() => setSnackErrorOpen(false)}
+            <AccordionSummary
+                expandIcon={<ExpandMoreIcon/>}
+                sx={{
+                  pl: 10,
+                  backgroundColor: openDepartureService ? 'primary.main' : 'grey.300',
+                }}
             >
-                <Alert
-                    sx={{ width: '570px', textAlign: 'center' }}
-                    severity="warning"
-                    variant="filled"
+                <Box sx={{ flexGrow: 1 }}>
+                    <CsTypography weight={'bold'} size={'regular'}>Add {type} Services For {airport.name}</CsTypography>
+                </Box>
+                <Box>
+                    {selectedServices.length > 0
+                        && <CsTypography size={'extraSmall'}>{selectedServices.length}
+                            <CsTypography>Selected</CsTypography></CsTypography>}
+                </Box>
+
+            </AccordionSummary>
+            <AccordionDetails sx={{
+              backgroundColor: 'grey.300',
+              p: 5,
+              textAlign: 'center',
+            }}>
+                <Snackbar
+                    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                    color={'error'}
+                    open={snackErrorOpen}
+                    autoHideDuration={6000}
+                    onClose={() => setSnackErrorOpen(false)}
                 >
-                    <CsTypography>{error}</CsTypography>
-                </Alert>
+                    <Alert
+                        sx={{ width: '570px', textAlign: 'center' }}
+                        severity="warning"
+                        variant="filled"
+                    >
+                        <CsTypography>{error}</CsTypography>
+                    </Alert>
 
-            </Snackbar>
-            <ImageList cols={4} rowHeight={300} gap={20}>
-                {services.map((item) => (
-                    <ImageListItem key={item.service.title}
-                                   onClick={() => handleAdd(item)}
-                                   sx={{
-                                     overflow: 'hidden',
-                                     borderRadius: 2.5,
-                                     width: '100%',
-                                     aspectRatio: '1 / 1',
-                                     height: 'auto!important',
-                                   }}>
-                        <Image
-                            src={getServiceImage(item.service)}
-                            alt={item.service.title}
-                            style={{ objectFit: 'cover' }}
-                            fill
-                        />
-                        <Box sx={{
-                          display: 'inline-block',
-                          width: '27px',
-                          height: '27px',
-                          borderRadius: '100%',
-                          zIndex: 6,
-                          margin: 3,
-                          backgroundColor: '#fff',
-                        }}
-                        onClick={(e) => handleServiceHelp(e, item)}
-                        >
-                            <Help />
-                        </Box>
-                        <Box
-                            className={'serviceHover'}
-                            sx={{
-                              display: 'none',
-                              height: '100%',
-                              width: '100%',
-                              position: 'absolute',
-                              textAlign: 'center',
-                              backgroundColor: 'rgba(8, 76, 97, 0.95)',
-                              padding: 2,
-                              zIndex: 5,
-                            }}>
+                </Snackbar>
+                <ImageList cols={4} rowHeight={300} gap={20}>
+                    {services.map((item) => (
+                        <ImageListItem key={item.service.title}
+                                       onClick={() => handleAdd(item)}
+                                       sx={{
+                                         overflow: 'hidden',
+                                         borderRadius: 2.5,
+                                         width: '100%',
+                                         aspectRatio: '1 / 1',
+                                         height: 'auto!important',
+                                       }}>
+                            <Image
+                                src={getServiceImage(item.service)}
+                                alt={item.service.title}
+                                style={{ objectFit: 'cover' }}
+                                fill
+                            />
                             <Box sx={{
-                              height: '100%',
-                              width: '100%',
-                              border: 'solid 1px',
-                              borderColor: 'primary.main',
-                              paddingTop: '30%',
-                              borderRadius: '10px!important',
-                            }}>
-
-                                {selectedServices.find((selectedService) => selectedService.id === item.id)
-                                  ? <CancelIcon color="error" fontSize="large"/>
-                                  : <AddCircleIcon color="white" fontSize="large"/>
-                                }
-                                <Box/>
-                                <CsTypography size={'small'} weight={'bold'} color={'white.main'}>
-                                    {item.service.serviceName}
-                                </CsTypography>
-                                <Box/>
-                                <CsTypography size={'extraSmall'} weight={'bold'}
-                                              color={'white.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
-                            </Box>
-
-                        </Box>
-                        <ImageListItemBar
-                            className={'serviceTitle'}
-                            sx={{
-                              background: 'linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0) 55%)',
-                              height: '100%',
+                              display: 'inline-block',
+                              width: '27px',
+                              height: '27px',
+                              borderRadius: '100%',
+                              zIndex: 6,
+                              margin: 3,
+                              backgroundColor: '#fff',
                             }}
-                            title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
-                                                 component={'div'} size={'small'}
-                                                 weight={'bold'}><CsTypography>{item.service.serviceName}</CsTypography>
-                                {selectedServices.find((selectedService) => selectedService.serviceId === item.service.id)
-                                    && <CheckBoxIcon color={'success'} sx={{ verticalAlign: 'middle' }}/>}
+                                 onClick={(e) => handleServiceHelp(e, item)}
+                            >
+                                <Help/>
+                            </Box>
+                            <Box
+                                className={'serviceHover'}
+                                sx={{
+                                  display: 'none',
+                                  height: '100%',
+                                  width: '100%',
+                                  position: 'absolute',
+                                  textAlign: 'center',
+                                  backgroundColor: 'rgba(8, 76, 97, 0.95)',
+                                  padding: 2,
+                                  zIndex: 5,
+                                }}>
+                                <Box sx={{
+                                  height: '100%',
+                                  width: '100%',
+                                  border: 'solid 1px',
+                                  borderColor: 'primary.main',
+                                  paddingTop: '30%',
+                                  borderRadius: '10px!important',
+                                }}>
 
-                            </CsTypography>}/>
-                    </ImageListItem>
-                ))}
-            </ImageList>
-            <Box mt={7}/>
-        </AccordionDetails>
-    </Accordion>
-      </>;
+                                    {selectedServices.find((selectedService) => selectedService.id === item.id)
+                                      ? <CancelIcon color="error" fontSize="large"/>
+                                      : <AddCircleIcon color="white" fontSize="large"/>
+                                    }
+                                    <Box/>
+                                    <CsTypography size={'small'} weight={'bold'} color={'white.main'}>
+                                        {item.service.serviceName}
+                                    </CsTypography>
+                                    <Box/>
+                                    <CsTypography size={'extraSmall'} weight={'bold'}
+                                                  color={'white.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
+                                </Box>
+
+                            </Box>
+                            <ImageListItemBar
+                                className={'serviceTitle'}
+                                sx={{
+                                  background: 'linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0) 55%)',
+                                  height: '100%',
+                                }}
+                                title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
+                                                     component={'div'} size={'small'}
+                                                     weight={'bold'}><CsTypography>{item.service.serviceName}</CsTypography>
+                                    {selectedServices.find((selectedService) => selectedService.serviceId === item.service.id)
+                                        && <CheckBoxIcon color={'success'} sx={{ verticalAlign: 'middle' }}/>}
+
+                                </CsTypography>}/>
+                        </ImageListItem>
+                    ))}
+                </ImageList>
+                <Box mt={7}/>
+            </AccordionDetails>
+        </Accordion>
+    </>;
 }
