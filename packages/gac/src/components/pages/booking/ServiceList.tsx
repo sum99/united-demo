@@ -24,6 +24,7 @@ import { useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
 import { Help } from '@mui/icons-material';
 import ServiceHelpDialog from 'gac/src/components/pages/booking/ServiceHelpDialog';
+import { useTheme } from '@mui/material/styles';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -75,6 +76,7 @@ export default function ServiceList({
   const { watch } = useFormContext();
   const journey: JourneyType = watch('journeys.0', null);
   const helpRef = useRef(null);
+  const theme = useTheme();
 
   const fixFields = (serviceItems: any) => serviceItems.map((service: any) => {
     const updatedFields = service.fields.map((field: any) => {
@@ -257,15 +259,13 @@ export default function ServiceList({
                                   width: '100%',
                                   position: 'absolute',
                                   textAlign: 'center',
-                                  backgroundColor: 'rgba(8, 76, 97, 0.95)',
+                                  backgroundColor: `${theme.palette.primary.main}CC`,
                                   padding: 2,
                                   zIndex: 5,
                                 }}>
                                 <Box sx={{
                                   height: '100%',
                                   width: '100%',
-                                  border: 'solid 1px',
-                                  borderColor: 'primary.main',
                                   paddingTop: '30%',
                                   borderRadius: '10px!important',
                                 }}>

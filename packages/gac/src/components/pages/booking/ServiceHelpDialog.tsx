@@ -97,36 +97,6 @@ const BaggageProtection = () => (
             </p>
         </div>
 );
-const UnitedSignatureService = () => (
-        <div style={{
-          padding: '20px', maxWidth: '600px', margin: '0 auto', fontFamily: 'Arial, sans-serif',
-        }}>
-            <CsTypography size={'regular'} weight={'400'}>GAC Luggage Protection </CsTypography>
-            <p>
-                Every year, airlines misplace over 25 million bags. Of these, around 1.3 million are never found again. Others
-                are damaged or delayed… That’s roughly one bag on every average flight!
-            </p>
-            <p>
-                We don’t want this to happen to your client! GAC Luggage Protection is a complete solution designed to reduce
-                the incidence of delayed and lost luggage for travellers, globally.
-            </p>
-            <CsTypography size={'regular'} weight={'400'}>How It Works</CsTypography>
-            <p>
-                Once they have purchased the service, we will email a link to download their personal VIP Smart ID luggage tag
-                before they travel. They simply print it, attach it to their bag, and check-in as normal. Or, ask our agent to
-                do it for them and place it on their bags.
-            </p>
-            <p>
-                GAC will assist in tracking mishandled checked-in baggage after landing by using our unique access to global
-                baggage management systems.
-            </p>
-            <p>
-                If your bag doesn’t arrive at the client’s destination airport within 100 hours of their flight landing and
-                reporting it, they will be eligible for a Baggage Delay Warranty for the protection amount of $1000 guaranteed—
-                no questions asked.
-            </p>
-        </div>
-);
 
 function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknown> | undefined) {
   const [open, setOpen] = useState(false);
@@ -134,6 +104,7 @@ function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknow
 
   const getTheDescription = (service:any) => {
     switch (service?.service?.serviceName) {
+      case 'United Signature Service':
       case 'Meet & Assist':
         return <MeetAndAssist />;
       case 'Porter Service':
