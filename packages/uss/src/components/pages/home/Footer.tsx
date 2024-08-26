@@ -28,8 +28,8 @@ export default function Footer() {
                     <CsLink href={'/terms-conditions'} color={'yellow'}>
                         <CsTypography size={'small'}>Terms and conditions</CsTypography>
                     </CsLink><br/>
-                    <CsLink href={'/privacy'} color={'yellow'}>
-                        <CsTypography size={'small'}> Privacy policy</CsTypography>
+                    <CsLink href={'/privacy-policy'} color={'yellow'}>
+                        <CsTypography size={'small'}>Privacy policy</CsTypography>
                     </CsLink>
                 </Grid>
                 <Grid item md={4}>
