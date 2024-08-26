@@ -23,11 +23,11 @@ export default function Booking() {
                       pb: '1rem',
                       mb: '1rem',
                     }}>
-                        <CsTypography size={'regular'} weight={'bold'} textTransform={'underline'}>
+                        <CsTypography size={'regular'} weight={'semiBold'} textTransform={'underline'} color={'grey.800'}>
                             Contact us
                         </CsTypography>
                     </Box>
-                    <CsTypography size={'small'} component={'div'}>
+                    <CsTypography size={'small'} component={'div'} color={'primary.dark'}>
                         We offer 24-hour support. Please email us at united@globalairportconcierge.com, complete the
                         form or call +1-866-662-4952.
                     </CsTypography>
