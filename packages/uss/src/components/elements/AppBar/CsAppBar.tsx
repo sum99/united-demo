@@ -27,7 +27,7 @@ export default function Header() {
         <AppBarStyled position="relative">
             <Toolbar sx={{ alignItems: 'flex-start' }}>
                 <Link href={'/'} aria-label={'Home'}>
-                    <Image src={'/long-logo.png'} alt={'logo'} height={48} width={145}/>
+                    <Image src={'/long-logo.png'} alt={'logo'} height={60} width={150}/>
                 </Link>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
                 <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>

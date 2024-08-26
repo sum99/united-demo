@@ -2,7 +2,7 @@
 
 import { Box } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
-import React, { useRef } from 'react';
+import React from 'react';
 import BookingMini from 'gac/src/components/pages/home/BookingMini';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
@@ -61,6 +61,17 @@ export default function Home() {
         </Box>
 
         <Box mt={10} sx={{ padding: '30px 0 0 10%' }}>
+            <Box sx={{
+              textAlign: 'center',
+              backgroundColor: '#00339963',
+              position: 'absolute',
+              width: '100%',
+              left: 0,
+              marginTop: '-135px',
+              padding: '14px',
+            }}>
+                <CsTypography color={'white.main'} size={'regular'}>Your journey. Your way.</CsTypography>
+            </Box>
 
             <Grid container spacing={8}>
                 <Grid md={6} item>
