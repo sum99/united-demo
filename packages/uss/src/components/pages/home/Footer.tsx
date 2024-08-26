@@ -35,7 +35,7 @@ export default function Footer(props) {
                 <Grid item md={4}>
                     <CsTypography weight={'bold'} size={'regular'} color={'white.main'}>Contact
                         information </CsTypography>
-                    <CsLink href={'http://united@globalairportconcierge.com/'} color={'yellow'} sx={{ display: 'block' }}>
+                    <CsLink href={'mailto:united@globalairportconcierge.com'} color={'yellow'} sx={{ display: 'block' }}>
                         <CsTypography size={'small'}>united@globalairportconcierge.com</CsTypography>
                     </CsLink>
                     <CsLink href={'/contact-us'} color={'yellow'} sx={{ display: 'block' }}>
