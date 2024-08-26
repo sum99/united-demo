@@ -43,10 +43,7 @@ export default function Booking() {
   const { serviceKey } = useParams();
 
   useEffect(() => {
-    setService(allService().find((item) => {
-      console.log(item.title?.toLowerCase().replace(/ /g, '_'), decodeURIComponent(serviceKey[0]));
-      return (item.title?.toLowerCase().replace(/ /g, '_') === decodeURIComponent(serviceKey[0]));
-    }));
+    setService(allService().find((item) => (item.title?.toLowerCase().replace(/ /g, '_') === decodeURIComponent(serviceKey[0]))));
   }, [serviceKey]);
 
   if (!service) {
@@ -106,7 +103,7 @@ export default function Booking() {
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
-                        <CsLink href={'/booking'}>
+                        <CsLink href={serviceKey !== 'hotel_bookings' ? '/booking' : 'https://globalairportconcierge.zenhotels.com/'}>
                             <GButton
                                 noHover
                                 size={'large'}
