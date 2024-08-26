@@ -4,7 +4,6 @@ import {
   Accordion as AccordionMui,
   AccordionDetails,
   AccordionSummary as AccordionSummaryMui,
-  Alert,
   Box,
   CardContent,
   TextField,
@@ -33,6 +32,7 @@ import BookerDetails from 'gac/src/components/pages/cart/BookerDetails';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 import CsLink from '@/components/elements/CsLink/CsLink';
+import Card from '@mui/material/Card';
 
 const orderDetails = {
   flightNumber: 'UA492',
@@ -425,7 +425,7 @@ export default function BookingDetails() {
                                                           }
 
                                                           return <Accordion
-                                                              defaultExpanded
+                                                                defaultExpanded
                                                                 onChange={handleChange(expanded)}
                                                                 sx={{
                                                                   borderRadius: '10px!important',
@@ -795,7 +795,7 @@ export default function BookingDetails() {
                                                       }
 
                                                       return <Accordion
-                                                          defaultExpanded
+                                                            defaultExpanded
                                                             onChange={handleChange(expanded)}
                                                             sx={{
                                                               borderRadius: '10px!important',
@@ -843,7 +843,8 @@ export default function BookingDetails() {
                                                                     <Grid md={12} item>
                                                                         <TextField
                                                                             variant="standard"
-                                                                            label={<CsTypography>Phone Number (with country code)</CsTypography>}
+                                                                            label={<CsTypography>Phone Number (with
+                                                                                country code)</CsTypography>}
                                                                             placeholder={'+44 1234567890'}
                                                                             color={'secondary'}
                                                                             fullWidth
@@ -1020,34 +1021,35 @@ export default function BookingDetails() {
                             </form>
                             <Box mb={2}/>
 
-                            <Alert color={'info'} icon={false}>
+                            <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', backgroundColor: 'primary.main', color: 'white.main' }}>
+                                <CardContent>
+                                    <ul>
+                                        <li>
+                                            <CsTypography weight={'bold'}>Returning Guest?</CsTypography>
+                                            <CsTypography> Please </CsTypography> <CsLink
+                                            href={`/login?redirect=${encodeURIComponent('/booking-details')}`}>
+                                            <CsTypography weight={'bold'} color={'white.main'}>Login</CsTypography></CsLink><CsTypography> to
+                                            access your
+                                            account.</CsTypography>
 
-                                <ul>
-                                    <li>
-
-                                        <CsTypography weight={'bold'}>Returning Guest?</CsTypography>
-                                        <CsTypography> Please </CsTypography> <CsLink
-                                        href={`/login?redirect=${encodeURIComponent('/booking-details')}`}>
-                                        <CsTypography weight={'bold'}>Login</CsTypography></CsLink><CsTypography> to
-                                        access your
-                                        account.</CsTypography>
-
-                                    </li>
-                                    <li>
-                                        <CsTypography weight={'bold'}>New Here?</CsTypography> <CsTypography>Join us
-                                        and </CsTypography> <CsLink
-                                        href={`/register?redirect=${encodeURIComponent('/booking-details')}`}>
-                                        <CsTypography weight={'bold'}>Register
-                                            now.</CsTypography></CsLink><CsTypography> for a seamless
-                                        experience.
-                                    </CsTypography>
-                                    </li>
-                                    <li>
-                                        <CsTypography weight={'bold'}>Just Browsing?</CsTypography>
-                                        <CsTypography> No problem! Check out as a guest by entering your details below.</CsTypography>
-                                    </li>
-                                </ul>
-                            </Alert>
+                                        </li>
+                                        <li>
+                                            <CsTypography weight={'bold'}>New Here?</CsTypography> <CsTypography>Join us
+                                            and </CsTypography> <CsLink
+                                            href={`/register?redirect=${encodeURIComponent('/booking-details')}`}>
+                                            <CsTypography weight={'bold'} color={'white.main'}>Register
+                                                now.</CsTypography></CsLink><CsTypography> for a seamless
+                                            experience.
+                                        </CsTypography>
+                                        </li>
+                                        <li>
+                                            <CsTypography weight={'bold'}>Just Browsing?</CsTypography>
+                                            <CsTypography> No problem! Check out as a guest by entering your details
+                                                below.</CsTypography>
+                                        </li>
+                                    </ul>
+                                </CardContent>
+                            </Card>
 
                             <Box mb={5}/>
                             <BookerDetails booker={booker}/>

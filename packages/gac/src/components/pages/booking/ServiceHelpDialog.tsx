@@ -113,7 +113,6 @@ function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknow
       case 16:
         return <BaggageProtection />;
       default:
-        setService(null);
         return <> </>;
     }
   };
@@ -130,11 +129,13 @@ function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknow
     setOpen(false);
   };
 
+  console.log(service);
   if (!service?.serviceId) {
     return null;
   }
 
   return (
+      <>
         <Dialog
             maxWidth="xs"
             open={open}
@@ -147,6 +148,7 @@ function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknow
                 <GButton onClick={() => handleCloseDialog('ok')} size={'medium'}>Ok</GButton>
             </DialogActions>
         </Dialog>
+      </>
   );
 }
 
