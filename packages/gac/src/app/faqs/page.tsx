@@ -150,7 +150,7 @@ export default function Booking() {
                                     <br />
                                     <GButton
                                         target='_blank'
-                                        href={'https://globalairportconcierge.zendesk.com/hc/en-gb/sections/360001083300-United-Signature-Service'}
+                                        href={'https://globalairportconcierge.zendesk.com/hc/en-gb/sections/360001083560-Airport-by-Invitation'}
                                         size={'medium'}
                                         disableElevation
                                         variant={'outlined'}
