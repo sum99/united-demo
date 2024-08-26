@@ -11,13 +11,13 @@ import Image from 'next/image';
 const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   padding: '60px 10% 60px 10%',
 }));
-export default function Footer(props) {
+export default function Footer() {
   return <Box position={'relative'}>
-        <PaddedBox sx={{ backgroundColor: '#003399', py: 10 }}>
-            <Grid container spacing={2}>
-                <Grid item md={4}>
+        <PaddedBox sx={{ backgroundColor: '#052244', py: 10 }}>
+            <Grid container spacing={10}>
+                <Grid item md={4} textAlign={'right'}>
                     <Link href={'/'} aria-label={'Home'}>
-                        <Image src={'/long-logo.png'} alt={'logo'} height={100} width={304}/>
+                        <Image src={'/long-logo.png'} alt={'logo'} height={144} width={358}/>
                     </Link>
                 </Grid>
                 <Grid item md={4}>
