@@ -58,12 +58,13 @@ export default function Header() {
                     onClose={handleCloseServiceMenu}
                 >
                     {services.map((service, index) => (
-                        <MenuItem onClick={handleCloseServiceMenu} key={index} sx={{ display: 'block' }}>
-                            <CsLink style={{ textDecoration: 'none', color: 'black', display: 'block' }}
-                                    target={service.url ? '_blank' : '_self'}
-                                  href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                                {service.title}
-                            </CsLink>
+                        <MenuItem
+                            component={CsLink}
+                            key={index}
+                            sx={{ display: 'block' }}
+                            target={service.url ? '_blank' : '_self'}
+                            href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
+                            {service.title}
                         </MenuItem>
                     ))}
                 </Menu>
