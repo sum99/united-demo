@@ -103,7 +103,7 @@ export default function Booking() {
                             </CsTypography>
                             <Box mb={4}/>
                         </GAnimatedHeader>
-                        <CsLink href={serviceKey !== 'hotel_bookings' ? '/booking' : 'https://globalairportconcierge.zenhotels.com/'}>
+                        <CsLink href={serviceKey == 'hotel_bookings' ? 'https://globalairportconcierge.zenhotels.com/' : (serviceKey == 'cibt_visa' ? 'https://cibtvisas.co.uk/?login=gac' : '/booking')}>
                             <GButton
                                 noHover
                                 size={'large'}
