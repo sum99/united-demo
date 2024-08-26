@@ -134,6 +134,16 @@ const accordionData1 = [
   },
 ];
 export default function Booking() {
+  const [expanded1, setExpanded1] = React.useState<string | false>(false);
+  const [expanded2, setExpanded2] = React.useState<string | false>(false);
+
+  const handleChange1 = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpanded1(isExpanded ? panel : false);
+  };
+  const handleChange2 = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpanded2(isExpanded ? panel : false);
+  };
+
   return <>
         <Box sx={{
           height: '100vh',
@@ -172,7 +182,7 @@ export default function Booking() {
             <Grid container spacing={5} mb={5}>
                 <Grid item md={6}>
                     {accordionData1.map((item, index) => (
-                        <Accordion key={index}>
+                        <Accordion key={index} expanded={expanded1 === `panel${index}`} onChange={handleChange1(`panel${index}`)}>
                             <AccordionSummary expandIcon={<ExpandMoreIcon/>} id={`panel${index + 1}-header`}>
                                 <CsTypography weight={'bold'}>{item.title}</CsTypography>
                             </AccordionSummary>
@@ -181,7 +191,7 @@ export default function Booking() {
                     ))}
                 </Grid>
                 <Grid item md={6}>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel1'} onChange={handleChange2('panel1')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel1a-content"
@@ -197,7 +207,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel2'} onChange={handleChange2('panel2')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel2a-content"
@@ -214,7 +224,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel3'} onChange={handleChange2('panel3')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel3a-content"
@@ -233,7 +243,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel4'} onChange={handleChange2('panel4')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel4a-content"
@@ -255,7 +265,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel5'} onChange={handleChange2('panel5')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel5a-content"
@@ -271,7 +281,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel6'} onChange={handleChange2('panel6')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel6a-content"
@@ -288,7 +298,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel7'} onChange={handleChange2('panel7')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel7a-content"
@@ -307,7 +317,7 @@ export default function Booking() {
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion>
+                    <Accordion expanded={expanded2 === 'panel8'} onChange={handleChange2('panel8')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel8a-content"
