@@ -205,6 +205,7 @@ export default function BookingMini() {
                             {stopType === 'connection' && <Grid container spacing={6} pr={6} mt={1}>
                                 <Grid md={8} item>
                                     <TextField
+                                        sx={{ input: { color: 'background.text' } }}
                                         inputProps={{ maxLength: 8 }}
                                         label={translate('flight_info.placeholder')}
                                         fullWidth
@@ -215,15 +216,24 @@ export default function BookingMini() {
                                 <Grid md={4} item>
                                     <Stack direction={'row'} spacing={2}>
                                         <DatePicker
+                                            disablePast
                                             label={'Departure Date'}
                                             format={'MMMM Do YYYY'}
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'background.text' }} />,
                                               textField: (params) => <TextField {...params} fullWidth
                                                                                   size={'medium'} />,
-                                            }}/>
+                                            }}
+                                            slotProps={{
+                                              textField: {
+                                                fullWidth: true,
+                                                sx: { input: { color: 'background.text' } },
+                                              },
+
+                                            }}
+                                        />
                                     </Stack>
                                 </Grid>
                             </Grid>}
