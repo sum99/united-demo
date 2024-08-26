@@ -9,6 +9,7 @@ import BookingMini from 'gac/src/components/pages/home/BookingMini';
 import { Variants } from 'framer-motion';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Link from 'next/link';
+import Footer from '@/components/pages/home/Footer';
 
 const flightVariants: Variants = {
   offscreen: {
@@ -131,14 +132,6 @@ export default function Home() {
                 Your Journey. Your Way
             </CsTypography><br/><br/>
         </PaddedBox>
-        <PaddedBox sx={{ backgroundColor: '#000', py: 10 }}>
-            <Stack direction='row' spacing={10}>
-                <Link href="#" style={{ color: '#ccc', textDecoration: 'none' }}>GAC Terms and Conditions</Link>
-                <Link href="#" style={{ color: '#ccc', textDecoration: 'none' }}>GAC Privacy Policy</Link>
-                <Link href="#" style={{ color: '#ccc', textDecoration: 'none' }}> Reset Password</Link>
-                <Link href="#" style={{ color: '#ccc', textDecoration: 'none' }}> Powered by Global Airport
-                    Concierge</Link>
-            </Stack>
-        </PaddedBox>
-    </div>;
+      <Footer mt={30}/>
+  </div>;
 }

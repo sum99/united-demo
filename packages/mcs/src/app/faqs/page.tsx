@@ -432,8 +432,8 @@ export default function Booking() {
                         FAQ's section please contact our team and they will be happy to assist you.</p>
                 </AccordionDetails>
             </Accordion>
+            <Box mb={10} />
+            <Footer mt={30}/>
         </Box>
-
-        <Footer mt={30}/>
     </>;
 }

@@ -4,59 +4,33 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import Grid from '@mui/material/Grid';
 import Link from 'next/link';
 import TallLogo from '@/components/elements/Logos/TallLogo';
-import moment from 'moment/moment';
 import { useTheme } from '@mui/material/styles';
 import allService from 'gac/src/lib/services';
-
-const services = [
-  { name: 'Airport By Invitation', link: '/services/exclusive-airport' },
-  { name: 'Porter Service', link: '/services/baggage-porters' },
-  { name: 'Fast Track', link: '/services/fast-track' },
-  { name: 'CIBT Visa', link: '/services/cibt-visa' },
-  { name: 'Tax Reclaim', link: '/services/tax-reclaim' },
-  { name: 'Personal Shopper', link: '/services/personal-shopper' },
-  { name: 'Special Requests', link: '/services/special-requests' },
-  { name: 'Meet & Assist', link: '/services/meet-assist' },
-  { name: 'Car Transfer', link: '/services/chauffeur-car' },
-  { name: 'Baggage Wrap', link: '/services/baggage-wrap' },
-  { name: 'Meeting and Conference Rooms', link: '/services/meeting-rooms' },
-  { name: 'Baggage Delivery', link: '/services/baggage-delivery' },
-  { name: 'Hotel Bookings', link: '/services/hotel-bookings' },
-];
-
-const links = [
-  { name: 'Special Requests', link: '/services/special-requests' },
-  { name: 'Meet & Assist', link: '/services/meet-assist' },
-  { name: 'Car Transfer', link: '/services/chauffeur-car' },
-  { name: 'Baggage Wrap', link: '/services/baggage-wrap' },
-];
-
-const help = [
-  { name: 'Special Requests', link: '/services/special-requests' },
-  { name: 'Meet & Assist', link: '/services/meet-assist' },
-  { name: 'Baggage Wrap', link: '/services/baggage-wrap' },
-];
+import ScrollToTop from 'gac/src/components/elements/ScrollToTop';
 
 export default function Footer(props) {
   const theme = useTheme();
-  return <><Box sx={{
-    height: '700px',
-    overflow: 'hidden',
-    backgroundBlendMode: 'overlay',
-    backgroundSize: 'cover',
-    position: 'relative',
-    width: '100%',
-    backgroundImage: 'url("/sample/world-map.png")',
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      backgroundColor: `${theme.palette.secondary.main}e0`,
-    },
-  }} {...props}>
+  return <>
+      <ScrollToTop />
+
+      <Box sx={{
+        height: '700px',
+        overflow: 'hidden',
+        backgroundBlendMode: 'overlay',
+        backgroundSize: 'cover',
+        position: 'relative',
+        width: '100%',
+        backgroundImage: 'url("/sample/world-map.png")',
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: `${theme.palette.secondary.main}e0`,
+        },
+      }} {...props}>
         <Box sx={{
           height: '770px',
           overflow: 'hidden',
