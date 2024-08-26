@@ -25,7 +25,7 @@ export default function Footer(props) {
                     <CsLink href={'/faqs'} sx={{ color: 'yellow' }}>
                         <CsTypography size={'small'}>FAQ</CsTypography>
                     </CsLink><br/>
-                    <CsLink href={'/terms'} color={'yellow'}>
+                    <CsLink href={'/terms-conditions'} color={'yellow'}>
                         <CsTypography size={'small'}>Terms and conditions</CsTypography>
                     </CsLink><br/>
                     <CsLink href={'/privacy'} color={'yellow'}>
