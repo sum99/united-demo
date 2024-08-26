@@ -238,18 +238,20 @@ export default function ServiceList({
                                 style={{ objectFit: 'cover' }}
                                 fill
                             />
-                            <Box sx={{
-                              display: 'inline-block',
-                              width: '27px',
-                              height: '27px',
-                              borderRadius: '100%',
-                              zIndex: 6,
-                              margin: 3,
-                              backgroundColor: '#fff',
-                            }}
-                                 onClick={(e) => handleServiceHelp(e, item)}
-                            >
-                                <Help/>
+                            <Box zIndex={8} textAlign={'right'}>
+                                <Box sx={{
+                                  display: 'inline-block',
+                                  width: '27px',
+                                  height: '27px',
+                                  borderRadius: '100%',
+                                  zIndex: 6,
+                                  margin: 3,
+                                  backgroundColor: '#fff',
+                                }}
+                                     onClick={(e) => handleServiceHelp(e, item)}
+                                >
+                                    <Help/>
+                                </Box>
                             </Box>
                             <Box
                                 className={'serviceHover'}
@@ -292,7 +294,8 @@ export default function ServiceList({
                                 }}
                                 title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
                                                      component={'div'} size={'small'}
-                                                     weight={'bold'}><CsTypography color={'white.main'}>{item.service.serviceName}</CsTypography>
+                                                     weight={'bold'}><CsTypography
+                                    color={'white.main'}>{item.service.serviceName}</CsTypography>
                                     {selectedServices.find((selectedService) => selectedService.serviceId === item.service.id)
                                         && <CheckBoxIcon color={'success'} sx={{ verticalAlign: 'middle' }}/>}
 
