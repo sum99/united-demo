@@ -1,6 +1,8 @@
 'use client';
 
-import { Box, CardContent } from '@mui/material';
+import {
+  Box, CardContent, IconButton, Tooltip,
+} from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
@@ -12,46 +14,7 @@ import TicketComponent from 'gac/src/components/pages/cart/TicketComponent';
 import SwapVerticalCircleIcon from '@mui/icons-material/SwapVerticalCircle';
 import OrderSummary from 'gac/src/components/pages/cart/OrderSummary/OrderSummary';
 import { JourneyType } from '@/types/booking';
-
-const orderDetails = {
-  flightNumber: 'UA492',
-  origin: 'SNA',
-  destination: 'CLT',
-  duration: '4h45m',
-  departureTime: '9:15 PM',
-  departureDate: 'Apr 10 2024',
-  fare: 465,
-  services: {
-    origin: {
-      meetAndAssist: 200,
-      porterService: 123,
-    },
-    destination: {
-      meetAndAssist: 175,
-    },
-  },
-};
-
-const flightDetails = {
-  departureAirport: 'SNA',
-  departureCity: 'Santa Ana',
-  departureTime: '9:15 PM',
-  departureDate: 'Apr 10 2024',
-  arrivalAirport: 'SNA',
-  arrivalCity: 'Santa Ana',
-  arrivalTime: '9:15 PM',
-  arrivalDate: 'Apr 10 2024',
-  flightDuration: '4h45m',
-  flightNumber: 'UA492',
-  passengerCount: {
-    adults: 1,
-    children: 0,
-    infants: 0,
-    bags: 1,
-  },
-  departureServices: ['Meet & Assist', 'Porter Service'],
-  arrivalServices: ['Meet & Assist'],
-};
+import AddCircleIcon from '@mui/icons-material/AddCircle';
 
 const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   padding: '60px 10% 60px 10%',
@@ -122,6 +85,14 @@ export default function Cart() {
                                 <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
                                     headings.itinerary
                                 </CsTypography>
+
+                                <Tooltip title="Add More Flights" arrow placement={'right'}>
+                                    <IconButton href={'/booking'}>
+                                        <AddCircleIcon sx={{
+                                          color: 'primary.dark',
+                                        }}/>
+                                    </IconButton>
+                                </Tooltip>
                             </Box>
 
                             {journeys.map((journey) => <>
