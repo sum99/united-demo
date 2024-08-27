@@ -14,7 +14,7 @@ const Light: PaletteOptions | {
     dark: '#1010a8',
   },
   secondary: {
-    main: '#3e3e3e',
+    main: '#002244',
     light: 'rgba(0, 0, 0, 0.5)',
     dark: '#000',
   },
