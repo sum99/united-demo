@@ -5,32 +5,29 @@ import Grid from '@mui/material/Grid';
 import { Box, Stack } from '@mui/material';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import CloseIcon from '@mui/icons-material/Close';
-import EditIcon from '@mui/icons-material/Edit';
 
 import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import FlightIcon from '@mui/icons-material/Flight';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import moment from 'moment/moment';
 import { JourneyType } from '@/types/booking';
-import { useRouter } from 'next/navigation';
 import { translate } from '@/lib/i18n';
 
 interface TicketComponentProps {
     journey: JourneyType;
     onRefresh: any;
+    prevConnection: boolean;
+    isConnection: boolean;
+    nextConnection: JourneyType;
 }
 
-export default function TicketComponent({ journey, onRefresh }: TicketComponentProps) {
-  const router = useRouter();
-
-  const handelEdit = () => {
-    router.push(`/booking?ref=${journey.ref}`);
-  };
-
+export default function TicketComponent({
+  journey, onRefresh, prevConnection, isConnection, nextConnection,
+}: TicketComponentProps) {
   const handleRemove = () => {
     const currentJourneys: JourneyType[] = JSON.parse(localStorage.getItem('journeys') ?? '[]');
 
-    const newJourneys = currentJourneys.filter((item) => {
+    let newJourneys = currentJourneys.filter((item) => {
       if (item.ref !== journey.ref) {
         return item;
       }
@@ -38,7 +35,15 @@ export default function TicketComponent({ journey, onRefresh }: TicketComponentP
       return false;
     });
 
-    console.log(newJourneys, currentJourneys);
+    if (isConnection && nextConnection) {
+      newJourneys = newJourneys.filter((item) => {
+        if (item.ref !== nextConnection.ref) {
+          return item;
+        }
+
+        return false;
+      });
+    }
 
     localStorage.setItem('journeys', JSON.stringify(newJourneys));
     onRefresh();
@@ -61,14 +66,14 @@ export default function TicketComponent({ journey, onRefresh }: TicketComponentP
                         {/* <GButton size={'small'} color={'secondary'} startIcon={<EditIcon/>} onClick={handelEdit}> */}
                         {/*   <CsTypography size={'tinyText'}>Edit</CsTypography> */}
                         {/* </GButton> */}
-                        <GButton
+                        {!prevConnection ? <GButton
                             size={'small'}
                             startIcon={<CloseIcon color={'white' as any} fontWeight={700}/>}
                         >
                             <CsTypography size={'tinyText'} color={'white.main'} onClick={handleRemove}>
                                 buttons.remove
                             </CsTypography>
-                        </GButton>
+                        </GButton> : null}
                     </Stack>
                 </Grid>
                 <Grid md={10} item textAlign={'right'}>

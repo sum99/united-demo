@@ -95,8 +95,15 @@ export default function Cart() {
                                 </Tooltip>
                             </Box>
 
-                            {journeys.map((journey) => <>
-                                <TicketComponent journey={journey} onRefresh={handleRefresh}/>
+                            {journeys.map((journey, index) => <>
+                            <TicketComponent
+                                journey={journey}
+                                onRefresh={handleRefresh}
+                                isConnection={!!journey.stops.arrival?.connection}
+                                prevConnection={!!journeys[index - 1]?.stops?.arrival?.connection}
+                                nextConnection={journeys[index + 1]}
+                                / >
+
                                 <Box
                                     borderTop={'dotted 2px'}
                                     position={'relative'}
@@ -121,10 +128,10 @@ export default function Cart() {
                                 </Box>
                             </>)}
 
-                        </CardContent>
-                    </Grid>
-                    <Grid md={4} item>
-                        <OrderSummary journeys={journeys} isValid={true}/>
+                            </CardContent>
+                                </Grid>
+                                <Grid md={4} item>
+                            <OrderSummary journeys={journeys} isValid={true}/>
                     </Grid>
                 </Grid>}
         </PaddedBox>
