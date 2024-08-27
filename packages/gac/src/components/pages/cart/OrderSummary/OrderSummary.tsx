@@ -453,7 +453,7 @@ export default function OrderSummary({
                                         <Box mb={5}/>
                                         <CsTypography weight={'bold'} color={'white.main'}>
                                             Services
-                                            at {journeys[index + 1].flightDetails.departureAirport.city} (Departure)
+                                            at {journeys[index + 1].flightDetails.departureAirport.city} (Connection)
                                         </CsTypography>
                                         {(journeys[index + 1].stops.departure.services ?? []).map((service) => (
                                             <Grid container my={2}>
