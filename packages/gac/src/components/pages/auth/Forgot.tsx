@@ -37,7 +37,9 @@ export default function Forgot() {
         localStorage.setItem('booker-token', a.data.data.accessToken);
         setSuccess(a.message);
         if (param.get('redirect')) {
-          window.location.href = param.get('redirect');
+          setTimeout(() => {
+            window.location.href = param.get('redirect');
+          }, 3000);
         }
       })
       .catch((error) => {

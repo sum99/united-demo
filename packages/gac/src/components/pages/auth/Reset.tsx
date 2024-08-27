@@ -37,7 +37,10 @@ export default function Reset() {
       .then((a) => {
         reset();
         setSuccess(a.message);
-        window.location.href = param.get('redirect') ?? '/login';
+
+        setTimeout(() => {
+          window.location.href = param.get('redirect') ?? '/login';
+        }, 3000);
       })
       .catch((error) => {
         setErrors(error.message);
