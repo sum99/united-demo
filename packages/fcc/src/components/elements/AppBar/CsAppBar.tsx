@@ -63,8 +63,6 @@ export default function Header() {
                         </MenuItem>
                     ))}
                 </Menu>
-                <GButton variant="text" color={'white'} href={'/register'}
-                         target={'_blank'}>header.corporate_signup</GButton>
                 <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
                 <CsLocalization/>
                 <AccountMenu/>
