@@ -36,11 +36,14 @@ export default function Register(props: any) {
     })
       .then((a) => {
         reset();
-        if (props?.redirect) {
-          window.location.href = props.redirect;
-        } else {
-          window.location.href = '/login';
-        }
+
+        setTimeout(() => {
+          if (props?.redirect) {
+            window.location.href = props.redirect;
+          } else {
+            window.location.href = '/login';
+          }
+        }, 3000);
 
         if (props?.saveLogins) {
           setSuccess(a.message);
@@ -206,7 +209,8 @@ export default function Register(props: any) {
 
                         {props?.saveLogins ? <>
                             <CsTypography>Already have an account? </CsTypography>
-                            <CsLink href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
+                            <CsLink
+                                href={`/login?redirect=${props?.redirect ? encodeURIComponent(props.redirect) : ''}`}>
                                 <CsTypography>Login</CsTypography></CsLink>
                         </> : null}
                     </Box>
