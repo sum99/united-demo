@@ -12,9 +12,11 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 import { translate } from '@/lib/i18n';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import request from '@/services/request';
+import { useTheme } from '@mui/material/styles';
 
 export default function Booking() {
   const [loading, setLoading] = useState(false);
+  const theme = useTheme();
   const {
     register,
     handleSubmit,
@@ -178,7 +180,7 @@ export default function Booking() {
                                 left: 0,
                                 width: '100%',
                                 height: '100%',
-                                backgroundColor: 'rgba(8, 76, 97, 0.97)',
+                                backgroundColor: `${theme.palette.secondary.main}ed`,
                               },
                             }}
                         >
