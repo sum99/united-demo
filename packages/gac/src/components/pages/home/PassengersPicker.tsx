@@ -119,7 +119,7 @@ export default function PassengersPicker({
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
-                                                    value={formData.infant} min={0} max={9} defaultValue={0}
+                                                    value={formData.infant} min={0} max={50} defaultValue={0}
                                                     onChange={(e, num) => handlePassengerChange('infant', num)}/>
                                             </Grid>
 
