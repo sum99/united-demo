@@ -33,34 +33,10 @@ export default function GNumberInput(props: React.JSX.IntrinsicAttributes & Omit
   return <NumberInput aria-label="Quantity Input" min={1} max={99} {...props}/>;
 }
 
-const blue = {
-  100: '#b3e3dc',
-  200: '#8dd2c9',
-  300: '#70c4bd',
-  400: '#5ab7b0',
-  500: '#459e98',
-  600: '#3c8f89',
-  700: '#347b74',
-  800: '#2c675f',
-};
-
-const grey = {
-  50: '#F3F6F9',
-  100: '#E5EAF2',
-  200: '#DAE2ED',
-  300: '#C7D0DD',
-  400: '#B0B8C4',
-  500: '#9DA8B7',
-  600: '#6B7A90',
-  700: '#434D5B',
-  800: '#303740',
-  900: '#1C2025',
-};
-
 const StyledInputRoot = styled('div')(
   ({ theme }) => `
   font-weight: 400;
-  color: ${theme.palette.mode === 'dark' ? grey[300] : grey[500]};
+  color: ${theme.palette.mode === 'dark' ? theme.palette.grey[300] : theme.palette.grey[500]};
   display: flex;
   flex-flow: row nowrap;
   justify-content: center;
@@ -74,9 +50,9 @@ const StyledInput = styled('input')(
   font-family: inherit;
   font-weight: 400;
   line-height: 1.375;
-  color: ${theme.palette.mode === 'dark' ? grey[300] : grey[900]};
-  background: ${theme.palette.mode === 'dark' ? grey[900] : '#fff'};
-  border: 1px solid ${theme.palette.mode === 'dark' ? grey[700] : grey[200]};
+  color: ${theme.palette.mode === 'dark' ? theme.palette.grey[300] : theme.palette.grey[900]};
+  background: ${theme.palette.mode === 'dark' ? theme.palette.grey[900] : '#fff'};
+  border: 1px solid ${theme.palette.mode === 'dark' ? theme.palette.grey[700] : theme.palette.grey[200]};
   box-shadow: 0px 2px 4px ${
   theme.palette.mode === 'dark' ? 'rgba(0,0,0, 0.5)' : 'rgba(0,0,0, 0.05)'
 };
@@ -89,12 +65,12 @@ const StyledInput = styled('input')(
   text-align: center;
 
   &:hover {
-    border-color: ${blue[400]};
+    border-color: ${theme.palette.primary.main};
   }
 
   &:focus {
-    border-color: ${blue[400]};
-    box-shadow: 0 0 0 3px ${theme.palette.mode === 'dark' ? blue[700] : blue[200]};
+    border-color: ${theme.palette.primary.main};
+    box-shadow: 0 0 0 3px ${theme.palette.mode === 'dark' ? theme.palette.primary.dark : theme.palette.primary.main};
   }
 
   &:focus-visible {
@@ -111,9 +87,9 @@ const StyledButton = styled('button')(
   line-height: 1.5;
   border: 1px solid;
   border-radius: 999px;
-  border-color: ${theme.palette.mode === 'dark' ? grey[800] : grey[200]};
-  background: ${theme.palette.mode === 'dark' ? grey[900] : grey[50]};
-  color: ${theme.palette.mode === 'dark' ? grey[200] : grey[900]};
+  border-color: ${theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.grey[200]};
+  background: ${theme.palette.mode === 'dark' ? theme.palette.grey[900] : theme.palette.grey[50]};
+  color: ${theme.palette.mode === 'dark' ? theme.palette.grey[200] : theme.palette.grey[900]};
   width: 32px;
   height: 32px;
   display: flex;
@@ -126,9 +102,9 @@ const StyledButton = styled('button')(
 
   &:hover {
     cursor: pointer;
-    background: ${theme.palette.mode === 'dark' ? blue[700] : blue[500]};
-    border-color: ${theme.palette.mode === 'dark' ? blue[500] : blue[400]};
-    color: ${grey[50]};
+    background: ${theme.palette.mode === 'dark' ? theme.palette.primary.dark : theme.palette.primary.main};
+    border-color: ${theme.palette.mode === 'dark' ? theme.palette.primary.dark : theme.palette.primary.main};
+    color: ${theme.palette.grey[50]};
   }
 
   &:focus-visible {
