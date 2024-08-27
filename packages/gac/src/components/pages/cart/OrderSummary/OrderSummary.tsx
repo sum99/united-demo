@@ -69,6 +69,7 @@ export default function OrderSummary({
   const [currentCurrency, setCurrentCurrency] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [promo, setPromo] = useState<any>('');
+  const [journeysNew, setJourneysNew] = useState<any>([]);
   const [currentPromo, setCurrentPromo] = useState<any>('');
   const [rate, setRate] = useState<{
         billing: BillingType,
@@ -88,17 +89,45 @@ export default function OrderSummary({
   const handlePromo = () => {
     localStorage.setItem('promo', promo);
     setCurrentPromo(promo);
+
+    const savedJourneys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
+
+    savedJourneys.forEach((currentJourneys) => {
+      const arrivalServices = currentJourneys.stops?.arrival?.services ?? [];
+      const departureServices = currentJourneys.stops?.departure?.services ?? [];
+
+      arrivalServices.forEach((service: any, serviceIndex: number) => {
+        service?.fields?.forEach((field, fieldIndex) => {
+          if (field.name === 'promo') {
+            console.log(promo);
+            arrivalServices[serviceIndex].fields[fieldIndex].value = promo;
+          }
+        });
+      });
+
+      departureServices.forEach((service: any, serviceIndex: number) => {
+        service?.fields?.forEach((field, fieldIndex) => {
+          if (field.name === 'promo') {
+            console.log(promo);
+            departureServices[serviceIndex].fields[fieldIndex].value = promo;
+          }
+        });
+      });
+    });
+
+    localStorage.setItem('journeys', JSON.stringify(savedJourneys));
+    setJourneysNew(savedJourneys);
   };
 
   useEffect(() => {
-    if (journeys.length) {
+    if (journeysNew.length) {
       setLoading(true);
       getRate({
         currencyId: currentCurrency,
         companyId: 99,
         bookerId: 1,
         promoCode: currentPromo,
-        journeys,
+        journeys: journeysNew,
       })
         .then((data) => {
           setRate(data.data.data);
@@ -145,7 +174,11 @@ export default function OrderSummary({
       setRate(null);
       setServiceRates([]);
     }
-  }, [journeys, currentCurrency, currentPromo]);
+  }, [journeysNew, currentCurrency, currentPromo]);
+
+  useEffect(() => {
+    setJourneysNew(journeys);
+  }, [journeys]);
 
   const getServiceIndividualRate = (index, stopType, terminalId, serviceId) => {
     const availableRate = serviceRates[index]?.[stopType]?.[terminalId]?.[serviceId];
