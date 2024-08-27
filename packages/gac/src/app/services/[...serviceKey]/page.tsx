@@ -38,7 +38,7 @@ const img2: Variants = {
   },
 };
 
-export default function Booking() {
+export default function ServicePage() {
   const [service, setService] = useState<any>({});
   const { serviceKey } = useParams();
 
