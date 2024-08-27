@@ -312,13 +312,14 @@ export default function OrderSummary({
                                                 />
                                             </Box>
                                             <PulsingBlob left={0} top={10} color={'white.main'}/>
-                                            <Box display={'inline-block'} mt={3}>
+                                            <Box mt={-9}>
                                                 <CsTypography
                                                     weight={'bold'}
                                                     color={'primary.main'}
                                                     style={{
-                                                      position: 'absolute',
-                                                      marginTop: -50,
+                                                      display: 'block',
+                                                      marginTop: '-10px',
+                                                      marginBottom: '25px',
                                                     }}
                                                 >
                                                     {journey.flight}
@@ -400,13 +401,14 @@ export default function OrderSummary({
                                                     />
                                                 </Box>
                                                 <PulsingBlob left={0} top={10} color={'white.main'}/>
-                                                <Box display={'inline-block'} mt={3}>
+                                                <Box mt={-9}>
                                                     <CsTypography
                                                         weight={'bold'}
                                                         color={'primary.main'}
                                                         style={{
-                                                          position: 'absolute',
-                                                          marginTop: -50,
+                                                          display: 'block',
+                                                          marginTop: '-10px',
+                                                          marginBottom: '25px',
                                                         }}
                                                     >
                                                         {journeys[index + 1].flight}
@@ -538,13 +540,14 @@ export default function OrderSummary({
                                             />
                                         </Box>
                                         <PulsingBlob left={0} top={10} color={'white.main'}/>
-                                        <Box display={'inline-block'} mt={3}>
+                                        <Box mt={-9}>
                                             <CsTypography
                                                 weight={'bold'}
                                                 color={'primary.main'}
                                                 style={{
-                                                  position: 'absolute',
-                                                  marginTop: -50,
+                                                  display: 'block',
+                                                  marginTop: '-10px',
+                                                  marginBottom: '25px',
                                                 }}
                                             >
                                                 {journey.flight}
