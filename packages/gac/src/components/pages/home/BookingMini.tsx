@@ -182,7 +182,7 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'background.text' }} />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
                                             }}
                                             slotProps={{
                                               textField: {
@@ -222,7 +222,7 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'background.text' }} />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
                                               textField: (params) => <TextField {...params} fullWidth
                                                                                   size={'medium'} />,
                                             }}

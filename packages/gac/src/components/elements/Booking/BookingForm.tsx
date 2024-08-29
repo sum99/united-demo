@@ -37,6 +37,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
 import { convertMinutes, shouldDisableDate } from 'gac/src/services/helper';
 import { translate } from '@/lib/i18n';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
@@ -369,6 +370,9 @@ function BookingForm({ handleSubmit }: any, ref) {
                                             format={'MMMM Do YYYY'}
                                             label={translate('flight_info.departure_date')}
                                             disablePast
+                                            slots={{
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                            }}
                                             slotProps={{
                                               textField: (params) => <TextField {...params} fullWidth
                                                                                   color={'secondary'}
@@ -544,6 +548,9 @@ function BookingForm({ handleSubmit }: any, ref) {
                                                 format={'MMMM Do YYYY'}
                                                 label={'Departure Date'}
                                                 disablePast
+                                                slots={{
+                                                  openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                                }}
                                                 slotProps={{
                                                   textField: (params) => <TextField {...params} fullWidth
                                                                                       color={'secondary'}
