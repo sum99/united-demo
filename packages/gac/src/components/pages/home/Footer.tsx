@@ -78,13 +78,6 @@ export default function Footer(props) {
                                     </CsTypography>
                                 </Link>
                             </Box>
-                              <Box mb={2}>
-                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
-                                    <CsTypography size="verySmall" color="white.main">
-                                        Corporate Signup
-                                    </CsTypography>
-                                </Link>
-                            </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>Help</CsTypography>

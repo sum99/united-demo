@@ -12,6 +12,7 @@ import GNumberInput from 'gac/src/components/elements/GNumberInput/GNumberInput'
 import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { Alert } from '@mui/material';
 
 const BoxStyled = styled(Box)(({ theme }: { theme: Theme }) => ({
   '& button': {
@@ -28,10 +29,30 @@ export default function PassengersPicker({
     adult: 1, child: 0, infant: 0, bags: 1,
   });
 
+  const [error, setError] = useState(false);
+
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
   };
   const handlePassengerChange = (type: string, count: number) => {
+    if (type === 'adult') {
+      const total = count + formData.child;
+      if (total > 9) {
+        setError(true);
+        return null;
+      }
+      setError(false);
+    }
+
+    if (type === 'child') {
+      const total = count + formData.adult;
+      if (total > 9) {
+        setError(true);
+        return null;
+      }
+      setError(false);
+    }
+
     setFormData({
       ...formData,
       [type]: count || 0,
@@ -89,8 +110,10 @@ export default function PassengersPicker({
                                         <Box mb={5}/>
                                         <Grid container spacing={2}>
                                             <Grid item md={6} mt={1}>
-                                                <CsTypography weight={'bold'} size={'verySmall'}>adult</CsTypography> <CsTypography
-                                                color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(12 years+)</CsTypography>
+                                                <CsTypography weight={'bold'} size={'verySmall'}>adult</CsTypography>
+                                                <CsTypography
+                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(12
+                                                    years+)</CsTypography>
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
@@ -101,9 +124,11 @@ export default function PassengersPicker({
                                             </Grid>
 
                                             <Grid item md={6} mt={1}>
-                                                <CsTypography weight={'bold'} size={'verySmall'}>child</CsTypography> <CsTypography
-                                                color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(2 -
-                                                12 years)</CsTypography>
+                                                <CsTypography weight={'bold'} size={'verySmall'}>child</CsTypography>
+                                                <CsTypography
+                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(2
+                                                    -
+                                                    12 years)</CsTypography>
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
@@ -133,7 +158,16 @@ export default function PassengersPicker({
                                             </Grid>
 
                                         </Grid>
-
+                                        {error && <Alert color='error' icon={<></>} sx={{ mt: 5 }}>
+                                            <CsTypography size={'tinyText'}>
+                                                Please contact GAC service desk to get a comprehensive special quotation
+                                                for groups above 9
+                                                passengers. You can <a
+                                                href='mailto:customerservices@globalairportconcierge.com'>email</a> or
+                                                call us on UK: +44 8000
+                                                124 007 US: +1 866 662 4952
+                                            </CsTypography>
+                                        </Alert>}
                                     </Box>
                                 </ClickAwayListener>
                             </Paper>
