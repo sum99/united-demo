@@ -101,6 +101,8 @@ const bookingSchema = Yup.object({
                   .min(10, 'too short')
                   .max(15, 'too long')
                   .required('Phone Number is required'),
+                phoneCountryCode: Yup.string()
+                  .required('Phone country code is required'),
               }),
             ),
             child: Yup.array().of(

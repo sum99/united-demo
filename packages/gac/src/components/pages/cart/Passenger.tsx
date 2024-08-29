@@ -4,6 +4,7 @@ import Grid from '@mui/material/Grid';
 import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
 import React, { useEffect, useState } from 'react';
 import { debounce } from '@mui/material/utils';
+import Country from 'gac/src/components/elements/Country';
 
 export default function Passenger({
   index, onChange, errors, type, value,
@@ -14,6 +15,7 @@ export default function Passenger({
   const [classType, setClassType] = useState('Business Class');
   const [nameSign, setNameSign] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [phoneCountryCode, setPhoneCountryCode] = useState(null);
 
   useEffect(() => {
     const debouncedOnChange = debounce(onChange, 300);
@@ -24,12 +26,13 @@ export default function Passenger({
       classType,
       nameSign,
       phoneNumber,
+      phoneCountryCode: phoneCountryCode?.dial_code,
       type,
     });
     return () => {
       debouncedOnChange.clear();
     };
-  }, [classType, firstName, lastName, nameSign, phoneNumber, pnr]);
+  }, [classType, firstName, lastName, nameSign, phoneNumber, phoneCountryCode, pnr]);
 
   useEffect(() => {
     setFirstName(value?.firstName);
@@ -38,6 +41,7 @@ export default function Passenger({
     setClassType(value?.classType ?? 'Business Class');
     setNameSign(value?.nameSign);
     setPhoneNumber(value?.phoneNumber);
+    // setPhoneCountryCode(value?.phoneCountryCode);
   }, [value]);
   return (
         <Box mb={10}>
@@ -133,22 +137,39 @@ export default function Passenger({
                     />
                 </Grid>
                 {type === 'adult'
-                  ? <Grid md={12} item>
-                    <TextField
-                        variant="standard"
-                        label={<CsTypography>Phone Number</CsTypography>}
-                        placeholder={'1234567890'}
-                        color={'secondary'}
-                        fullWidth
-                        size={'medium'}
-                        value={phoneNumber}
-                        onChange={(e) => {
-                          setPhoneNumber(e.target.value);
-                        }}
-                        error={!!errors?.phoneNumber}
-                        title={errors?.phoneNumber?.message}
-                    />
-                </Grid> : null}
+                  ? <>
+                        <Grid md={4} item>
+                            <Country
+                                autocompleteProps={{
+                                  defaultValue: phoneCountryCode,
+                                  onChange: (even, values) => setPhoneCountryCode(values),
+                                }}
+                                inputProps={{
+                                  size: 'medium',
+                                  variant: 'standard',
+                                  label: <CsTypography>Phone Country Code</CsTypography>,
+                                }}
+                                error={!!errors?.phoneCountryCode}
+                                title={errors?.phoneCountryCode?.message}
+                            />
+                        </Grid>
+                        <Grid md={8} item>
+                            <TextField
+                                variant="standard"
+                                label={<CsTypography>Phone Number</CsTypography>}
+                                placeholder={'1234567890'}
+                                color={'secondary'}
+                                fullWidth
+                                size={'medium'}
+                                value={phoneNumber}
+                                onChange={(e) => {
+                                  setPhoneNumber(e.target.value);
+                                }}
+                                error={!!errors?.phoneNumber}
+                                title={errors?.phoneNumber?.message}
+                            />
+                        </Grid>
+                    </> : null}
             </Grid>
         </Box>
   );
