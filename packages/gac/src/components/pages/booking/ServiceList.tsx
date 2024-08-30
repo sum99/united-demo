@@ -195,8 +195,7 @@ export default function ServiceList({
                 </Box>
                 <Box>
                     {selectedServices.length > 0
-                        && <CsTypography size={'extraSmall'}>{selectedServices.length}
-                            <CsTypography>Selected</CsTypography></CsTypography>}
+                        && <CsTypography size={'extraSmall'}>{selectedServices.length} <CsTypography style={{ marginLeft: 3 }}>Selected</CsTypography></CsTypography>}
                 </Box>
 
             </AccordionSummary>

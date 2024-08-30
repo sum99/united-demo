@@ -12,7 +12,9 @@ import {
   RadioProps,
   TextField,
 } from '@mui/material';
-import React, { forwardRef, useEffect, useState } from 'react';
+import React, {
+  forwardRef, useEffect, useRef, useState,
+} from 'react';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
@@ -86,9 +88,11 @@ function BookingForm({ handleSubmit }: any, ref) {
 
   const flightNumber1 = watch('journeys.0.flight', searchParams.get('flight1[number]'));
   const flight1DepartureDate = watch('journeys.0.stops.departure.date', null);
+  const stopFlight1TriggerWatch = useRef(false);
 
   const flightNumber2 = watch('journeys.1.flight', searchParams.get('flight2[number]'));
   const flight2DepartureDate = watch('journeys.1.stops.departure.date', null);
+  const stopFlight2TriggerWatch = useRef(false);
 
   const [isConnectionFlight, setIsConnectionFlight] = useState(true);
 
@@ -125,6 +129,10 @@ function BookingForm({ handleSubmit }: any, ref) {
   };
 
   useEffect(() => {
+    if (stopFlight1TriggerWatch.current) {
+      return;
+    }
+
     if (!loadingFirst && moment(flight1DepartureDate).isValid()) {
       setLoadingFirst(true);
       getFlightStats(flightNumber1, moment(flight1DepartureDate)
@@ -158,6 +166,10 @@ function BookingForm({ handleSubmit }: any, ref) {
   }, [flight1DepartureDate]);
 
   useEffect(() => {
+    if (stopFlight2TriggerWatch.current) {
+      return;
+    }
+
     if (!loadingSecond && moment(flight2DepartureDate).isValid()) {
       getFlightStats(flightNumber2, moment(flight2DepartureDate)
         .format('YYYY-MM-DD'))
@@ -215,26 +227,40 @@ function BookingForm({ handleSubmit }: any, ref) {
     if (firstFlightDetails && secondFlightDetails) {
       setIsConnectionFlight(isConnection(firstFlightDetails, secondFlightDetails));
       setValue('journeys.0.stops.arrival.connection', true);
+      setValue('journeys.1.stops.departure.connection', true);
     }
   }, [firstFlightDetails, secondFlightDetails]);
 
   useEffect(() => {
     if (firstFlightDetails) {
-      setValue('journeys.0.stops.arrival.airportId', firstFlightDetails.arrivalAirport.id);
+      stopFlight1TriggerWatch.current = true;
       setValue('journeys.0.stops.arrival.date', moment(firstFlightDetails.arrivalDate));
       setValue('journeys.0.stops.arrival.meetingDate', moment(firstFlightDetails.arrivalDate));
-      setValue('journeys.0.stops.departure.meetingDate', moment(firstFlightDetails.arrivalDate));
+      setValue('journeys.0.stops.arrival.airportId', firstFlightDetails.arrivalAirport.id);
+
+      setValue('journeys.0.stops.departure.meetingDate', moment(firstFlightDetails.departureDate));
+      setValue('journeys.0.stops.departure.date', moment(firstFlightDetails.departureDate));
       setValue('journeys.0.stops.departure.airportId', firstFlightDetails.departureAirport.id);
+
+      setTimeout(() => {
+        stopFlight1TriggerWatch.current = false;
+      }, 1);
     }
   }, [firstFlightDetails]);
 
   useEffect(() => {
     if (secondFlightDetails) {
-      setValue('journeys.1.stops.departure.airportId', secondFlightDetails.departureAirport.id);
+      stopFlight2TriggerWatch.current = true;
       setValue('journeys.1.stops.arrival.date', moment(secondFlightDetails.arrivalDate));
       setValue('journeys.1.stops.arrival.meetingDate', moment(secondFlightDetails.arrivalDate));
-      setValue('journeys.1.stops.departure.meetingDate', moment(secondFlightDetails.arrivalDate));
       setValue('journeys.1.stops.arrival.airportId', secondFlightDetails.arrivalAirport.id);
+
+      setValue('journeys.1.stops.departure.date', moment(secondFlightDetails.departureDate));
+      setValue('journeys.1.stops.departure.meetingDate', moment(secondFlightDetails.arrivalDate));
+      setValue('journeys.1.stops.departure.airportId', secondFlightDetails.departureAirport.id);
+      setTimeout(() => {
+        stopFlight2TriggerWatch.current = false;
+      }, 1);
     }
   }, [secondFlightDetails]);
 
@@ -694,7 +720,10 @@ function BookingForm({ handleSubmit }: any, ref) {
                         terminal={secondDepartureTerminal}
                         defaultExpanded={stopType === 'connection'}
                         airport={secondFlightDetails.departureAirport}
-                        onAdd={(selectedServices: any) => addService('departure', selectedServices, 1)}
+                        onAdd={(selectedServices: any) => {
+                          addService('arrival', selectedServices, 0);
+                          addService('departure', selectedServices, 1);
+                        }}
                     />}
 
                 {secondFlightDetails && stopType === 'connection'
