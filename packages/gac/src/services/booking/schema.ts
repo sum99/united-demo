@@ -98,7 +98,7 @@ const bookingSchema = Yup.object({
                 classType: Yup.string().required(),
                 nameSign: Yup.string().required('Sign is required'),
                 phoneNumber: Yup.string()
-                  .min(10, 'too short')
+                  .min(9, 'too short')
                   .max(15, 'too long')
                   .required('Phone Number is required'),
                 phoneCountryCode: Yup.string()

@@ -2,13 +2,17 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import { Box, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { debounce } from '@mui/material/utils';
 import Country from 'gac/src/components/elements/Country';
+import Autocomplete from '@mui/material/Autocomplete';
+import request from '@/services/request';
+import { useBooker } from '@/providers/auth/BookerProvider';
 
 export default function Passenger({
   index, onChange, errors, type, value,
 }) {
+  const [id, setId] = useState(null);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [pnr, setPnr] = useState('');
@@ -16,6 +20,45 @@ export default function Passenger({
   const [nameSign, setNameSign] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [phoneCountryCode, setPhoneCountryCode] = useState(null);
+  const [passengers, setPassengers] = useState([]);
+  const [query, setQuery] = useState('');
+  const [loadingPassengers, setLoading] = useState<boolean>(true);
+  const {
+    booker, loading,
+  } = useBooker();
+
+  const onPassengerSelect = (passenger = null) => {
+    if (!passenger) {
+      setId(null);
+      return;
+    }
+
+    setId(passenger.id);
+    setFirstName(passenger.forename ?? passenger.firstName);
+    setLastName(passenger.surname ?? passenger.lastName);
+    setPhoneNumber(passenger?.contacts?.find((item) => item.type === 'phone')?.value ?? '');
+
+    setNameSign(passenger.signage ?? '');
+    setPnr(passenger.pnr ?? '');
+  };
+  const get = useCallback(() => {
+    setLoading(true);
+
+    return request({
+      path: `companies/${booker.company.id}/passengers?limit=10&query=${query}`,
+    })
+      .then((response) => setPassengers(response.data.data))
+      .finally(() => setLoading(false));
+  }, [query, booker]);
+  const handleSearch = (e) => {
+    setQuery(e.target.value);
+  };
+
+  useEffect(() => {
+    if (!loading && booker) {
+      get();
+    }
+  }, [get, query, booker]);
 
   useEffect(() => {
     const debouncedOnChange = debounce(onChange, 300);
@@ -50,6 +93,24 @@ export default function Passenger({
             </CsTypography>
             <Box mb={2}/>
             <Grid container spacing={8}>
+                {booker && <Grid md={12} item>
+                    <Autocomplete
+                        onChange={(e, value) => onPassengerSelect(value)}
+                        fullWidth
+                        getOptionSelected={(option, v) => option.id === v.id}
+                        options={passengers}
+                        getOptionLabel={(option) => `${option?.name?.forename} ${option?.name?.surname}`}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                onChange={handleSearch}
+                                label="Passenger"
+                                variant="standard"
+                                fullWidth
+                            />
+                        )}
+                    />
+                </Grid>}
                 <Grid md={12} item>
                     <TextField
                         variant="standard"
