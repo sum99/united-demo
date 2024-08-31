@@ -4,7 +4,7 @@ import {
 import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import allService from 'gac/src/lib/services';
+import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
 import GButton from 'gac/src/components/elements/GButton/GButton';

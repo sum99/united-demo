@@ -100,6 +100,58 @@ export default function allService() {
   return [...coreServices, ...ancillaryServices, ...featuredServices];
 }
 
+export function allServicesOrder() {
+  return [
+    {
+      title: 'Airport by Invitation',
+    },
+    {
+      title: 'Meet & Assist',
+    },
+    {
+      title: 'Lounge Access',
+    },
+    {
+      title: 'Car Transfer',
+    },
+    {
+      title: 'Airside Limo',
+    },
+    {
+      title: 'Electric Buggy',
+    },
+    {
+      title: 'Fast Track',
+    },
+    {
+      title: 'Baggage Protection',
+    },
+    {
+      title: 'Baggage Wrap',
+    },
+    {
+      title: 'Tax Reclaim',
+    },
+    {
+      title: 'CIBT Visa',
+    },
+    {
+      title: 'Meeting and Conference Rooms',
+    },
+    {
+      title: 'Baggage Delivery',
+    },
+    {
+      title: 'Shopper Service',
+    },
+    {
+      title: 'Hotel Bookings',
+    },
+    {
+      title: 'Special Requests',
+    }];
+}
+
 export function getServiceImage(service: any) {
   const name = (service.serviceName.replace(/\s+/g, '_').toLowerCase());
   return `/service_image/${name}.jpg`;

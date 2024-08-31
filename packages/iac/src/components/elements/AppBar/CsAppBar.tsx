@@ -1,20 +1,16 @@
 import { styled } from '@/theme/proxy/style';
 import {
-  AppBar, Badge, Box, IconButton, Menu, MenuItem, Stack, Typography,
+  AppBar, Box, Menu, MenuItem, Typography,
 } from '@mui/material';
 import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
-import Image from 'next/image';
-import UserIcon from '@public/icons/user.svg';
-import SearchIcon from '@public/icons/search.svg';
-import CartIcon from '@public/icons/cart.svg';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
 import request from 'gac/src/services/request';
 import Link from 'next/link';
-import allService from 'gac/src/lib/services';
+import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
