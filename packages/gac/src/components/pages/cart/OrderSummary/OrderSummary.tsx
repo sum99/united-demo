@@ -99,7 +99,6 @@ export default function OrderSummary({
       arrivalServices.forEach((service: any, serviceIndex: number) => {
         service?.fields?.forEach((field, fieldIndex) => {
           if (field.name === 'promo') {
-            console.log(promo);
             arrivalServices[serviceIndex].fields[fieldIndex].value = promo;
           }
         });
@@ -108,7 +107,6 @@ export default function OrderSummary({
       departureServices.forEach((service: any, serviceIndex: number) => {
         service?.fields?.forEach((field, fieldIndex) => {
           if (field.name === 'promo') {
-            console.log(promo);
             departureServices[serviceIndex].fields[fieldIndex].value = promo;
           }
         });
@@ -301,7 +299,7 @@ export default function OrderSummary({
                                                 mr={5}
                                             >
                                                 <FlightIcon
-                                                    color={'primary'}
+                                                    color={'white'}
                                                     sx={{
                                                       verticalAlign: 'bottom',
                                                       mr: 1,
@@ -315,7 +313,7 @@ export default function OrderSummary({
                                             <Box mt={-9}>
                                                 <CsTypography
                                                     weight={'bold'}
-                                                    color={'primary.main'}
+                                                    color={'white.main'}
                                                     style={{
                                                       display: 'block',
                                                       marginTop: '-10px',
@@ -390,7 +388,7 @@ export default function OrderSummary({
                                                     mr={5}
                                                 >
                                                     <FlightIcon
-                                                        color={'primary'}
+                                                        color={'white'}
                                                         sx={{
                                                           verticalAlign: 'bottom',
                                                           mr: 1,
@@ -404,7 +402,7 @@ export default function OrderSummary({
                                                 <Box mt={-9}>
                                                     <CsTypography
                                                         weight={'bold'}
-                                                        color={'primary.main'}
+                                                        color={'white.main'}
                                                         style={{
                                                           display: 'block',
                                                           marginTop: '-10px',
@@ -447,7 +445,7 @@ export default function OrderSummary({
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
-                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                    <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
@@ -463,7 +461,7 @@ export default function OrderSummary({
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
-                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                    <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
@@ -479,7 +477,7 @@ export default function OrderSummary({
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
                                                 <Grid md={6} item textAlign={'right'}>
-                                                    <CsTypography color={'primary'} weight={'semiBold'}>
+                                                    <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.serviceId)}
                                                     </CsTypography>
                                                 </Grid>
@@ -529,7 +527,7 @@ export default function OrderSummary({
                                             mr={5}
                                         >
                                             <FlightIcon
-                                                color={'primary'}
+                                                color={'white'}
                                                 sx={{
                                                   verticalAlign: 'bottom',
                                                   mr: 1,
@@ -543,7 +541,7 @@ export default function OrderSummary({
                                         <Box mt={-9}>
                                             <CsTypography
                                                 weight={'bold'}
-                                                color={'primary.main'}
+                                                color={'white.main'}
                                                 style={{
                                                   display: 'block',
                                                   marginTop: '-10px',
@@ -583,7 +581,7 @@ export default function OrderSummary({
                                             <CsTypography>{service.service?.serviceName}</CsTypography>
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
-                                            <CsTypography color={'primary'} weight={'semiBold'}>
+                                            <CsTypography color={'white'} weight={'semiBold'}>
                                                 {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>
@@ -598,7 +596,7 @@ export default function OrderSummary({
                                             <CsTypography>{service.service?.serviceName}</CsTypography>
                                         </Grid>
                                         <Grid md={6} item textAlign={'right'}>
-                                            <CsTypography color={'primary'} weight={'semiBold'}>
+                                            <CsTypography color={'white'} weight={'semiBold'}>
                                                 {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.serviceId)}
                                             </CsTypography>
                                         </Grid>

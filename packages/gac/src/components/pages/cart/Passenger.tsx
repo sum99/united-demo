@@ -7,7 +7,7 @@ import { debounce } from '@mui/material/utils';
 import Country from 'gac/src/components/elements/Country';
 import Autocomplete from '@mui/material/Autocomplete';
 import request from '@/services/request';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 export default function Passenger({
   index, onChange, errors, type, value,
