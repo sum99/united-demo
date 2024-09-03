@@ -29,10 +29,8 @@ jobs:
           echo $DEV_ENV_IAC >> "packages/iac/.env.local"
           echo $DEV_ENV_HYS >> "packages/hys/.env.local"
           
-          cat packages/mcs/.env.local
-          
           yarn --ignore-scripts 
-          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss
+          yarn workspace mcs build
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]

@@ -12,5 +12,5 @@ const options = {
     loadPath: `${process.env.NEXT_PUBLIC_URL}/locales/{{lng}}/{{ns}}.json`,
   },
 };
-
+console.log(process.env.NEXT_PUBLIC_URL);
 export default options;
