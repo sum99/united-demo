@@ -32,8 +32,7 @@ jobs:
           cat packages/mcs/.env.local
           
           yarn --ignore-scripts 
-          npx lerna run build --stream --scope=mcs
-#          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss
+          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
