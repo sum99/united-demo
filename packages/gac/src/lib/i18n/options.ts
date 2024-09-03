@@ -14,5 +14,7 @@ const options = {
 };
 
 console.log(process.env.NEXT_PUBLIC_URL);
+console.log(process.env.NEXT_PUBLIC_URL);
+console.log(process.env.NEXT_PUBLIC_APP_NAME);
 
 export default options;
