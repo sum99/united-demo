@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { initPromise } from '@/lib/i18n';
+import { initPromise } from 'gac/src/lib/i18n';
 import FullLoader from 'gac/src/components/loaders/FullLoader';
 import { LocalizationProvider, useLanguageChange } from '@/contexts/LocalizationContext/LocalizationContext';
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
