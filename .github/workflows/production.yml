@@ -22,7 +22,7 @@ jobs:
           DEV_ENV_FCC: ${{ vars.DEV_ENV_FCC }}
           DEV_ENV_IAC: ${{ vars.DEV_ENV_IAC }}
         run: |
-          echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
+          echo '$DEV_ENV_MCS' >> "packages/mcs/.env.local"
           
           yarn --ignore-scripts 
           yarn workspace mcs build
