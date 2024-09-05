@@ -11,6 +11,9 @@ import Link from 'next/link';
 import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 import CsLink from '@/components/elements/CsLink/CsLink';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import CsTypography from '@/components/elements/CsTypography/CsTypography';
 
 const AppBarStyled = styled(AppBar)(() => ({
   boxShadow: 'none',
@@ -20,6 +23,14 @@ const AppBarStyled = styled(AppBar)(() => ({
 export default function Header() {
   const [services, setServices] = useState<any>([]);
   const [anchorElService, setAnchorElService] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const handleOpenServiceMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElService(event.currentTarget);
@@ -69,6 +80,25 @@ export default function Header() {
                         ))}
                     </Menu>
                     <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
+                </Box>
+                <Box sx={{ display: { xs: 'inherit', md: 'none' } }}>
+
+                    <IconButton
+                        id="basic-button"
+                        onClick={handleClick}
+                    >
+                        <MenuIcon color={'white'} fontSize={'large'}/>
+                    </IconButton>
+                    <Menu
+                        id="basic-menu"
+                        anchorEl={anchorEl}
+                        open={open}
+                        onClose={handleClose}
+                    >
+                        <MenuItem onClick={handleClose} href={'/'}><CsTypography>header.home</CsTypography></MenuItem>
+                        <MenuItem onClick={handleClose} href={'/about-us'}><CsTypography>header.about_us</CsTypography></MenuItem>
+                        <MenuItem onClick={handleOpenServiceMenu}><CsTypography>header.services</CsTypography></MenuItem>
+                    </Menu>
                 </Box>
 
                 <CsLocalization/>
