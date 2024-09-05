@@ -80,7 +80,7 @@ export default function Cart() {
               ? <CsTypography size={'large'} textAlign={'center'} component={'div'}>Your Cart is Empty</CsTypography>
               : <Grid container spacing={2}>
                     <Grid md={8} item>
-                        <CardContent sx={{ p: '2.5rem!important' }}>
+                        <CardContent sx={{ p: { md: '2.5rem!important', xs: 0 } }}>
                             <Box mb={5}>
                                 <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
                                     headings.itinerary

@@ -186,8 +186,8 @@ export default function BookingDetails() {
         </Box>
         <PaddedBox>
             <Grid container spacing={2}>
-                <Grid md={8} item>
-                    <CardContent sx={{ p: '2.5rem!important' }}>
+                <Grid md={8} xs={12} item>
+                    <CardContent sx={{ p: { md: '2.5rem!important', xs: 0 } }}>
                         <Box mb={5}>
                             <form onSubmit={handleSubmit(onSubmit)}>
 
@@ -220,7 +220,7 @@ export default function BookingDetails() {
 
                                                         >
                                                             <Grid container>
-                                                                <Grid md={2} textAlign={'left'}>
+                                                                <Grid md={2} xs={12} textAlign={'left'}>
                                                                     <Box textAlign={'left'} display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {journey.flightDetails.departureAirport.iata}
@@ -231,7 +231,7 @@ export default function BookingDetails() {
                                                                         </CsTypography>
                                                                     </Box>
                                                                 </Grid>
-                                                                <Grid md={8} textAlign={'center'} position={'relative'}>
+                                                                <Grid md={8} xs={12} textAlign={'center'} position={'relative'}>
                                                                     <PulsingBlob right={20} top={10}/>
                                                                     <Box
                                                                         borderTop={'dashed 1px #ccc'}
@@ -269,7 +269,7 @@ export default function BookingDetails() {
                                                                         </CsTypography>
                                                                     </Box>
                                                                 </Grid>
-                                                                <Grid md={2} textAlign={'right'}>
+                                                                <Grid md={2} xs={12} textAlign={'right'}>
                                                                     <Box textAlign={'right'} display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {journey.flightDetails.arrivalAirport.iata}
@@ -306,7 +306,7 @@ export default function BookingDetails() {
                                                                 />
                                                             </Box>
                                                             <Grid container>
-                                                                <Grid md={2} textAlign={'left'}>
+                                                                <Grid md={2} xs={12} textAlign={'left'}>
                                                                     <Box textAlign={'left'} display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {journeys[index + 1].flightDetails.departureAirport.iata}
@@ -317,7 +317,7 @@ export default function BookingDetails() {
                                                                         </CsTypography>
                                                                     </Box>
                                                                 </Grid>
-                                                                <Grid md={8} textAlign={'center'} position={'relative'}>
+                                                                <Grid md={8} xs={12} textAlign={'center'} position={'relative'}>
                                                                     <PulsingBlob right={20} top={10}/>
                                                                     <Box
                                                                         borderTop={'dashed 1px #ccc'}
@@ -355,7 +355,7 @@ export default function BookingDetails() {
                                                                         </CsTypography>
                                                                     </Box>
                                                                 </Grid>
-                                                                <Grid md={2} textAlign={'right'}>
+                                                                <Grid md={2} xs={12} textAlign={'right'}>
                                                                     <Box textAlign={'right'} display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {journeys[index + 1].flightDetails.arrivalAirport.iata}
@@ -369,7 +369,7 @@ export default function BookingDetails() {
                                                             </Grid>
                                                             <Box my={5} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
                                                             <Grid container>
-                                                                <Grid md={4} textAlign={'left'}>
+                                                                <Grid md={4} xs={12} textAlign={'left'}>
                                                                     <Box textAlign={'left'} display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {orderDetails.departureTime}
@@ -380,9 +380,9 @@ export default function BookingDetails() {
                                                                         </CsTypography>
                                                                     </Box>
                                                                 </Grid>
-                                                                <Grid md={4} textAlign={'center'}
+                                                                <Grid md={4} xs={12} textAlign={'center'}
                                                                       position={'relative'}/>
-                                                                <Grid md={4} textAlign={'right'}>
+                                                                <Grid md={4} xs={12} textAlign={'right'}>
                                                                     <Box display={'inline-block'}>
                                                                         <CsTypography weight={'bold'}>
                                                                             {moment(journeys[index + 1].flightDetails.arrivalDate)
@@ -466,7 +466,7 @@ export default function BookingDetails() {
                                                                   p: 5,
                                                                 }}>
                                                                     <Grid container spacing={8}>
-                                                                        <Grid md={12} item>
+                                                                        <Grid md={12} xs={12} item>
                                                                             <TextField
                                                                                 {...register(`journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.contactPoint.name`)}
                                                                                 variant="standard"
@@ -477,7 +477,7 @@ export default function BookingDetails() {
                                                                                 fullWidth
                                                                                 size={'medium'}/>
                                                                         </Grid>
-                                                                        <Grid md={12} item>
+                                                                        <Grid md={12} xs={12} item>
                                                                             <TextField
                                                                                 {...register(
                                                                                   `journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.contactPoint.contact`,
@@ -496,7 +496,7 @@ export default function BookingDetails() {
                                                                                 fullWidth
                                                                                 size={'medium'}/>
                                                                         </Grid>
-                                                                        <Grid md={12} item>
+                                                                        <Grid md={12} xs={12} item>
                                                                             <TextField
                                                                                 {...register(`journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.specialNotes`)}
                                                                                 variant="standard"
@@ -687,7 +687,7 @@ export default function BookingDetails() {
                                                     >
 
                                                         <Grid container>
-                                                            <Grid md={2} textAlign={'left'}>
+                                                            <Grid md={2} xs={12} textAlign={'left'}>
                                                                 <Box textAlign={'left'} display={'inline-block'}>
                                                                     <CsTypography weight={'bold'}>
                                                                         {journey.flightDetails.departureAirport.iata}
@@ -698,7 +698,7 @@ export default function BookingDetails() {
                                                                     </CsTypography>
                                                                 </Box>
                                                             </Grid>
-                                                            <Grid md={8} textAlign={'center'} position={'relative'}>
+                                                            <Grid md={8} xs={12} textAlign={'center'} position={'relative'}>
                                                                 <PulsingBlob right={20} top={10}/>
                                                                 <Box
                                                                     borderTop={'dashed 1px #ccc'}
@@ -736,7 +736,7 @@ export default function BookingDetails() {
                                                                     </CsTypography>
                                                                 </Box>
                                                             </Grid>
-                                                            <Grid md={2} textAlign={'right'}>
+                                                            <Grid md={2} xs={12} textAlign={'right'}>
                                                                 <Box textAlign={'right'} display={'inline-block'}>
                                                                     <CsTypography weight={'bold'}>
                                                                         {journey.flightDetails.arrivalAirport.iata}
@@ -750,7 +750,7 @@ export default function BookingDetails() {
                                                         </Grid>
                                                         <Box my={5} sx={{ borderTop: '1px #FFFFFF33 dashed' }}/>
                                                         <Grid container>
-                                                            <Grid md={4} textAlign={'left'}>
+                                                            <Grid md={4} xs={12} textAlign={'left'}>
                                                                 <Box textAlign={'left'} display={'inline-block'}>
                                                                     <CsTypography weight={'bold'}>
                                                                         {moment(journey.flightDetails.departureDate)
@@ -763,9 +763,9 @@ export default function BookingDetails() {
                                                                     </CsTypography>
                                                                 </Box>
                                                             </Grid>
-                                                            <Grid md={4} textAlign={'center'} position={'relative'}>
+                                                            <Grid md={4} xs={12} textAlign={'center'} position={'relative'}>
                                                             </Grid>
-                                                            <Grid md={4} textAlign={'right'}>
+                                                            <Grid md={4} xs={12} textAlign={'right'}>
                                                                 <Box display={'inline-block'}>
                                                                     <CsTypography weight={'bold'}>
                                                                         {moment(journey.flightDetails.arrivalDate)
@@ -829,7 +829,7 @@ export default function BookingDetails() {
                                                               p: 5,
                                                             }}>
                                                                 <Grid container spacing={8}>
-                                                                    <Grid md={12} item>
+                                                                    <Grid md={12} xs={12} item>
                                                                         <TextField
                                                                             variant="standard"
                                                                             label={<CsTypography>Point of
@@ -840,7 +840,7 @@ export default function BookingDetails() {
                                                                             {...register(`journeys.${index}.stops.${stopItem.stopType as 'arrival' | 'departure'}.contactPoint.name`)}
                                                                             size={'medium'}/>
                                                                     </Grid>
-                                                                    <Grid md={12} item>
+                                                                    <Grid md={12} xs={12} item>
                                                                         <TextField
                                                                             variant="standard"
                                                                             label={<CsTypography>Phone Number (with
@@ -857,7 +857,7 @@ export default function BookingDetails() {
                                                                             })}
                                                                             size={'medium'}/>
                                                                     </Grid>
-                                                                    <Grid md={12} item>
+                                                                    <Grid md={12} xs={12} item>
                                                                         <TextField
                                                                             variant="standard"
                                                                             label={<CsTypography>Special
@@ -1056,7 +1056,7 @@ export default function BookingDetails() {
                         </Box>
                     </CardContent>
                 </Grid>
-                <Grid md={4} item>
+                <Grid md={4} xs={12} item>
                     <OrderSummary journeys={journeys} isValid={!Object.keys(errors).length && booker?.id}/>
                 </Grid>
             </Grid>

@@ -93,7 +93,7 @@ export default function Passenger({
             </CsTypography>
             <Box mb={2}/>
             <Grid container spacing={8}>
-                {booker && <Grid md={12} item>
+                {booker && <Grid md={12} xs={12} item>
                     <Autocomplete
                         onChange={(e, value) => onPassengerSelect(value)}
                         fullWidth
@@ -111,7 +111,7 @@ export default function Passenger({
                         )}
                     />
                 </Grid>}
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>First Name</CsTypography>}
@@ -126,7 +126,7 @@ export default function Passenger({
                         title={errors?.firstName?.message}
                     />
                 </Grid>
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>Last Name</CsTypography>}
@@ -141,7 +141,7 @@ export default function Passenger({
                         title={errors?.lastName?.message}
                     />
                 </Grid>
-                <Grid md={6} item>
+                <Grid md={6} xs={12} item>
                     <TextField
                         variant="standard"
                         label={'PNR'}
@@ -156,7 +156,7 @@ export default function Passenger({
                         title={errors?.pnr?.message}
                     />
                 </Grid>
-                <Grid md={6} item>
+                <Grid md={6} xs={12} item>
                     <CsBaseSelect
                         value={classType}
                         variant="standard"
@@ -182,7 +182,7 @@ export default function Passenger({
                     />
                 </Grid>
 
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>Name Sign</CsTypography>}
@@ -199,7 +199,7 @@ export default function Passenger({
                 </Grid>
                 {type === 'adult'
                   ? <>
-                        <Grid md={4} item>
+                        <Grid md={4} xs={12} item>
                             <Country
                                 autocompleteProps={{
                                   defaultValue: phoneCountryCode,
@@ -214,7 +214,7 @@ export default function Passenger({
                                 title={errors?.phoneCountryCode?.message}
                             />
                         </Grid>
-                        <Grid md={8} item>
+                        <Grid md={8} xs={12} item>
                             <TextField
                                 variant="standard"
                                 label={<CsTypography>Phone Number</CsTypography>}

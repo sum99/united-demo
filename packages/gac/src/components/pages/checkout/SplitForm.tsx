@@ -135,21 +135,21 @@ const SplitForm = ({
             <form onSubmit={handleSubmit}>
 
                 <Grid container spacing={10}>
-                    <Grid md={12} item>
+                    <Grid md={12} xs={12} item>
                         <label>
                             <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Card
                                 number</CsTypography>
                             <CardNumberElement options={options} onChange={handleCard}/>
                         </label>
                     </Grid>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <label>
                             <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Expiration
                                 date</CsTypography>
                             <CardExpiryElement options={options}/>
                         </label>
                     </Grid>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <label>
                             <CsTypography style={{ marginBottom: '10px' }} color={'white.main'}
                                           component={'div'}>CVC</CsTypography>

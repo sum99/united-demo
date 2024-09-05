@@ -98,7 +98,7 @@ export default function BookingMini() {
             id={'book'}
             sx={{
               backgroundColor: 'background.box',
-              position: 'absolute',
+              position: { md: 'absolute', xs: 'static' },
               width: 'fill-available;',
               bottom: '-231px',
               overflow: 'visible',
@@ -108,15 +108,15 @@ export default function BookingMini() {
                                      color={'white.main'}>home.quote_section</CsTypography>}
                 sx={{
                   backgroundColor: 'primary.main',
-                  borderTopLeftRadius: '20px',
-                  borderTopRightRadius: '20px',
+                  borderTopLeftRadius: { md: '20px', xs: '0' },
+                  borderTopRightRadius: { md: '20px', xs: '0' },
                 }}
             />
 
             <CardContent sx={{ p: '2.5rem!important', color: 'background.text' }}>
                 <Grid container>
                     <Grid md={7} textAlign={'right'} sx={{
-                      borderRight: 1,
+                      borderRight: { md: 1, xs: 0 },
                       borderColor: '#ccc',
                     }}>
                         <Box>
@@ -127,6 +127,7 @@ export default function BookingMini() {
                                     sx={{ flexDirection: 'row' }}
                                 >
                                     <FormControlLabel
+                                        sx={{ width: { md: 'inherit', xs: '100%' } }}
                                         value="arrival"
                                         control={<BpRadio
                                             label={<>
@@ -138,18 +139,23 @@ export default function BookingMini() {
                                                               size={'extraSmall'}>arrival</CsTypography>
                                             </>}/>}
                                         label={''}/>
-                                    <FormControlLabel value="departure" control={<BpRadio
+                                    <FormControlLabel
+                                        sx={{ width: { md: 'inherit', xs: '100%' } }}
                                         value="departure"
-                                        label={<>
-                                            <FlightLandIcon
-                                                sx={{
-                                                  verticalAlign: 'bottom',
-                                                  mr: 1,
-                                                }}/>
-                                            <CsTypography weight={'regular'}
-                                                          size={'extraSmall'}>departure</CsTypography>
-                                        </>}/>} label={''}/>
-                                    <FormControlLabel value="connection" control={<BpRadio
+                                        control={<BpRadio
+                                            value="departure"
+                                            label={<>
+                                                <FlightLandIcon
+                                                    sx={{
+                                                      verticalAlign: 'bottom',
+                                                      mr: 1,
+                                                    }}/>
+                                                <CsTypography weight={'regular'}
+                                                              size={'extraSmall'}>departure</CsTypography>
+                                            </>}/>} label={''}/>
+                                    <FormControlLabel
+                                        sx={{ width: { md: 'inherit', xs: '100%' } }}
+                                        value="connection" control={<BpRadio
                                         value="connection"
                                         label={<>
                                             <ConnectingAirportsIcon sx={{
@@ -163,7 +169,7 @@ export default function BookingMini() {
                             </FormControl>
                             <Box mb={4}/>
                             <Grid container spacing={6} pr={6}>
-                                <Grid md={8} item>
+                                <Grid md={8} item xs={12}>
                                     <TextField
                                         sx={{ input: { color: 'background.text' } }}
                                         label={translate('flight_info.placeholder')}
@@ -171,9 +177,9 @@ export default function BookingMini() {
                                         inputProps={{ maxLength: 8 }}
                                         size={'medium'}
                                         value={flight1.number}
-                                        onChange={(e) => handleFlight1('number', e.target.value.toUpperCase())} />
+                                        onChange={(e) => handleFlight1('number', e.target.value.toUpperCase())}/>
                                 </Grid>
-                                <Grid md={4} item>
+                                <Grid md={4} item xs={12}>
                                     <Stack direction={'row'} spacing={2}>
                                         <DatePicker
                                             disablePast
@@ -182,7 +188,7 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }}/>,
                                             }}
                                             slotProps={{
                                               textField: {
@@ -203,7 +209,7 @@ export default function BookingMini() {
                                 </Grid>
                             </Grid>
                             {stopType === 'connection' && <Grid container spacing={6} pr={6} mt={1}>
-                                <Grid md={8} item>
+                                <Grid md={8} item xs={12}>
                                     <TextField
                                         sx={{ input: { color: 'background.text' } }}
                                         inputProps={{ maxLength: 8 }}
@@ -211,9 +217,9 @@ export default function BookingMini() {
                                         fullWidth
                                         size={'medium'}
                                         value={flight2.number}
-                                        onChange={(e) => handleFlight2('number', e.target.value.toUpperCase())} />
+                                        onChange={(e) => handleFlight2('number', e.target.value.toUpperCase())}/>
                                 </Grid>
-                                <Grid md={4} item>
+                                <Grid md={4} item xs={12}>
                                     <Stack direction={'row'} spacing={2}>
                                         <DatePicker
                                             disablePast
@@ -222,9 +228,9 @@ export default function BookingMini() {
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }}/>,
                                               textField: (params) => <TextField {...params} fullWidth
-                                                                                  size={'medium'} />,
+                                                                                  size={'medium'}/>,
                                             }}
                                             slotProps={{
                                               textField: {
@@ -239,9 +245,9 @@ export default function BookingMini() {
                             </Grid>}
                         </Box>
                     </Grid>
-                    <Grid md={5} textAlign={'center'}>
 
-                        <Box pl={15}>
+                    <Grid md={5} xs={12} textAlign={'center'} sx={{ mt: { xs: 5, md: 0 } }}>
+                        <Box sx={{ pl: { xs: 0, md: 15 } }}>
                             <CsTypography color={'background.text'}>
                                 {translate('home.need_more_tips')}
                                 <Tooltip
@@ -291,10 +297,10 @@ export default function BookingMini() {
                                 size={'large'}
                                 disableElevation
                                 disableRipple>
-                               <CsTypography color={'background.text'}>search</CsTypography>
+                                <CsTypography color={'background.text'}>search</CsTypography>
 
                                 <Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                            alt={'long-arrow'}/>
+                                                                       alt={'long-arrow'}/>
                             </GButton>
                         </Box>
 

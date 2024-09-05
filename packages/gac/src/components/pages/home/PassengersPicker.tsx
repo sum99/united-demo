@@ -76,7 +76,7 @@ export default function PassengersPicker({
   }, [open]);
   return (
         <>
-            <BoxStyled {...props}>
+            <BoxStyled width={'100%'} {...props}>
                 <Box width={'100%'} ref={anchorRef}>
                     <GButton color={'secondary'} fullWidth variant={'outlined'} onClick={handleToggle}
                              endIcon={<KeyboardArrowDownIcon color={'primary'}/>}>

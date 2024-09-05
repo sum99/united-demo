@@ -67,7 +67,7 @@ export default function GuestRegister(props: any) {
             <FormProvider {...methods}>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <Grid container spacing={8}>
-                        <Grid md={12} item>
+                        <Grid md={12} xs={12} item>
                             <TextField
                                 {...register('firstName')}
                                 variant="standard"
@@ -82,7 +82,7 @@ export default function GuestRegister(props: any) {
                                   ? <CsTypography>{errors.firstName[0]}</CsTypography> : null}
                             />
                         </Grid>
-                        <Grid md={12} item>
+                        <Grid md={12} xs={12} item>
                             <TextField
                                 variant="standard"
                                 label={<CsTypography>{translate('Last Name')}</CsTypography>}
@@ -97,7 +97,7 @@ export default function GuestRegister(props: any) {
                                 {...register('lastName')}
                             />
                         </Grid>
-                        <Grid md={12} item>
+                        <Grid md={12} xs={12} item>
                             <TextField
                                 variant="standard"
                                 label={<CsTypography>{translate('Phone Number')}</CsTypography>}
@@ -110,7 +110,7 @@ export default function GuestRegister(props: any) {
                                 {...register('phone')}
                             />
                         </Grid>
-                        <Grid md={12} item>
+                        <Grid md={12} xs={12} item>
                             <TextField
                                 required
                                 type={'email'}

@@ -44,7 +44,7 @@ export default function Footer(props) {
         }}>
         </Box>
         <Grid container>
-            <Grid item md={7} position={'relative'} spacing={10}>
+            <Grid item md={7} xs={12} position={'relative'} spacing={10}>
                 <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={40}>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
@@ -113,7 +113,7 @@ export default function Footer(props) {
                     </Box>
                 </Stack>
             </Grid>
-            <Grid item md={5} textAlign={'center'} position={'relative'}>
+            <Grid item md={5} xs={12} textAlign={'center'} position={'relative'}>
                 <Box textAlign={'left'} width={350} display={'inline-block'}>
                     <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
                          sx={{ borderRadius: '0px 0px 150px 150px' }}>

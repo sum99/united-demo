@@ -2,7 +2,6 @@ import { styled } from '@/theme/proxy/style';
 import {
   AppBar, Box, Menu, MenuItem, Typography,
 } from '@mui/material';
-import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
@@ -13,7 +12,7 @@ import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
 import CsLink from '@/components/elements/CsLink/CsLink';
 
-const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
+const AppBarStyled = styled(AppBar)(() => ({
   boxShadow: 'none',
   padding: '30px 3% 0 3%',
 }));
@@ -37,38 +36,41 @@ export default function Header() {
   return <Box sx={{ flexGrow: 1 }}>
         <AppBarStyled position="relative" color={'transparent'}>
             <Toolbar sx={{ alignItems: 'flex-start' }}>
-                <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'}/></Link>
+                <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'} sx={{ width: { xs: '35px', md: '96px' } }}/></Link>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
-                <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
-                <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
-                <GButton variant="text" color={'white'} onClick={handleOpenServiceMenu}>header.services</GButton>
-                <Menu
-                    sx={{ mt: '45px' }}
-                    anchorEl={anchorElService}
-                    anchorOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                    keepMounted
-                    transformOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                    open={Boolean(anchorElService)}
-                    onClose={handleCloseServiceMenu}
-                >
-                    {services.map((service, index) => (
-                        <MenuItem
-                            component={CsLink}
-                            key={index}
-                            sx={{ display: 'block' }}
-                            target={service.url ? '_blank' : '_self'}
-                            href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                            {service.title}
-                        </MenuItem>
-                    ))}
-                </Menu>
-                <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
+                <Box sx={{ display: { xs: 'none', md: 'inherit' } }}>
+                    <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
+                    <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
+                    <GButton variant="text" color={'white'} onClick={handleOpenServiceMenu}>header.services</GButton>
+                    <Menu
+                        sx={{ mt: '45px' }}
+                        anchorEl={anchorElService}
+                        anchorOrigin={{
+                          vertical: 'top',
+                          horizontal: 'right',
+                        }}
+                        keepMounted
+                        transformOrigin={{
+                          vertical: 'top',
+                          horizontal: 'right',
+                        }}
+                        open={Boolean(anchorElService)}
+                        onClose={handleCloseServiceMenu}
+                    >
+                        {services.map((service, index) => (
+                            <MenuItem
+                                component={CsLink}
+                                key={index}
+                                sx={{ display: 'block' }}
+                                target={service.url ? '_blank' : '_self'}
+                                href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
+                                {service.title}
+                            </MenuItem>
+                        ))}
+                    </Menu>
+                    <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
+                </Box>
+
                 <CsLocalization/>
                 <AccountMenu/>
 

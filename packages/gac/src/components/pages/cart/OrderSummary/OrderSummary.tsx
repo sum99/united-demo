@@ -628,12 +628,12 @@ export default function OrderSummary({
                   }
 
                   return (<Grid container my={2}>
-                        <Grid md={6} item>
+                        <Grid md={6} xs={12} item>
                             <CsTypography>
                                 {journeys[index].flightDetails.departureAirport.iata} - {journeys[index].flightDetails.arrivalAirport.iata}
                             </CsTypography>
                         </Grid>
-                        <Grid md={6} item textAlign={'right'}>
+                        <Grid md={6} xs={12} item textAlign={'right'}>
                             <CsTypography
                                 color={'white.main'}>
                                 <NumericFormat
@@ -650,12 +650,12 @@ export default function OrderSummary({
                 })}
                 <Box mb={5}/>
                 <Grid container my={2}>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <CsTypography>
                             billing.ad_hour_charge
                         </CsTypography>
                     </Grid>
-                    <Grid md={6} item textAlign={'right'}>
+                    <Grid md={6} xs={12} item textAlign={'right'}>
                         <CsTypography
                             color={'white.main'}>
                             <NumericFormat
@@ -670,12 +670,12 @@ export default function OrderSummary({
                     </Grid>
                 </Grid>
                 <Grid container my={2}>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <CsTypography>
                             billing.surcharge
                         </CsTypography>
                     </Grid>
-                    <Grid md={6} item textAlign={'right'}>
+                    <Grid md={6} xs={12} item textAlign={'right'}>
                         <CsTypography
                             color={'white.main'}>
                             <NumericFormat
@@ -690,7 +690,7 @@ export default function OrderSummary({
                     </Grid>
                 </Grid>
                 {rate?.billing.totalDiscount ? <Grid container my={2}>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <CsTypography>
                             Total Discount
                         </CsTypography>
@@ -705,7 +705,7 @@ export default function OrderSummary({
                                       }}/>
                         </Tooltip>
                     </Grid>
-                    <Grid md={6} item textAlign={'right'}>
+                    <Grid md={6} xs={12} item textAlign={'right'}>
                         <CsTypography
                             color={'white.main'}>
                             <NumericFormat
@@ -722,10 +722,10 @@ export default function OrderSummary({
                 <Box mb={5}/>
 
                 <Grid container mt={2} mb={7}>
-                    <Grid md={6} item>
+                    <Grid md={6} xs={12} item>
                         <CsTypography weight={'bold'}>billing.total</CsTypography>
                     </Grid>
-                    <Grid md={6} item textAlign={'right'}>
+                    <Grid md={6} xs={12} item textAlign={'right'}>
                         <CsTypography weight={'bold'} color={'white.main'}>
                             <NumericFormat
                                 value={rate?.billing.grandTotal}
@@ -740,7 +740,7 @@ export default function OrderSummary({
                 </Grid>
 
                 <Grid container mt={2} mb={7} spacing={3}>
-                    <Grid md={8} item>
+                    <Grid md={8} xs={12} item>
                         <TextField
                             onChange={(e: any) => changePromo(e.target.value.toUpperCase())}
                             placeholder={translate('placeholders.promo')}
@@ -750,7 +750,7 @@ export default function OrderSummary({
                             value={promo}
                         />
                     </Grid>
-                    <Grid md={4} item>
+                    <Grid md={4} xs={12} item>
                         <GButton fullWidth>
                             <CsTypography
                                 weight={'semiBold'}
