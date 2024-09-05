@@ -58,7 +58,7 @@ jobs:
             tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
             pm2 delete web-all
-            pm2 start "npx lerna run start --parallel --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss" --name 'web-all'
+            pm2 start "npx lerna run start --parallel --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss" --name 'web-all' --max-memory-restart 4000M
   config:
     name: Check config status
     runs-on: ubuntu-latest
