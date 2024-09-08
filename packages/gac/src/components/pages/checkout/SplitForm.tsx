@@ -10,7 +10,7 @@ import {
 import request from 'gac/src/services/request';
 import { loadStripe } from '@stripe/stripe-js/pure';
 
-import { Box } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
@@ -56,10 +56,12 @@ const SplitForm = ({
   const [price, setPrice] = useState(0);
   const [description, setDescription] = useState('');
   const router = useRouter();
+  const [errors, setErrors] = useState(null);
 
   const handleSubmit = async (ev) => {
     ev.preventDefault();
     setLoading(true);
+    setErrors(null);
 
     try {
       setStatusText('Creating the Payment...');
@@ -91,8 +93,7 @@ const SplitForm = ({
       });
 
       if (confirmation.error) {
-        // eslint-disable-next-line no-console
-        console.error(confirmation.error);
+        throw new Error(confirmation.error.message);
       }
 
       if (confirmation?.paymentIntent?.status === 'succeeded') {
@@ -112,8 +113,7 @@ const SplitForm = ({
     } catch (err) {
       // eslint-disable-next-line no-console
       setStatusText('Pay Now');
-      console.log(err);
-      alert('Something went wrong, Please contact GAC!');
+      setErrors(err.message);
     } finally {
       setLoading(false);
       clearCart();
@@ -133,7 +133,6 @@ const SplitForm = ({
   return (
         <>
             <form onSubmit={handleSubmit}>
-
                 <Grid container spacing={10}>
                     <Grid md={12} xs={12} item>
                         <label>
@@ -177,6 +176,7 @@ const SplitForm = ({
                     )}
 
                 <Box/>
+                {errors ? <Alert color={'error'} sx={{ mb: 2 }}>{errors}</Alert> : null}
                 <GButton
                     fullWidth
                     color="primary"

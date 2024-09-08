@@ -38,7 +38,7 @@ export default function Checkout({ bookingId }) {
   }
 
   return <>
-        <Box p={4}>
+        <Box p={4} sx={{ maxWidth: 'sm' }}>
             {booking.company?.roles?.includes('customer') && booking.company?.paymentType
               ? <CsTypography component="div" align="center">
                     <GButton
