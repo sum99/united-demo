@@ -7,7 +7,7 @@ import 'swiper/css/autoplay';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
-import { CardContent, Stack } from '@mui/material';
+import { CardContent, Stack, useMediaQuery } from '@mui/material';
 import Card from '@mui/material/Card';
 import LongArrow from '@public/icons/long-arrow.svg';
 import Plane from '@public/sample/flight.png';
@@ -39,6 +39,7 @@ const flightVariants: Variants = {
 
 export default function Partners(props: BoxOwnProps) {
   const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return (
         <Box position="relative">
             <Box
@@ -64,7 +65,7 @@ export default function Partners(props: BoxOwnProps) {
                 }}
                 {...props}
             >
-                <Box sx={{ padding: '150px 20%', position: 'relative' }}>
+                <Box sx={{ padding: matchDownMd ? '40px' : '150px 20%', position: 'relative' }}>
                     <CsTypography size={'medium'} weight={'bold'} color={'white.main'}>
                         home.vision.cta
                     </CsTypography>
@@ -95,35 +96,38 @@ export default function Partners(props: BoxOwnProps) {
             <Stack
                 justifyContent="center"
                 alignItems="center"
-                direction={'row'} spacing={5} sx={{
-                  height: '100px',
-                  position: 'absolute',
+                direction={matchDownMd ? 'column' : 'row'}
+                spacing={5}
+                sx={{
+                  height: matchDownMd ? 'auto' : '100px',
+                  position: matchDownMd ? 'static' : 'absolute',
+                  marginTop: matchDownMd ? '20px' : '0',
                   px: '5%',
                   py: '0',
                   bottom: '-10%',
                   width: 'fill-available',
                 }}>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={Masters} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
                     </CardContent>
                 </Card>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={Visa} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
                     </CardContent>
                 </Card>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={GBlue} alt={'home image'} style={{ width: 'auto', height: '55px' }}/>
                     </CardContent>
                 </Card>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={DClub} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
                     </CardContent>
                 </Card>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={UAirline} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
                     </CardContent>

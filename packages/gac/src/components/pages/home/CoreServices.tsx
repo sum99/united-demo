@@ -45,9 +45,9 @@ export default function CoreServices() {
         <Grid container>
             <Grid container spacing={2}>
 
-                <Grid container>
-                    {coreServices.map((coreService) => <Grid md={3} sm={12} item>
-                        <ReviewCard variant={'outlined'} sx={{ mr: '30px' }}>
+                <Grid container spacing={5}>
+                    {coreServices.map((coreService) => <Grid md={3} sm={12} xs={12} item>
+                        <ReviewCard variant={'outlined'} sx={{ mr: matchDownMd ? 0 : '30px' }}>
                             <CardMedia
                                 sx={{ height: 'inherit' }}
                                 image={coreService.imageUrl}
