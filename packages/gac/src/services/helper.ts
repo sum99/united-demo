@@ -164,3 +164,18 @@ export function convertMinutes(minutes) {
   const mins = duration.minutes();
   return `${hours} hrs and ${mins} mins`;
 }
+
+export function isServiceAdded(journeys) {
+  // Loop through all journeys
+  for (const journey of journeys) {
+    // Check if the "stops" object has a "services" array with any entries
+    if (journey.stops && journey.stops.arrival && Array.isArray(journey.stops.arrival.services)) {
+      // If at least one service exists in the services array, return true
+      if (journey.stops.arrival.services.length > 0) {
+        return true;
+      }
+    }
+  }
+  // If no services are found, return false
+  return false;
+}

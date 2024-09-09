@@ -65,7 +65,7 @@ export default function OrderSummary({
   isValid,
 }: OrderSummaryProps) {
   const pathname = usePathname();
-  const [expanded, setExpanded] = React.useState<boolean>(false);
+  const [expanded, setExpanded] = React.useState<boolean>(true);
   const [currentCurrency, setCurrentCurrency] = useState<number>(1);
   const [loading, setLoading] = useState(false);
   const [promo, setPromo] = useState<any>('');
@@ -277,7 +277,7 @@ export default function OrderSummary({
                             <AccordionSummary>
                                 <Box>
                                     <Grid container>
-                                        <Grid md={3} textAlign={'left'}>
+                                        <Grid md={3} xs={12} textAlign={'left'}>
                                             <Box textAlign={'left'} display={'inline-block'}>
                                                 <CsTypography weight={'bold'} color={'white.main'}>
                                                     {journey.flightDetails.departureAirport.iata}
@@ -288,7 +288,7 @@ export default function OrderSummary({
                                                 </CsTypography>
                                             </Box>
                                         </Grid>
-                                        <Grid md={6} textAlign={'center'} position={'relative'}>
+                                        <Grid md={6} xs={12} textAlign={'center'} position={'relative'}>
                                             <PulsingBlob right={20} top={10} color={'white.main'}/>
                                             <Box
                                                 borderTop={'dashed 1px #ccc'}
@@ -327,7 +327,7 @@ export default function OrderSummary({
                                                 </CsTypography>
                                             </Box>
                                         </Grid>
-                                        <Grid md={3} textAlign={'right'}>
+                                        <Grid md={3} xs={12} textAlign={'right'}>
                                             <Box textAlign={'right'} display={'inline-block'}>
                                                 <CsTypography weight={'bold'} color={'white.main'}>
                                                     {journey.flightDetails.arrivalAirport.iata}
@@ -366,7 +366,7 @@ export default function OrderSummary({
                                             />
                                         </Box>
                                         <Grid container>
-                                            <Grid md={3} textAlign={'left'}>
+                                            <Grid md={3} xs={12} textAlign={'left'}>
                                                 <Box textAlign={'left'} display={'inline-block'}>
                                                     <CsTypography weight={'bold'} color={'white.main'}>
                                                         {journeys[index + 1].flightDetails.departureAirport.iata}
@@ -377,7 +377,7 @@ export default function OrderSummary({
                                                     </CsTypography>
                                                 </Box>
                                             </Grid>
-                                            <Grid md={6} textAlign={'center'} position={'relative'}>
+                                            <Grid md={6} xs={12} textAlign={'center'} position={'relative'}>
                                                 <PulsingBlob right={20} top={10} color={'white.main'}/>
                                                 <Box
                                                     borderTop={'dashed 1px #ccc'}
@@ -416,7 +416,7 @@ export default function OrderSummary({
                                                     </CsTypography>
                                                 </Box>
                                             </Grid>
-                                            <Grid md={3} textAlign={'right'}>
+                                            <Grid md={3} xs={12} textAlign={'right'}>
                                                 <Box textAlign={'right'} display={'inline-block'}>
                                                     <CsTypography weight={'bold'} color={'white.main'}>
                                                         {journeys[index + 1].flightDetails.arrivalAirport.iata}
@@ -441,10 +441,10 @@ export default function OrderSummary({
                                         </CsTypography>
                                         {(journey.stops.departure.services ?? []).map((service) => (
                                             <Grid container my={2}>
-                                                <Grid md={6} item>
+                                                <Grid md={6} xs={12} item>
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
-                                                <Grid md={6} item textAlign={'right'}>
+                                                <Grid md={6} xs={12} item textAlign={'right'}>
                                                     <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
@@ -457,10 +457,10 @@ export default function OrderSummary({
                                         </CsTypography>
                                         {(journeys[index + 1].stops.departure.services ?? []).map((service) => (
                                             <Grid container my={2}>
-                                                <Grid md={6} item>
+                                                <Grid md={6} xs={12} item>
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
-                                                <Grid md={6} item textAlign={'right'}>
+                                                <Grid md={6} xs={12} item textAlign={'right'}>
                                                     <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index + 1, 'departure', journeys[index + 1].stops.departure.terminalId, service.serviceId)}
                                                     </CsTypography>
@@ -473,10 +473,10 @@ export default function OrderSummary({
                                         </CsTypography>
                                         {(journeys[index + 1].stops.arrival.services ?? []).map((service) => (
                                             <Grid container my={2}>
-                                                <Grid md={6} item>
+                                                <Grid md={6} xs={12} item>
                                                     <CsTypography>{service.service?.serviceName}</CsTypography>
                                                 </Grid>
-                                                <Grid md={6} item textAlign={'right'}>
+                                                <Grid md={6} xs={12} item textAlign={'right'}>
                                                     <CsTypography color={'white'} weight={'semiBold'}>
                                                         {getServiceIndividualRate(index + 1, 'arrival', journeys[index + 1].stops.arrival.terminalId, service.serviceId)}
                                                     </CsTypography>
@@ -505,7 +505,7 @@ export default function OrderSummary({
                         <AccordionSummary>
                             <Box>
                                 <Grid container>
-                                    <Grid md={3} textAlign={'left'}>
+                                    <Grid md={3} xs={12} textAlign={'left'}>
                                         <Box textAlign={'left'} display={'inline-block'}>
                                             <CsTypography weight={'bold'} color={'white.main'}>
                                                 {journey.flightDetails.departureAirport.iata}
@@ -516,7 +516,7 @@ export default function OrderSummary({
                                             </CsTypography>
                                         </Box>
                                     </Grid>
-                                    <Grid md={6} textAlign={'center'} position={'relative'}>
+                                    <Grid md={6} xs={12} textAlign={'center'} position={'relative'}>
                                         <PulsingBlob right={20} top={10} color={'white.main'}/>
                                         <Box
                                             borderTop={'dashed 1px #ccc'}
@@ -555,7 +555,7 @@ export default function OrderSummary({
                                             </CsTypography>
                                         </Box>
                                     </Grid>
-                                    <Grid md={3} textAlign={'right'}>
+                                    <Grid md={3} xs={12} textAlign={'right'}>
                                         <Box textAlign={'right'} display={'inline-block'}>
                                             <CsTypography weight={'bold'} color={'white.main'}>
                                                 {journey.flightDetails.arrivalAirport.iata}
@@ -577,10 +577,10 @@ export default function OrderSummary({
                                         Services at {journey.flightDetails.departureAirport.city}(Departure)
                                     </CsTypography>
                                     {(journey.stops.departure.services ?? []).map((service) => (<Grid container my={2}>
-                                        <Grid md={6} item>
+                                        <Grid md={6} xs={12} item>
                                             <CsTypography>{service.service?.serviceName}</CsTypography>
                                         </Grid>
-                                        <Grid md={6} item textAlign={'right'}>
+                                        <Grid md={6} xs={12} item textAlign={'right'}>
                                             <CsTypography color={'white'} weight={'semiBold'}>
                                                 {getServiceIndividualRate(index, 'departure', journey.stops.departure.terminalId, service.serviceId)}
                                             </CsTypography>
@@ -592,10 +592,10 @@ export default function OrderSummary({
                                         Services at {journey.flightDetails.arrivalAirport.city} (Arrival)
                                     </CsTypography>
                                     {(journey.stops.arrival.services ?? []).map((service) => (<Grid container my={2}>
-                                        <Grid md={6} item>
+                                        <Grid md={6} xs={12} item>
                                             <CsTypography>{service.service?.serviceName}</CsTypography>
                                         </Grid>
-                                        <Grid md={6} item textAlign={'right'}>
+                                        <Grid md={6} xs={12} item textAlign={'right'}>
                                             <CsTypography color={'white'} weight={'semiBold'}>
                                                 {getServiceIndividualRate(index, 'arrival', journey.stops.arrival.terminalId, service.serviceId)}
                                             </CsTypography>

@@ -155,20 +155,15 @@ export default function TicketComponent({
                     {journey.bagMedium} {translate('bags')}
                 </CsTypography>
             </Box>
-            <Grid container spacing={2}>
-                <Grid md={6} item>
+            <Grid container mb={2} mt={2}>
+                <Grid md={6} item xs={12}>
                     <CsTypography weight={'bold'} variable={{ flight: journey.flightDetails.departureAirport.city }}>
                         headings.journey_ticket
                     </CsTypography>
-                </Grid>
-                <Grid md={6} item>
-                    <CsTypography weight={'bold'} variable={{ flight: journey.flightDetails.arrivalAirport.city }}>
-                        headings.journey_ticket
-                    </CsTypography>
-                </Grid>
-            </Grid>
-            <Grid container mb={2} mt={2}>
-                <Grid md={6} item>
+                    {!journey.stops.departure.services.length
+                        && <Box my={2}>
+                            <CsTypography fontStyle={'italic'}>[NO SERVICE]</CsTypography>
+                    </Box> }
                     {(journey.stops.departure.services ?? []).map((service) => (
                         <Box my={2} key={service}>
                             <CsTypography>
@@ -182,7 +177,10 @@ export default function TicketComponent({
                         </Box>
                     ))}
                 </Grid>
-                <Grid md={6} item>
+                <Grid md={6} xs={12} item>
+                    <CsTypography weight={'bold'} variable={{ flight: journey.flightDetails.arrivalAirport.city }}>
+                        headings.journey_ticket
+                    </CsTypography>
                     {(journey.stops.arrival.services ?? []).map((service) => (
                         <Box my={2} key={service}>
                             <CsTypography>

@@ -37,7 +37,7 @@ import moment from 'moment';
 import getFlightStats, { isConnection } from 'gac/src/services/booking/booking';
 import { Controller, useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
-import { convertMinutes, shouldDisableDate } from 'gac/src/services/helper';
+import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/services/helper';
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 
@@ -74,7 +74,9 @@ function BookingForm({ handleSubmit }: any, ref) {
     control,
     watch,
     setValue,
+    getValues,
   } = useFormContext();
+  const journeys = watch('journeys');
   const adult = watch('journeys.0.adult', searchParams.get('adult') ?? 1);
   const child = watch('journeys.0.child', searchParams.get('child'));
   const infant = watch('journeys.0.infant', searchParams.get('infant'));
@@ -744,7 +746,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                           handleSubmit();
                         }}
                         loading={loading}
-                        disabled={!isConnectionFlight && stopType === 'connection'}>buttons.add_service_cart</GButton>
+                        disabled={(!isConnectionFlight && stopType === 'connection') || (journeys?.length && !isServiceAdded(journeys))}>buttons.add_service_cart</GButton>
                 </Box>
 
             </CardContent>
