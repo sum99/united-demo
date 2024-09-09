@@ -79,7 +79,7 @@ export default function Home() {
   return <div style={{ width: '100%', height: '100%' }}>
         <Box
             sx={{
-              height: { xs: '10vh', md: '100vh' },
+              height: { xs: '12vh', md: '100vh' },
               overflow: 'hidden',
               backgroundBlendMode: 'overlay',
               backgroundSize: 'cover',
