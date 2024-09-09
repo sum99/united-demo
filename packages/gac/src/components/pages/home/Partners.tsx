@@ -129,7 +129,8 @@ export default function Partners(props: BoxOwnProps) {
                     </CardContent>
                 </Card>
             </Stack>
-            <motion.div
+            <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                <motion.div
                 initial="offscreen"
                 whileInView="onscreen"
                 style={{
@@ -142,6 +143,7 @@ export default function Partners(props: BoxOwnProps) {
             >
                 <Image src={Plane} alt={''} height={250} style={{ transform: 'scale(-1, 1)' }}/>
             </motion.div>
+            </Box>
         </Box>
   );
 }

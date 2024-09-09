@@ -74,7 +74,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
       backgroundColor: `${theme.palette.secondary.main}F7`,
     },
   }} {...props}>
-        <Box sx={{ padding: '6% 10% 0 10%', position: 'relative' }}>
+        <Box sx={{ padding: '6% 10% 0 10%', position: 'relative', mb: 10 }}>
             <Grid container>
                 <Grid item md={6}>
                     <Box my={40}>

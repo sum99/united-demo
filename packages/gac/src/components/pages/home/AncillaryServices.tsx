@@ -9,7 +9,9 @@ import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/autoplay';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import { CardContent, CardMedia, Stack } from '@mui/material';
+import {
+  CardContent, CardMedia, Stack, useMediaQuery,
+} from '@mui/material';
 import Image from 'next/image';
 import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
@@ -17,6 +19,7 @@ import { ancillaryServices } from 'gac/src/lib/services';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -37,6 +40,8 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 }));
 
 export default function AncillaryServices(props: BoxOwnProps) {
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   const swiperRef = useRef(null);
 
   return (
@@ -90,7 +95,7 @@ export default function AncillaryServices(props: BoxOwnProps) {
                     onBeforeInit={(swiper) => swiperRef.current = swiper}
                     modules={[Autoplay, Pagination, Navigation]}
                     pagination={{ clickable: true }}
-                    slidesPerView={4}
+                    slidesPerView={matchDownMd ? 1 : 4}
                     spaceBetween={30}
                     autoplay={{
                       delay: 2000,
