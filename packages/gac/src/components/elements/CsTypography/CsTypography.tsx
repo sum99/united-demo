@@ -79,7 +79,7 @@ const getFontWeight = (currentWeight: string | undefined | number) => {
       return {};
   }
 };
-const getFontSize = (currentSize: string | undefined | number, matchDownMd:boolean) => {
+const getFontSize = (currentSize: string | undefined | number, matchDownMd:boolean, matchDownLg:boolean) => {
   switch (currentSize) {
     case 'tinyText':
       return { fontSize: '0.875rem' }; // 14px
@@ -102,7 +102,7 @@ const getFontSize = (currentSize: string | undefined | number, matchDownMd:boole
     case 'extraLarge':
       return { fontSize: '3.4375rem' }; // 55px
     case 'giant':
-      return { fontSize: '4.375rem' }; // 70px
+      return { fontSize: matchDownLg ? '3.5rem' : '4.375rem' }; // 70px
     case 'massive':
       return { fontSize: '4.4375rem' }; // 71px
     case 'huge':
@@ -126,6 +126,7 @@ const CsTypography = ({
   const [loading, setLoading] = useState(true);
   const theme = useTheme();
   const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
+  const matchDownLg = useMediaQuery(theme.breakpoints.down('lg'));
 
   const {
     t,
@@ -135,7 +136,7 @@ const CsTypography = ({
   const updatedProps = {
     ...otherProps,
     ...getFontWeight(weight),
-    ...getFontSize(size, matchDownMd),
+    ...getFontSize(size, matchDownMd, matchDownLg),
   };
 
   useEffect(() => {

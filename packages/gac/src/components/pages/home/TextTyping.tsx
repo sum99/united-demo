@@ -5,6 +5,7 @@ import { animated, useTransition } from '@react-spring/web';
 import { Box } from '@mui/material';
 import { translate } from '@/lib/i18n';
 import { useTheme } from '@mui/material/styles';
+import CsTypography from '@/components/elements/CsTypography/CsTypography';
 
 export default function TextTyping() {
   const ref = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -43,7 +44,7 @@ export default function TextTyping() {
         <Box sx={{ cursor: 'pointer' }}>
             {transitions(({ innerHeight, ...rest }, item) => (
                 <animated.div style={rest} onClick={reset}>
-                    <animated.div style={{ height: innerHeight }}>{item}</animated.div>
+                  <animated.div style={{ height: innerHeight }}><CsTypography size={'giant'} weight={'extraBold'}>{item}</CsTypography></animated.div>
                 </animated.div>
             ))}
         </Box>
