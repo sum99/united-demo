@@ -282,7 +282,7 @@ export default function ServiceList({
                                     </CsTypography>
                                     <Box/>
                                     <CsTypography size={'extraSmall'} weight={'bold'}
-                                                  color={'white.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
+                                                  color={'white.main'}>{rates?.[item.service.id]?.price ? `${rates?.[item.service.id]?.price} ${rates?.[item.service.id]?.currency.code}` : ''}</CsTypography>
                                 </Box>
 
                             </Box>
