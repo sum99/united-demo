@@ -29,7 +29,7 @@ import bookingSchema from 'gac/src/services/booking/schema';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import HelpIcon from '@mui/icons-material/Help';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 interface OrderSummaryProps {
     journeys: JourneyType[];
