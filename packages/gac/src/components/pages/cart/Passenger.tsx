@@ -17,7 +17,7 @@ export default function Passenger({
   const [lastName, setLastName] = useState('');
   const [pnr, setPnr] = useState('');
   const [classType, setClassType] = useState('Business Class');
-  const [nameSign, setNameSign] = useState('');
+  const [signage, setSignage] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [phoneCountryCode, setPhoneCountryCode] = useState(null);
   const [passengers, setPassengers] = useState([]);
@@ -38,7 +38,7 @@ export default function Passenger({
     setLastName(passenger.surname ?? passenger.lastName);
     setPhoneNumber(passenger?.contacts?.find((item) => item.type === 'phone')?.value ?? '');
 
-    setNameSign(passenger.signage ?? '');
+    setSignage(passenger.signage ?? '');
     setPnr(passenger.pnr ?? '');
   };
   const get = useCallback(() => {
@@ -67,7 +67,7 @@ export default function Passenger({
       lastName,
       pnr,
       classType,
-      nameSign,
+      signage,
       phoneNumber,
       phoneCountryCode: phoneCountryCode?.dial_code,
       type,
@@ -75,14 +75,14 @@ export default function Passenger({
     return () => {
       debouncedOnChange.clear();
     };
-  }, [classType, firstName, lastName, nameSign, phoneNumber, phoneCountryCode, pnr]);
+  }, [classType, firstName, lastName, signage, phoneNumber, phoneCountryCode, pnr]);
 
   useEffect(() => {
     setFirstName(value?.firstName);
     setLastName(value?.lastName);
     setPnr(value?.pnr);
     setClassType(value?.classType ?? 'Business Class');
-    setNameSign(value?.nameSign);
+    setSignage(value?.signage);
     setPhoneNumber(value?.phoneNumber);
     // setPhoneCountryCode(value?.phoneCountryCode);
   }, [value]);
@@ -189,12 +189,12 @@ export default function Passenger({
                         color={'secondary'}
                         fullWidth
                         size={'medium'}
-                        value={nameSign}
+                        value={signage}
                         onChange={(e) => {
-                          setNameSign(e.target.value);
+                          setSignage(e.target.value);
                         }}
-                        error={!!errors?.nameSign}
-                        title={errors?.nameSign?.message}
+                        error={!!errors?.signage}
+                        title={errors?.signage?.message}
                     />
                 </Grid>
                 {type === 'adult'

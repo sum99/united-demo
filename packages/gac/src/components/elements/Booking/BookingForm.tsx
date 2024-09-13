@@ -40,6 +40,7 @@ import { JourneyType } from '@/types/booking';
 import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/services/helper';
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import SelectFlight from 'gac/src/components/elements/SelectFlight';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
@@ -69,6 +70,8 @@ function BookingForm({ handleSubmit }: any, ref) {
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const bookingRef = searchParams.get('ref');
+  const flightRef = useRef();
+
   const {
     register,
     control,
@@ -112,6 +115,26 @@ function BookingForm({ handleSubmit }: any, ref) {
   const handleStopType = (_e, currentStopType) => {
     setStopType(currentStopType);
   };
+
+  const setFlight = (data: any) => {
+    setFirstFlightDetails(data);
+    const duration = convertMinutes(data.elapsedTime);
+    setFirstFlightDuration(duration);
+
+    const selectedDepartureTerminal = data.departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
+      .pop() === data.departureTerminal);
+    const selectedArrivalTerminal = data.arrivalAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
+      .pop() === data.arrivalTerminal);
+
+    setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? data.departureAirport?.terminals[0].id);
+    setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? data.arrivalAirport?.terminals[0].id);
+    setValue('journeys.0.flightDetails', data);
+    setValue('journeys.0.flightDuration', duration);
+  };
+
+  const handleOnFlightSelect = (data: any) => {
+    setFlight(data);
+  };
   const addService = (type, selectedServices, index) => {
     setValue(`journeys.${index}.stops.${type}.services`, selectedServices);
   };
@@ -140,19 +163,11 @@ function BookingForm({ handleSubmit }: any, ref) {
       getFlightStats(flightNumber1, moment(flight1DepartureDate)
         .format('YYYY-MM-DD'))
         .then((res) => {
-          setFirstFlightDetails(res.flights[0]);
-          const duration = convertMinutes(res.flights[0].elapsedTime);
-          setFirstFlightDuration(duration);
-
-          const selectedDepartureTerminal = res.flights[0].departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
-            .pop() === res.flights[0].departureTerminal);
-          const selectedArrivalTerminal = res.flights[0].arrivalAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
-            .pop() === res.flights[0].arrivalTerminal);
-
-          setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? res.flights[0].departureAirport?.terminals[0].id);
-          setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? res.flights[0].arrivalAirport?.terminals[0].id);
-          setValue('journeys.0.flightDetails', res.flights[0]);
-          setValue('journeys.0.flightDuration', duration);
+          if (res.flights.length > 1) {
+            flightRef.current?.open(res.flights);
+          } else {
+            setFlight(res.flights[0]);
+          }
         })
         .catch((e) => {
           if (e.status === 401) {
@@ -293,6 +308,7 @@ function BookingForm({ handleSubmit }: any, ref) {
     width: '100%',
     height: '100%',
   }}>
+        <SelectFlight ref={flightRef} onClose={handleOnFlightSelect}/>
         <Box sx={{
           height: '50vh',
           backgroundBlendMode: 'overlay',
