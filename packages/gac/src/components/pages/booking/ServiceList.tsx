@@ -157,7 +157,7 @@ export default function ServiceList({
   }, [terminal]);
 
   useEffect(() => {
-    if (services.length) {
+    if (services.length && terminal) {
       getRate(terminal, fixFields(services))
         .then((a) => {
           setRates(a);

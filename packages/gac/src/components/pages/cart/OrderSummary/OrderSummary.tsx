@@ -29,6 +29,7 @@ import bookingSchema from 'gac/src/services/booking/schema';
 import request from 'gac/src/services/request';
 import { translate } from '@/lib/i18n';
 import HelpIcon from '@mui/icons-material/Help';
+import { useBooker } from '@/providers/auth/BookerProvider';
 
 interface OrderSummaryProps {
     journeys: JourneyType[];
@@ -79,6 +80,8 @@ export default function OrderSummary({
   const [serviceRates, setServiceRates] = React.useState<any>([]);
   const bookingInstructionRef = useRef(null);
   const router = useRouter();
+  const { booker, loading: bookerLoading } = useBooker();
+
   const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
   };
@@ -118,12 +121,12 @@ export default function OrderSummary({
   };
 
   useEffect(() => {
-    if (journeysNew.length) {
+    if (journeysNew.length && !bookerLoading) {
       setLoading(true);
       getRate({
         currencyId: currentCurrency,
-        companyId: 99,
-        bookerId: 1,
+        companyId: booker?.company?.id ?? 99,
+        bookerId: booker?.id ?? 1,
         promoCode: currentPromo,
         journeys: journeysNew,
       })
@@ -751,11 +754,10 @@ export default function OrderSummary({
                         />
                     </Grid>
                     <Grid md={4} xs={12} item>
-                        <GButton fullWidth>
+                        <GButton fullWidth onClick={handlePromo}>
                             <CsTypography
                                 weight={'semiBold'}
                                 color={'white.main'}
-                                onClick={handlePromo}
                             >
                                 buttons.apply
                             </CsTypography>
