@@ -640,7 +640,7 @@ export default function OrderSummary({
                             <CsTypography
                                 color={'white.main'}>
                                 <NumericFormat
-                                    value={item.departure.value + item.arrival.value}
+                                    value={+item.departure.value + +item.arrival.value}
                                     displayType="text"
                                     thousandSeparator
                                     decimalScale={2}
