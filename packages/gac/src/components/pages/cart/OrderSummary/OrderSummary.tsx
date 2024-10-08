@@ -191,7 +191,7 @@ export default function OrderSummary({
   };
 
   const handelCurrencyChange = (a) => {
-    setCurrentCurrency(a.id);
+    setCurrentCurrency(a?.id);
   };
   const handleCheckout = () => {
     if (pathname === '/booking-details') {
