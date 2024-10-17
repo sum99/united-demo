@@ -11,6 +11,7 @@ import { CardContent, Stack } from '@mui/material';
 import Card from '@mui/material/Card';
 import LongArrow from '@public/icons/long-arrow.svg';
 import Plane from '@public/sample/flight.png';
+import Masters from '@public/partners/masters.png';
 import Visa from '@public/partners/visa.png';
 import GBlue from '@public/partners/g-blue.png';
 import DClub from '@public/partners/d-club.png';
@@ -99,6 +100,11 @@ export default function Partners(props: BoxOwnProps) {
                   bottom: '-10%',
                   width: 'fill-available',
                 }}>
+                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
+                    <CardContent sx={{ height: '60px', textAlign: 'center' }}>
+                        <Image src={Masters} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
+                    </CardContent>
+                </Card>
                 <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={Visa} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
