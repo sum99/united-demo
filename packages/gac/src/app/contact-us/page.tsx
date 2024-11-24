@@ -11,7 +11,7 @@ import {
 import Header from '@/components/elements/AppBar/CsAppBar';
 import { translate } from '@/lib/i18n';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { useTheme } from '@mui/material/styles';
 
 export default function Booking() {

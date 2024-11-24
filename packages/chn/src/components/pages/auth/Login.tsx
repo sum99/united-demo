@@ -8,7 +8,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 
 export default function Login() {
   const [errors, setErrors] = useState(null);
