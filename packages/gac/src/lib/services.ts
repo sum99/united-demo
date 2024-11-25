@@ -161,7 +161,7 @@ export async function getRate(terminalId: number, servicesList: BookingServiceTy
   if (!currencyId) {
     // eslint-disable-next-line no-param-reassign
     currencyId = await getUserCountry()
-      .then((a) => getCountryCurrency(a.country)?.index ?? 1);
+      .then((a) => getCountryCurrency(a?.country)?.index ?? 1);
   }
 
   const data = {

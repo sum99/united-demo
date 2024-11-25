@@ -126,8 +126,8 @@ function BookingForm({ handleSubmit }: any, ref) {
     const selectedArrivalTerminal = data.arrivalAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
       .pop() === data.arrivalTerminal);
 
-    setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? data.departureAirport?.terminals[0].id);
-    setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? data.arrivalAirport?.terminals[0].id);
+    setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? data.departureAirport?.terminals[0]?.id);
+    setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? data.arrivalAirport?.terminals[0]?.id);
     setValue('journeys.0.flightDetails', data);
     setValue('journeys.0.flightDuration', duration);
   };

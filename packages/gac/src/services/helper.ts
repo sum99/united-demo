@@ -147,7 +147,7 @@ export function getCountryCurrency(code: string) {
     { id: 'ZWL', country: 'ZW', index: 119 },
   ];
 
-  return currencies.find((currency) => currency.country === code);
+  return currencies.find((currency) => currency.country === code) ?? currencies[0];
 }
 
 export const shouldDisableDate = (date) => {
