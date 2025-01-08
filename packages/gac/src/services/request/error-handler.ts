@@ -16,7 +16,7 @@ const ErrorHandler = (error: any) => {
         }
         break;
       case 401:
-        if (localStorage) {
+        if (typeof window !== 'undefined' && window.localStorage) {
           localStorage.removeItem('token');
         }
         data.message = data.message ?? 'User not logged in!';

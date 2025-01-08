@@ -23,7 +23,7 @@ const nextConfig = {
       },
       {
         source: '/api/app/:slug*',
-        destination: `${process.env.BACKEND_URL}/api/v1/:slug*`,
+        destination: `${process.env.BACKEND_URL}/api/:slug*`,
       },
     ];
   },

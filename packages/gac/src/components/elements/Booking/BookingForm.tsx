@@ -83,7 +83,7 @@ function BookingForm({ handleSubmit }: any, ref) {
   const adult = watch('journeys.0.adult', searchParams.get('adult') ?? 1);
   const child = watch('journeys.0.child', searchParams.get('child'));
   const infant = watch('journeys.0.infant', searchParams.get('infant'));
-  const bagMedium = watch('journeys.0.bagMedium', searchParams.get('bagMedium'));
+  const bagMedium = watch('journeys.0.bagMedium', searchParams.get('bagMedium') ?? 1);
 
   const firstArrivalTerminal = watch('journeys.0.stops.arrival.terminalId');
   const firstDepartureTerminal = watch('journeys.0.stops.departure.terminalId');
@@ -220,7 +220,7 @@ function BookingForm({ handleSubmit }: any, ref) {
       setValue('journeys.0.adult', +(searchParams.get('adult') ?? 1));
       setValue('journeys.0.child', +(searchParams.get('child') ?? 0));
       setValue('journeys.0.infant', +(searchParams.get('infant') ?? 0));
-      setValue('journeys.0.bagMedium', +(searchParams.get('bags') ?? 0));
+      setValue('journeys.0.bagMedium', +(searchParams.get('bags') ?? 1));
       setValue('journeys.0.stops.arrival.terminalId', firstArrivalTerminal);
       setValue('journeys.0.stops.departure.terminalId', firstDepartureTerminal);
       setValue('journeys.0.stops.departure.date', moment(searchParams.get('flight1[date]')));
@@ -231,7 +231,7 @@ function BookingForm({ handleSubmit }: any, ref) {
         setValue('journeys.1.adult', +(searchParams.get('adult') ?? 1));
         setValue('journeys.1.child', +(searchParams.get('child') ?? 0));
         setValue('journeys.1.infant', +(searchParams.get('infant') ?? 0));
-        setValue('journeys.1.bagMedium', +(searchParams.get('bags') ?? 0));
+        setValue('journeys.1.bagMedium', +(searchParams.get('bags') ?? 1));
         setValue('journeys.1.stops.departure.date', moment(searchParams.get('flight2[date]')));
         setValue('journeys.1.stops.departure.meetingDate', moment(searchParams.get('flight2[date]')));
         setValue('journeys.1.stops.departure.terminalId', secondDepartureTerminal);
