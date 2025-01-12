@@ -11,7 +11,6 @@ import request from 'gac/src/services/request';
 import { loadStripe } from '@stripe/stripe-js/pure';
 
 import { Alert, Box } from '@mui/material';
-import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { useRouter } from 'next/navigation';
@@ -44,7 +43,7 @@ const SplitForm = ({
   stripe,
   onSuccess,
   paymentCurrency,
-  id,
+  id, booking,
 }: any) => {
   const elements = useElements();
   const options = useOptions();
@@ -53,7 +52,7 @@ const SplitForm = ({
   const [statusText, setStatusText] = useState('Pay Now');
   const [brand, setBrand] = useState('');
   const [currency, setCurrency] = useState('usd');
-  const [price, setPrice] = useState(0);
+  const [payableAmount, setPayableAmount] = useState<number>(0);
   const [description, setDescription] = useState('');
   const router = useRouter();
   const [errors, setErrors] = useState(null);
@@ -82,7 +81,7 @@ const SplitForm = ({
         data: {
           currency,
           description,
-          amount: price,
+          amount: payableAmount,
         },
         requestType: 'json',
       }).then((res) => res.data.data.data);
@@ -125,10 +124,15 @@ const SplitForm = ({
   };
 
   useEffect(() => {
+    console.log(booking);
     if (paymentCurrency) {
       setCurrency(paymentCurrency);
     }
   }, [paymentCurrency]);
+
+  useEffect(() => {
+    setPayableAmount(+booking.billing.grandTotal - +booking.billing.totalPaid);
+  }, [booking.billing.grandTotal, booking.billing.totalPaid]);
 
   return (
         <>
@@ -153,6 +157,17 @@ const SplitForm = ({
                             <CsTypography style={{ marginBottom: '10px' }} color={'white.main'}
                                           component={'div'}>CVC</CsTypography>
                             <CardCvcElement options={options}/>
+                        </label>
+                    </Grid>
+                    <Grid md={6} item>
+                        <label>
+                            <CsTypography style={{ marginBottom: '10px' }} color={'white.main'} component={'div'}>Amount</CsTypography>
+                        </label>
+                    </Grid>
+                    <Grid md={6} item>
+                        <label>
+                            <CsTypography style={{ marginBottom: '10px' }} color={'white.main'}
+                                          component={'div'}>{payableAmount}</CsTypography>
                         </label>
                     </Grid>
                     <Grid md={12} item>
@@ -194,13 +209,14 @@ const SplitForm = ({
 const InjectedCheckoutForm = ({
   onSuccess,
   bookingId,
+  booking,
 }: any) => (
     <ElementsConsumer>
         {({
           elements,
           stripe,
         }: any) => (
-            <SplitForm elements={elements} stripe={stripe} onSuccess={onSuccess} id={bookingId}/>
+            <SplitForm elements={elements} stripe={stripe} onSuccess={onSuccess} id={bookingId} booking={booking}/>
         )}
     </ElementsConsumer>
 );
@@ -209,9 +225,10 @@ const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY as st
 const Element = ({
   onSuccess,
   bookingId,
+  booking,
 }: any) => (
     <Elements stripe={stripePromise}>
-        <InjectedCheckoutForm onSuccess={onSuccess} bookingId={bookingId}/>
+        <InjectedCheckoutForm onSuccess={onSuccess} bookingId={bookingId} booking={booking}/>
     </Elements>
 );
 
