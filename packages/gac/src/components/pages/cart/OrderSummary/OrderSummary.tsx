@@ -175,7 +175,7 @@ export default function OrderSummary({
       setRate(null);
       setServiceRates([]);
     }
-  }, [journeysNew, currentCurrency, currentPromo]);
+  }, [journeysNew, currentCurrency, currentPromo, bookerLoading]);
 
   useEffect(() => {
     setJourneysNew(journeys);
