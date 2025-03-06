@@ -16,7 +16,6 @@ jobs:
       - name: Build the app
         env:
           DEV_ENV_GAC: ${{ vars.DEV_ENV_GAC }}
-          DEV_ENV_MCS: ${{ vars.DEV_ENV_MCS }}
           DEV_ENV_USS: ${{ vars.DEV_ENV_USS }}
           DEV_ENV_HYS: ${{ vars.DEV_ENV_HYS }}
           DEV_ENV_FCC: ${{ vars.DEV_ENV_FCC }}
@@ -24,7 +23,6 @@ jobs:
           DEV_ENV_CHN: ${{ vars.DEV_ENV_CHN }}
         run: |
           echo $DEV_ENV_GAC >> "packages/gac/.env.local"
-          echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
           echo $DEV_ENV_USS >> "packages/uss/.env.local"
           echo $DEV_ENV_FCC >> "packages/fcc/.env.local"
           echo $DEV_ENV_IAC >> "packages/iac/.env.local"
@@ -32,7 +30,7 @@ jobs:
           echo $DEV_ENV_CHN >> "packages/chn/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss  --scope=chn
+          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac  --scope=uss  --scope=chn
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
@@ -59,12 +57,11 @@ jobs:
             mkdir -p "${BASE_PATH}"/release
             tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
-            pm2 delete web-fcc web-gac web-hys web-iac web-mcs web-uss
+            pm2 delete web-fcc web-gac web-hys web-iac web-chn web-uss
             pm2 start "npx lerna run start --scope=fcc" --name 'web-fcc' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=gac" --name 'web-gac' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=hys" --name 'web-hys' --max-memory-restart 4000M
-            pm2 start "npx lerna run start --scope=iac" --name 'web-iac' --max-memory-restart 4000M
-            pm2 start "npx lerna run start --scope=mcs" --name 'web-mcs' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=iac" --name 'web-iac' --max-memory-restart 4000M 
             pm2 start "npx lerna run start --scope=uss" --name 'web-uss' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=chn" --name 'web-chn' --max-memory-restart 4000M
   config:
