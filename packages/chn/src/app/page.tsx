@@ -128,44 +128,6 @@ export default function Home() {
                             </Box>
                         </Grid>
                         <Grid item md={5} textAlign={'end'}>
-                            <motion.div
-                                initial="offscreen"
-                                whileInView="onscreen"
-                                variants={socialVariants}
-                                viewport={{ once: true }}
-                            >
-                                <Stack spacing={20} display={'inline-block'} mt={'10%'} width={70}>
-                                    <Box>
-                                        <Box sx={{ transform: 'rotate(90deg)' }} display={'inline-block'}
-                                             width={'100px'}>
-                                            <GButton variant={'text'} color={'white'} target={'_blank'}
-                                                     href="https://www.facebook.com/GlobalAirportConcierge">Facebook</GButton>
-                                        </Box>
-                                    </Box>
-                                    <Box>
-                                        <Box sx={{ transform: 'rotate(90deg)' }} display={'inline-block'}
-                                             width={'100px'}>
-                                            <GButton variant={'text'} color={'white'}
-                                                     href={'https://www.instagram.com/globalairportconcierge'}
-                                                     target={'_blank'}>Instagram</GButton>
-                                        </Box>
-                                    </Box>
-                                    <Box>
-                                        <Box sx={{ transform: 'rotate(90deg)' }} display={'inline-block'}
-                                             width={'100px'}>
-                                            <GButton variant={'text'} color={'white'} target={'_blank'}
-                                                     href={'https://www.linkedin.com/company/global-airport-concierge'}>LinkedIn</GButton>
-                                        </Box>
-                                    </Box>
-                                    <Box>
-                                        <Box sx={{ transform: 'rotate(90deg)' }} display={'inline-block'}
-                                             width={'100px'}>
-                                            <GButton variant={'text'} color={'white'} target={'_blank'}
-                                                     href={'https://twitter.com/vippassenger/'}>Twitter</GButton>
-                                        </Box>
-                                    </Box>
-                                </Stack>
-                            </motion.div>
                         </Grid>
                     </Grid>
                 </PaddedBox>

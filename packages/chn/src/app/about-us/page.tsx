@@ -46,32 +46,20 @@ export default function Booking() {
         }}>
             <Grid container spacing={10}>
                 <Grid item md={6} textAlign={'left'}>
-                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        We Are Worldwide
+                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'} translate={false}>
+                        欢迎访问全球机场礼宾部，我们在全球范围内为您提供无缝衔接的机场体验，是您值得信赖的合作伙伴。
+                    </CsTypography>
+                    <Box mb={3}/>
+                    <CsTypography size={'extraSmall'} color={'black.dark'} translate={false}>
+                        我们与中国行业领先的航空产品、包机、旅游和签证服务供应商真旅集团合作，共同为中国旅客重新定义机场旅客服务。
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge has been offering airport passenger services for over ten years, with
-                        an
-                        experienced team of aviation and travel professionals dedicated to making travel seamless and
-                        stress-free.
-                        During this time, we have transformed airport experiences across the globe, with offices in the
-                        US and
-                        Europe, and a network of over 1000 airports worldwide.
+                        我们携手共进，打造中国领先的优质机场服务供应商，并为全球1000多家机场提供服务。
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We work closely with travel agencies, airlines, corporations, card issuers & banks,
-                        entertainment & events
-                        companies, and individual travellers to provide specialised travel services from long-standing
-                        partnerships
-                        to numerous publications.
-                    </CsTypography>
-                    <Box mb={3}/>
-                    <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge is a leader in airport passenger services with a proven track record of
-                        innovation,
-                        customer satisfaction and service excellence.
+                        在全球机场礼宾部，您可以收获全方位服务，包括接待和协助，行李搬运，休息室安排，VIP服务以及30多种其他的旅行解决方案。
                     </CsTypography>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
@@ -85,28 +73,18 @@ export default function Booking() {
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
                     <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        High Level Of Service
+                        随着以中文为核心的客运服务的推出，我们致力于提升中国旅客出国旅行的体验。
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We are a fully licensed, security cleared official provider of airport services, who actively
-                        work with
-                        local teams and aviation representatives to better the on-ground experience of air travel. Our
-                        in-house
-                        development team provides custom technology solutions to travel partners worldwide and works
-                        hand in hand
-                        with airports, consulting them on how to best provide a market leading passenger service
-                        offering. We also
-                        actively work with local vendors to provide them with the skills and technology that can help
-                        them achieve a
-                        high level of service.
+                        专业的中文支持团队提供实时航班跟踪和指引，确保旅客在国家机场无阻通行。
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Our goal is to transform the airport to a customer service experience equivalent to the best in
-                        class venues
-                        and make travel accessible to all, through a one stop shop providing 24/7 customer and
-                        operational support.
+                        对于抵达中国和在中国旅行的旅客，我们的服务覆盖了所有主要的中国机场，为入境旅客提供无与伦比的服务体验。
+
+                        与真旅一起，我们将前沿创新与对中国旅行特点的深刻理解相结合，致力于将机场旅客服务提升至新的高度。
+
                     </CsTypography>
                 </Grid>
             </Grid>

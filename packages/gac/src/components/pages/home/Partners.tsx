@@ -109,11 +109,6 @@ export default function Partners(props: BoxOwnProps) {
                 }}>
                 <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
                     <CardContent sx={{ height: '60px', textAlign: 'center' }}>
-                        <Image src={Masters} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
-                    </CardContent>
-                </Card>
-                <Card sx={{ boxShadow: '0px 0px 15px 0px rgba(8, 76, 97, 0.2)', height: '100px', width: matchDownMd ? '100%' : '215px' }}>
-                    <CardContent sx={{ height: '60px', textAlign: 'center' }}>
                         <Image src={Visa} alt={'home image'} style={{ width: 'auto', height: '60px' }}/>
                     </CardContent>
                 </Card>

@@ -118,7 +118,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                         viewport={{ once: true }}
                         style={{ marginBottom: '30px' }}
                     >
-                        <Image src={Seamless2} style={{ width: 'auto', height: 'auto', zIndex: 1 }} alt={'seamless2'}/>
+                        <img src={'sample/seamless2.png'} style={{ width: '500px', height: 'inherit', zIndex: 1 }} alt={'seamless2'}/>
                     </motion.div>
                     <motion.div
                         initial="offscreen"
@@ -131,7 +131,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                         }}
                         variants={img1}
                     >
-                        <Image src={Seamless1} alt={''} width={300}/>
+                        <img src={'sample/seamless1.png'} style={{ width: '300px', height: 'inherit', zIndex: 1 }} alt={''} width={300}/>
                     </motion.div>
                 </Grid>
             </Grid>
