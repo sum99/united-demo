@@ -30,71 +30,71 @@ jobs:
           echo $DEV_ENV_CHN >> "packages/chn/.env.local"
           
           export NODE_OPTIONS="--max-old-space-size=4096"
-          
-          yarn install --immutable --ignore-scripts
+
+          yarn --ignore-scripts
           npx lerna run build --stream  --verbose --scope=fcc --scope=gac --scope=hys --scope=iac  --scope=uss  --scope=chn
-#      - name: Create Archive
-#        run: |
-#          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
-#      - name: Upload to the Server ${{ vars.DEV_HOST }}
-#        uses: appleboy/scp-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          source: web-all.tar.gz
-#          target: /home/${{ vars.DEV_USER }}/web-all/upload
-#      - name: Extract files to release
-#        uses: appleboy/ssh-action@master
-#        env:
-#          BASE_PATH: /home/${{ vars.DEV_USER }}/web-all
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          envs: BASE_PATH
-#          script: |
-#            mkdir -p "${BASE_PATH}"/release
-#            tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
-#            cd $BASE_PATH/release
-#            pm2 delete web-fcc web-gac web-hys web-iac web-chn web-uss
-#            pm2 start "npx lerna run start --scope=fcc" --name 'web-fcc' --max-memory-restart 4000M
-#            pm2 start "npx lerna run start --scope=gac" --name 'web-gac' --max-memory-restart 4000M
-#            pm2 start "npx lerna run start --scope=hys" --name 'web-hys' --max-memory-restart 4000M
-#            pm2 start "npx lerna run start --scope=iac" --name 'web-iac' --max-memory-restart 4000M
-#            pm2 start "npx lerna run start --scope=uss" --name 'web-uss' --max-memory-restart 4000M
-#            pm2 start "npx lerna run start --scope=chn" --name 'web-chn' --max-memory-restart 4000M
-#  config:
-#    name: Check config status
-#    runs-on: ubuntu-latest
-#    needs: set-envs
-#    steps:
-#      - name: Restart
-#        uses: appleboy/ssh-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          script: |
-#            sudo service nginx restart
-#            pm2 ps
-#  clean-up:
-#    name: Run clean up
-#    runs-on: ubuntu-latest
-#    needs: config
-#    if: ${{ always() }}
-#    steps:
-#      - name: Remove temp files
-#        uses: appleboy/ssh-action@master
-#        with:
-#          host: ${{ vars.DEV_HOST }}
-#          username: ${{ vars.DEV_USER }}
-#          port: ${{ vars.DEV_PORT }}
-#          key: ${{ vars.DEV_PRIVATE_KEY }}
-#          script: |
-#            rm -rf /home/${{ vars.DEV_USER }}/web-all/upload
-#            rm -rf /home/${{ vars.DEV_USER }}/web-all/release/web-all.tar.gz
-#
+      - name: Create Archive
+        run: |
+          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+      - name: Upload to the Server ${{ vars.DEV_HOST }}
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          source: web-all.tar.gz
+          target: /home/${{ vars.DEV_USER }}/web-all/upload
+      - name: Extract files to release
+        uses: appleboy/ssh-action@master
+        env:
+          BASE_PATH: /home/${{ vars.DEV_USER }}/web-all
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          envs: BASE_PATH
+          script: |
+            mkdir -p "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
+            cd $BASE_PATH/release
+            pm2 delete web-fcc web-gac web-hys web-iac web-chn web-uss
+            pm2 start "npx lerna run start --scope=fcc" --name 'web-fcc' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=gac" --name 'web-gac' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=hys" --name 'web-hys' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=iac" --name 'web-iac' --max-memory-restart 4000M 
+            pm2 start "npx lerna run start --scope=uss" --name 'web-uss' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=chn" --name 'web-chn' --max-memory-restart 4000M
+  config:
+    name: Check config status
+    runs-on: ubuntu-latest
+    needs: set-envs
+    steps:
+      - name: Restart
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          script: |
+            sudo service nginx restart
+            pm2 ps
+  clean-up:
+    name: Run clean up
+    runs-on: ubuntu-latest
+    needs: config
+    if: ${{ always() }}
+    steps:
+      - name: Remove temp files
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ vars.DEV_HOST }}
+          username: ${{ vars.DEV_USER }}
+          port: ${{ vars.DEV_PORT }}
+          key: ${{ vars.DEV_PRIVATE_KEY }}
+          script: |
+            rm -rf /home/${{ vars.DEV_USER }}/web-all/upload
+            rm -rf /home/${{ vars.DEV_USER }}/web-all/release/web-all.tar.gz
+
