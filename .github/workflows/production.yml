@@ -29,8 +29,10 @@ jobs:
           echo $DEV_ENV_HYS >> "packages/hys/.env.local"
           echo $DEV_ENV_CHN >> "packages/chn/.env.local"
           
-          yarn --ignore-scripts 
-          npx lerna run build --stream --scope=fcc  --scope=chn
+          export NODE_OPTIONS="--max-old-space-size=4096"
+          
+          yarn install --immutable --ignore-scripts
+          npx lerna run build --stream  --verbose --scope=fcc --scope=gac --scope=hys --scope=iac  --scope=uss  --scope=chn
 #      - name: Create Archive
 #        run: |
 #          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
