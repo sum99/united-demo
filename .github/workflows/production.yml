@@ -32,7 +32,7 @@ jobs:
           export NODE_OPTIONS="--max-old-space-size=8192"
 
           yarn install --immutable --ignore-scripts
-          npx lerna run build --stream  --verbose --scope=fcc --scope=gac --scope=hys --scope=iac  --scope=uss  --scope=chn  --parallel
+          npx lerna run build --stream  --verbose --scope=fcc --scope=gac --scope=hys --scope=iac  --scope=uss  --scope=chn
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
