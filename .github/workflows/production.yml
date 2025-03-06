@@ -30,7 +30,7 @@ jobs:
           echo $DEV_ENV_CHN >> "packages/chn/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run build --stream --scope=chn
+          npx lerna run build --stream --scope=fcc  --scope=chn
 #      - name: Create Archive
 #        run: |
 #          tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
