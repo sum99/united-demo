@@ -21,6 +21,7 @@ jobs:
           DEV_ENV_HYS: ${{ vars.DEV_ENV_HYS }}
           DEV_ENV_FCC: ${{ vars.DEV_ENV_FCC }}
           DEV_ENV_IAC: ${{ vars.DEV_ENV_IAC }}
+          DEV_ENV_CHN: ${{ vars.DEV_ENV_CHN }}
         run: |
           echo $DEV_ENV_GAC >> "packages/gac/.env.local"
           echo $DEV_ENV_MCS >> "packages/mcs/.env.local"
@@ -28,9 +29,10 @@ jobs:
           echo $DEV_ENV_FCC >> "packages/fcc/.env.local"
           echo $DEV_ENV_IAC >> "packages/iac/.env.local"
           echo $DEV_ENV_HYS >> "packages/hys/.env.local"
+          echo $DEV_ENV_CHN >> "packages/chn/.env.local"
           
           yarn --ignore-scripts 
-          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss
+          npx lerna run build --stream --scope=fcc --scope=gac --scope=hys --scope=iac --scope=mcs  --scope=uss  --scope=chn
       - name: Create Archive
         run: |
           tar -czf web-all.tar.gz . || [[ $? -eq 1 ]]
@@ -64,6 +66,7 @@ jobs:
             pm2 start "npx lerna run start --scope=iac" --name 'web-iac' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=mcs" --name 'web-mcs' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=uss" --name 'web-uss' --max-memory-restart 4000M
+            pm2 start "npx lerna run start --scope=chn" --name 'web-chn' --max-memory-restart 4000M
   config:
     name: Check config status
     runs-on: ubuntu-latest
