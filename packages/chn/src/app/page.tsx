@@ -98,7 +98,7 @@ export default function Home() {
             }}
         >
             <Box sx={{
-              backgroundColor: '#02151b9c',
+              backgroundColor: '#02151b59',
               position: 'absolute',
               top: 0,
               height: '100vh;',
