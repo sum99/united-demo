@@ -122,14 +122,20 @@ export default function Footer(props) {
                     </Box>
                     <Box mb={15}/>
 
-                    <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
+                    <CsTypography size={'medium'} color={'white.main'} weight={'bold'} >
+                        <div className='htl'>
                         US: +1-866-662-4952<br/>
                         UK: +44-8000-124-007<br/>
                         IN: +91-000-800-919-0604<br/>
+                        </div>
+                       
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography color={'white.main'} translate={false}>
+                        <div className="htl">
                         customerservices@globalairportconcierge.com
+                        </div>
+                        
                     </CsTypography>
                 </Box>
             </Grid>

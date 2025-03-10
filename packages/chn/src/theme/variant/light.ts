@@ -8,14 +8,14 @@ const Light: PaletteOptions | {
 } = {
   mode: 'light',
   primary: {
-    main: '#70c5bc',
-    light: '#9cd6d1',
-    dark: '#008074',
+    main: '#a40000',
+    light: '#D50000',
+    dark: '#720000',
   },
   secondary: {
-    main: '#084C61',
-    light: '#0a5d77',
-    dark: '#05303D',
+    main: '#eec900',
+    light: '#FFDF36',
+    dark: '#A68C00',
   },
   text: {
     primary: '#333333',
@@ -24,8 +24,8 @@ const Light: PaletteOptions | {
   background: {
     default: '#ffffff',
     paper: '#ffffff',
-    box: '#084C61',
-    text: '#fff',
+    box: '#ededed',
+    text: '#333333',
   },
   black: {
     main: '#000',
