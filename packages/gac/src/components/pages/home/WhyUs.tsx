@@ -101,7 +101,7 @@ export default function WhyUs() {
                                 whileInView="onscreen"
                                 variants={container}
                                 custom={index}
-                                style={{ marginBottom: '30px' }}
+                                style={{ marginBottom: '30px', backgroundColor:'transparent' }}
                                 viewport={{ once: true }}
                             >
                                 <ReviewCard variant="outlined" sx={{ mr: matchDownMd ? 0 : '30px' }}>
@@ -109,6 +109,7 @@ export default function WhyUs() {
                                         <div style={{ color: 'white.main' }}>{item.icon}</div>
                                         <CsTypography size={'smallish'} weight={'bold'}>
                                             {item.title}
+                                            
                                         </CsTypography>
                                         <Box mt={2}/>
                                         <CsTypography lineHeight={'1.5'}>{item.description}</CsTypography>

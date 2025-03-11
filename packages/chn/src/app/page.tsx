@@ -9,7 +9,7 @@ import Image from 'next/image';
 import React, { useRef } from 'react';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import BookingMini from 'gac/src/components/pages/home/BookingMini';
-import WhyUs from 'gac/src/components/pages/home/WhyUs';
+// import WhyUs from 'gac/src/components/pages/home/WhyUs';
 import SeamlessInnovation from 'gac/src/components/pages/home/SeamlessInnovation';
 import CoreServices from 'gac/src/components/pages/home/CoreServices';
 import TextTyping from 'gac/src/components/pages/home/TextTyping';
@@ -23,6 +23,7 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../public/icons/long-arrow.svg';
 import Plane from '../../public/sample/flight.png';
+import WhyUs from '@/components/pages/home/WhyUs';
 
 const flightVariants: Variants = {
   offscreen: {
