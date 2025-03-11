@@ -7,6 +7,6 @@ export default function TallLogo(props: BoxOwnProps) {
   const theme = useTheme();
 
   return <Box display={'inline-block'} {...props}>
-         <Image src={'/travelzen-logo.png'} alt={''} height={139} width={96}/>
+         <Image src={'/travelzen-logo.png'} alt={''} height={156} width={112}/>
     </Box>;
 }

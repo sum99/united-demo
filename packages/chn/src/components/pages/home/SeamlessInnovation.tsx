@@ -82,6 +82,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             <Box mb={4}/>
                             <CsTypography size={'smallish'} weight={'bold'} color={'common.white'}>
                                 home.vision.description
+                                
                             </CsTypography>
                             <Box mb={4}/>
                             <CsTypography component={'div'} color={'primary'} size={'regular'}>
@@ -95,14 +96,25 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                                 home.vision.details
                             </CsTypography>
                             <Box mb={4}/>
-                        </GAnimatedHeader>
+                        </GAnimatedHeader> 
                         <GButton
                             noHover
                             size={'large'}
                             disableElevation
-                            disableRipple>
+                            disableRipple
+                            sx={{
+                              backgroundColor: 'transparent', 
+                              border: '2px solid', 
+                              borderColor: 'primary.main', 
+                              color: 'primary.main', 
+                              '&:hover': {
+                                  backgroundColor: 'primary.main', 
+                                  color: 'white.main',
+                              },
+                          }}
+                            >
                             {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
-                                                                                            alt={'long-arrow'}/>
+                                                                                         alt={'long-arrow'}/>
                         </GButton>
                     </Box>
                 </Grid>

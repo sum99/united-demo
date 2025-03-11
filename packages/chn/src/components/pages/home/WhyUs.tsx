@@ -1,4 +1,4 @@
-import { Box, CardContent } from '@mui/material';
+import { Box, CardContent, useMediaQuery } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import Grid from '@mui/material/Grid';
@@ -12,23 +12,25 @@ import Card from '@mui/material/Card';
 import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
-import Link from 'next/link';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
-  border: '0',
+  border: `5px solid ${theme.palette.primary.main}`,
   background: theme.palette.primary.main,
   borderRadius: '24px',
   padding: '20px',
   lineHeight: '2',
   height: '500px',
+  color: '#fff',
   textAlign: 'center',
   cursor: 'pointer',
+  '*': {
+    color: '#fff',
+  },
   ':hover': {
-    background: theme.palette.secondary.main,
-    '*': {
-      color: '#fff',
-    },
+    border: `5px solid ${theme.palette.secondary.main}`,
+    color:theme.palette.secondary.main
   },
 }));
 
@@ -72,6 +74,8 @@ const items = [
 ];
 
 export default function WhyUs() {
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return <>
         <Box textAlign={'center'} mb={15}>
             <GAnimatedHeader>
@@ -98,14 +102,15 @@ export default function WhyUs() {
                                 whileInView="onscreen"
                                 variants={container}
                                 custom={index}
-                                style={{ marginBottom: '30px' }}
+                                style={{ marginBottom: '30px', }}
                                 viewport={{ once: true }}
                             >
-                                <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
+                                <ReviewCard variant="outlined" sx={{ mr: matchDownMd ? 0 : '30px' }}>
                                     <CardContent>
-                                        <div style={{ color: 'secondary.main' }}>{item.icon}</div>
-                                        <CsTypography size={'smallish'} color={'secondary.main'} weight={'bold'}>
+                                        <div style={{ color: 'white.main' }}>{item.icon}</div>
+                                        <CsTypography size={'smallish'} weight={'bold'}>
                                             {item.title}
+                                            
                                         </CsTypography>
                                         <Box mt={2}/>
                                         <CsTypography lineHeight={'1.5'}>{item.description}</CsTypography>

@@ -234,7 +234,7 @@ export default function Booking() {
                                 </CsTypography>
                                 <Box mb={4} />
                                 <CsTypography color={'white.main'} size={'extraSmall'} weight={'bold'}>
-                                    www.globalairportconcierge.com
+                                    www.globalairportconcierge.cn
                                 </CsTypography>
                             </Box>
                         </Box>

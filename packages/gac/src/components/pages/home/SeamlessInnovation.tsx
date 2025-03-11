@@ -104,7 +104,8 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             noHover
                             size={'large'}
                             disableElevation
-                            disableRipple>
+                            disableRipple
+                            >
                             {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
                                                                                             alt={'long-arrow'}/>
                         </GButton>
