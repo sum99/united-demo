@@ -2,86 +2,108 @@ import { styled } from '@/theme/proxy/style';
 import {
   AppBar, Box, Menu, MenuItem, Typography,
 } from '@mui/material';
-import { Theme } from '@mui/system';
 import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
-import request from 'gac/src/services/request';
 import Link from 'next/link';
 import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
+import CsLink from '@/components/elements/CsLink/CsLink';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import CsTypography from '@/components/elements/CsTypography/CsTypography';
 
-const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
+const AppBarStyled = styled(AppBar)(() => ({
   boxShadow: 'none',
   padding: '30px 3% 0 3%',
 }));
 
 export default function Header() {
   const [services, setServices] = useState<any>([]);
-  const [cartCount, setCartCount] = useState(0);
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
+  const [anchorElService, setAnchorElService] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
+  const handleOpenServiceMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorElService(event.currentTarget);
   };
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
+
+  const handleCloseServiceMenu = () => {
+    setAnchorElService(null);
   };
-  const getServices = () => request({
-    method: 'GET',
-    path: 'services?limit=100',
-  })
-    .then((response) => {
-      setServices(response.data.data);
-    });
 
   useEffect(() => {
     setServices(allService());
   }, []);
 
-  useEffect(() => {
-    const currentJourneys = JSON.parse(localStorage.getItem('journeys') ?? '[]');
-    setCartCount(currentJourneys.length ?? 0);
-  }, []);
-
   return <Box sx={{ flexGrow: 1 }}>
         <AppBarStyled position="relative" color={'transparent'}>
             <Toolbar sx={{ alignItems: 'flex-start' }}>
-                <Link href={'/'} aria-label={'Home'}><TallLogo width={'96px'}/></Link>
+                <Link href={'/'} aria-label={'Home'}><TallLogo width={'100px'} sx={{ width: { xs: '50px', md: '100px' } }}/></Link>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
-                <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
-                <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
-                <GButton variant="text" color={'white'} onClick={handleOpenUserMenu}>header.services</GButton>
-                <Menu
-                    sx={{ mt: '45px' }}
-                    anchorEl={anchorElUser}
-                    anchorOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                    keepMounted
-                    transformOrigin={{
-                      vertical: 'top',
-                      horizontal: 'right',
-                    }}
-                    open={Boolean(anchorElUser)}
-                    onClose={handleCloseUserMenu}
-                >
-                    {services.map((service, index) => (
-                        <MenuItem onClick={handleCloseUserMenu} key={index} sx={{ display: 'block' }}>
-                            <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }}
-                                  href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
+                <Box sx={{ display: { xs: 'none', md: 'inherit' } }}>
+                    <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
+                    <GButton variant="text" color={'white'} href={'/about-us'}>header.about_us</GButton>
+                    <GButton variant="text" color={'white'} onClick={handleOpenServiceMenu}>header.services</GButton>
+                    <Menu
+                        sx={{ mt: '45px' }}
+                        anchorEl={anchorElService}
+                        anchorOrigin={{
+                          vertical: 'top',
+                          horizontal: 'right',
+                        }}
+                        keepMounted
+                        transformOrigin={{
+                          vertical: 'top',
+                          horizontal: 'right',
+                        }}
+                        open={Boolean(anchorElService)}
+                        onClose={handleCloseServiceMenu}
+                    >
+                        {services.map((service, index) => (
+                            <MenuItem
+                                component={CsLink}
+                                key={index}
+                                sx={{ display: 'block' }}
+                                target={service.url ? '_blank' : '_self'}
+                                href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
                                 {service.title}
-                            </Link>
-                        </MenuItem>
-                    ))}
-                </Menu>
-                <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
-                <CsLocalization/>
+                            </MenuItem>
+                        ))}
+                    </Menu>
+                    <GButton variant="text" color={'white'} href={'/contact-us'}>header.contact_us</GButton>
+                </Box>
+                <Box sx={{ display: { xs: 'inherit', md: 'none' } }}>
 
+                    <IconButton
+                        id="basic-button"
+                        onClick={handleClick}
+                    >
+                        <MenuIcon color={'white'} fontSize={'large'}/>
+                    </IconButton>
+                    <Menu
+                        id="basic-menu"
+                        anchorEl={anchorEl}
+                        open={open}
+                        onClose={handleClose}
+                    >
+                        <MenuItem onClick={handleClose} href={'/'}><CsTypography>header.home</CsTypography></MenuItem>
+                        <MenuItem onClick={handleClose} href={'/about-us'}><CsTypography>header.about_us</CsTypography></MenuItem>
+                        <MenuItem onClick={handleOpenServiceMenu}><CsTypography>header.services</CsTypography></MenuItem>
+                    </Menu>
+                </Box>
+
+                <CsLocalization/>
                 <AccountMenu/>
+
             </Toolbar>
         </AppBarStyled>
     </Box>;

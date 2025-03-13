@@ -1,4 +1,4 @@
-import { Box, CardContent } from '@mui/material';
+import { Box, CardContent, useMediaQuery } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import Grid from '@mui/material/Grid';
@@ -13,6 +13,7 @@ import { Theme } from '@mui/system';
 import { motion, Variants } from 'framer-motion';
 import GAnimatedHeader from 'gac/src/components/elements/GAnimatedHeader/GAnimatedHeader';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   border: '0',
@@ -72,6 +73,8 @@ const items = [
 ];
 
 export default function WhyUs() {
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return <>
         <Box textAlign={'center'} mb={15}>
             <GAnimatedHeader>
@@ -98,14 +101,15 @@ export default function WhyUs() {
                                 whileInView="onscreen"
                                 variants={container}
                                 custom={index}
-                                style={{ marginBottom: '30px' }}
+                                style={{ marginBottom: '30px', backgroundColor:'transparent' }}
                                 viewport={{ once: true }}
                             >
-                                <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
+                                <ReviewCard variant="outlined" sx={{ mr: matchDownMd ? 0 : '30px' }}>
                                     <CardContent>
                                         <div style={{ color: 'white.main' }}>{item.icon}</div>
                                         <CsTypography size={'smallish'} weight={'bold'}>
                                             {item.title}
+                                            
                                         </CsTypography>
                                         <Box mt={2}/>
                                         <CsTypography lineHeight={'1.5'}>{item.description}</CsTypography>

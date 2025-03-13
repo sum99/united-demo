@@ -8,6 +8,7 @@ import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography'
 import Image from 'next/image';
 import Cards from '@public/icons/cards.png';
 import Checkout from 'gac/src/components/pages/checkout/Checkout';
+import Grid from '@mui/material/Grid';
 
 export default function Booking() {
   const [bookingId, setBookingId] = useState<number | null>(null);
@@ -53,23 +54,25 @@ export default function Booking() {
 
         <Box sx={{
           m: '5%',
-          mx: '20%',
+          mx: { md: '20%', xs: '5%' },
           backgroundColor: 'secondary.main',
           p: 10,
           borderRadius: 3,
-          minWidth: '500px',
+          minWidth: '300px',
           display: 'inline-block',
           textAlign: 'left',
         }}>
 
-            <Box sx={{ display: 'flex' }}>
-                <Box sx={{ flexGrow: 1 }}>
-                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment
-                        Info</CsTypography></Box>
-                <Box>
+            <Grid container>
+                <Grid item xs={12} md={10}>
+                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>
+                        Payment Info
+                    </CsTypography>
+                </Grid>
+                <Grid item xs={12} md={2} container justifyContent="flex-end">
                     <Image src={Cards} alt={''} height={30}/>
-                </Box>
-            </Box>
+                </Grid>
+            </Grid>
 
             <Box mb={7}/>
             <Checkout bookingId={bookingId}/>

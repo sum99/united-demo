@@ -1,6 +1,7 @@
 'use client';
 
 import { Box, Stack } from '@mui/material';
+import { styled } from '@/theme/proxy/style';
 import { Theme } from '@mui/system';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
@@ -19,7 +20,6 @@ import Partners from 'gac/src/components/pages/home/Partners';
 import OurVision from 'gac/src/components/pages/home/OurVision';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
-import { styled } from '@/theme/proxy/style';
 import { translate } from '@/lib/i18n';
 import LongArrow from '../../public/icons/long-arrow.svg';
 import Plane from '../../public/sample/flight.png';
@@ -45,8 +45,6 @@ const flightVariants: Variants = {
 const PaddedBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   padding: '30px 10% 0 10%',
 }));
-
-const BoxStyled = styled(PaddedBox)(({ theme }: { theme: Theme }) => ({}));
 
 const socialVariants: Variants = {
   offscreen: {
@@ -81,7 +79,8 @@ export default function Home() {
   return <div style={{ width: '100%', height: '100%' }}>
         <Box
             sx={{
-              height: '100vh',
+              minHeight: '850px',
+              height: { xs: '12vh', md: '100vh' },
               overflow: 'hidden',
               backgroundBlendMode: 'overlay',
               backgroundSize: 'cover',
@@ -106,7 +105,7 @@ export default function Home() {
               width: '100%',
             }}>
                 <Header/>
-                <BoxStyled pr={'3% !important'}>
+                <PaddedBox pr={'3% !important'} sx={{ display: { xs: 'none', md: 'block' } }}>
                     <Grid container spacing={2}>
                         <Grid item md={7}>
                             <Box mt={'10%'}>
@@ -169,21 +168,23 @@ export default function Home() {
                             </motion.div>
                         </Grid>
                     </Grid>
-                </BoxStyled>
+                </PaddedBox>
             </Box>
         </Box>
 
-        <Box mx={'10%'} position={'relative'} mb={65}>
-            <motion.div
-                ref={elementRef}
-                initial="offscreen"
-                whileInView="onscreen"
-                viewport={{ once: true, amount: 1 }}
-            >
-                <motion.div style={{ ...{ position: 'absolute', zIndex: '5' } }} variants={flightVariants}>
-                    <Image src={Plane} alt={''} height={250}/>
+        <Box sx={{ mx: { md: '10%', xs: '0%' }, mb: { xs: 0, md: 65 } }} position={'relative'} >
+            <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                <motion.div
+                    ref={elementRef}
+                    initial="offscreen"
+                    whileInView="onscreen"
+                    viewport={{ once: true, amount: 1 }}
+                >
+                    <motion.div style={{ ...{ position: 'absolute', zIndex: '5' } }} variants={flightVariants}>
+                        <Image src={Plane} alt={''} height={250}/>
+                    </motion.div>
                 </motion.div>
-            </motion.div>
+            </Box>
             <BookingMini/>
         </Box>
         <PaddedBox>

@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode, pa
             <MuiWrapper>
                 <AuthProvider>
                     <BookerProvider>
+                      
                         {children}
                     </BookerProvider>
                 </AuthProvider>

@@ -91,7 +91,7 @@ export const ancillaryServices = [
   },
   {
     title: 'Airside Limo',
-    imageUrl: '/service_image/car_transfer.jpg',
+    imageUrl: '/service_image/airside_limo.jpg',
     description: 'Enjoy the ultimate VIP experience with access to a private terminal where all airport formalities are performed away from the chaos and be taken to the plane directly via our most exclusive tarmac car transfer. Available at 100+ airports worldwide',
   },
 ];
@@ -161,7 +161,7 @@ export async function getRate(terminalId: number, servicesList: BookingServiceTy
   if (!currencyId) {
     // eslint-disable-next-line no-param-reassign
     currencyId = await getUserCountry()
-      .then((a) => getCountryCurrency(a.country)?.index ?? 1);
+      .then((a) => getCountryCurrency(a?.country)?.index ?? 1);
   }
 
   const data = {

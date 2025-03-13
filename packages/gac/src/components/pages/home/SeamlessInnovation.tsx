@@ -74,7 +74,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
       backgroundColor: `${theme.palette.secondary.main}F7`,
     },
   }} {...props}>
-        <Box sx={{ padding: '6% 10% 0 10%', position: 'relative' }}>
+        <Box sx={{ padding: '6% 10% 0 10%', position: 'relative', mb: 10 }}>
             <Grid container>
                 <Grid item md={6}>
                     <Box my={40}>
@@ -104,7 +104,8 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                             noHover
                             size={'large'}
                             disableElevation
-                            disableRipple>
+                            disableRipple
+                            >
                             {translate('learn_more')}<Box component={'span'} mr={3}/><Image src={LongArrow}
                                                                                             alt={'long-arrow'}/>
                         </GButton>
@@ -118,7 +119,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                         viewport={{ once: true }}
                         style={{ marginBottom: '30px' }}
                     >
-                        <Image src={Seamless2} style={{ width: 'auto', height: 'auto', zIndex: 1 }} alt={'seamless2'}/>
+                        <img src={'sample/seamless2.png'} style={{ width: '500px', height: 'inherit', zIndex: 1 }} alt={'seamless2'}/>
                     </motion.div>
                     <motion.div
                         initial="offscreen"
@@ -131,7 +132,7 @@ export default function SeamlessInnovation(props: BoxOwnProps) {
                         }}
                         variants={img1}
                     >
-                        <Image src={Seamless1} alt={''} width={300}/>
+                        <img src={'sample/seamless1.png'} style={{ width: '300px', height: 'inherit', zIndex: 1 }} alt={''} width={300}/>
                     </motion.div>
                 </Grid>
             </Grid>

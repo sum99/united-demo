@@ -9,3 +9,6 @@ body {
 .skiptranslate {
     display: none !important;
 }
+.htl {
+    background: red;
+}

@@ -1,4 +1,6 @@
-import { Box, CardContent, CardMedia } from '@mui/material';
+import {
+  Box, CardContent, CardMedia, useMediaQuery,
+} from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import FlightIcon from '@mui/icons-material/Flight';
 import Grid from '@mui/material/Grid';
@@ -9,6 +11,7 @@ import { Theme } from '@mui/system';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import { coreServices } from 'gac/src/lib/services';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   position: 'relative',
@@ -22,6 +25,8 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 }));
 export default function CoreServices() {
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return <>
         <Box textAlign={'center'} mb={15}>
             <CsTypography size={'large'} weight={'bold'} color={'secondary.main'}>home.core_services</CsTypography>
@@ -40,9 +45,9 @@ export default function CoreServices() {
         <Grid container>
             <Grid container spacing={2}>
 
-                <Grid container>
-                    {coreServices.map((coreService) => <Grid md={3} sm={12} item>
-                        <ReviewCard variant={'outlined'} sx={{ mr: '30px' }}>
+                <Grid container spacing={5}>
+                    {coreServices.map((coreService) => <Grid md={3} sm={12} xs={12} item>
+                        <ReviewCard variant={'outlined'} sx={{ mr: matchDownMd ? 0 : '30px' }}>
                             <CardMedia
                                 sx={{ height: 'inherit' }}
                                 image={coreService.imageUrl}

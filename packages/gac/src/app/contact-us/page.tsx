@@ -11,7 +11,7 @@ import {
 import Header from '@/components/elements/AppBar/CsAppBar';
 import { translate } from '@/lib/i18n';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { useTheme } from '@mui/material/styles';
 
 export default function Booking() {
@@ -209,11 +209,13 @@ export default function Booking() {
                                 </CsTypography>
                                 <Box mb={4} />
                                 <CsTypography color={'white.main'} size={'extraSmall'} weight={'bold'}>
-                                    US: +1-866-662-4952
+                                    <div className="htl"> US: +1-866-662-4952
                                     <br />
                                     UK: +44-8000-124-007
                                     <br />
                                     IN: +91-000-800-919-0604
+                                    </div>
+                                   
                                 </CsTypography>
                                 <Divider sx={{ my: 4, backgroundColor: 'primary.main' }} />
                                 <CsTypography color={'primary.main'} size={'extraSmall'} weight={'bold'}>
@@ -221,7 +223,10 @@ export default function Booking() {
                                 </CsTypography>
                                 <Box mb={4} />
                                 <CsTypography color={'white.main'} size={'extraSmall'} weight={'bold'}>
+                                    <div className="htl">
                                     customerservices@globalairportconcierge.com
+                                    </div>
+                                    
                                 </CsTypography>
                                 <Divider sx={{ my: 4, backgroundColor: 'primary.main' }} />
                                 <CsTypography color={'primary.main'} size={'extraSmall'} weight={'bold'}>
@@ -229,7 +234,7 @@ export default function Booking() {
                                 </CsTypography>
                                 <Box mb={4} />
                                 <CsTypography color={'white.main'} size={'extraSmall'} weight={'bold'}>
-                                    www.globalairportconcierge.com
+                                    www.globalairportconcierge.cn
                                 </CsTypography>
                             </Box>
                         </Box>

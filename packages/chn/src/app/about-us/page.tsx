@@ -46,32 +46,27 @@ export default function Booking() {
         }}>
             <Grid container spacing={10}>
                 <Grid item md={6} textAlign={'left'}>
-                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        We Are Worldwide
+                    <CsTypography weight={'bold'} size={'medium'} color={'secondary.main'}>
+                        Welcome to Global Airport Concierge, your trusted partner in seamless airport experiences
+                        worldwide.
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge has been offering airport passenger services for over ten years, with
-                        an
-                        experienced team of aviation and travel professionals dedicated to making travel seamless and
-                        stress-free.
-                        During this time, we have transformed airport experiences across the globe, with offices in the
-                        US and
-                        Europe, and a network of over 1000 airports worldwide.
+                        In collaboration with Travelzen Group, a premier service provider in China specializing in
+                        aviation products, chartering programs, tourism, and visa services, together we are redefining
+                        airport passenger services for Chinese travellers.
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We work closely with travel agencies, airlines, corporations, card issuers & banks,
-                        entertainment & events
-                        companies, and individual travellers to provide specialised travel services from long-standing
-                        partnerships
-                        to numerous publications.
+                        Our partnership positions us as the leading provider of premium airport services in China,
+                        catering to over 1,000 airports globally.
+
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Global Airport Concierge is a leader in airport passenger services with a proven track record of
-                        innovation,
-                        customer satisfaction and service excellence.
+                        At Global Airport Concierge, we offer a comprehensive suite of services, including meet and
+                        assist, porters, lounges, VIP services, and over 30 additional travel solutions.
+
                     </CsTypography>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
@@ -81,32 +76,30 @@ export default function Booking() {
             <Box mb={5}/>
             <Grid container spacing={10}>
                 <Grid item md={6} textAlign={'right'}>
-                    <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>
+                    <Image src={'/sample/about-2.png'} alt={''} height={500} width={500}/>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
-                    <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
-                        High Level Of Service
+                    <CsTypography size={'extraSmall'} color={'black.dark'}>
+                        With the introduction of Mandarin-focused passenger services, we are committed to enhancing the
+                        travel experience for Chinese passengers flying abroad.
+                        Our dedicated Mandarin-speaking customer support team provides real-time flight tracking and
+                        guidance, ensuring stress-free navigation through international airports.
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        We are a fully licensed, security cleared official provider of airport services, who actively
-                        work with
-                        local teams and aviation representatives to better the on-ground experience of air travel. Our
-                        in-house
-                        development team provides custom technology solutions to travel partners worldwide and works
-                        hand in hand
-                        with airports, consulting them on how to best provide a market leading passenger service
-                        offering. We also
-                        actively work with local vendors to provide them with the skills and technology that can help
-                        them achieve a
-                        high level of service.
+                        For travellers arriving and travelling domestically in China, our reach extends across all the
+                        major domestic airports, delivering unmatched service quality to inbound passengers.
+                        Together with Travelzen, we are setting new standards in airport passenger care, combining
+                        cutting-edge innovation with a deep understanding of Chinese travel preferences.
+
                     </CsTypography>
                     <Box mb={3}/>
                     <CsTypography size={'extraSmall'} color={'black.dark'}>
-                        Our goal is to transform the airport to a customer service experience equivalent to the best in
-                        class venues
-                        and make travel accessible to all, through a one stop shop providing 24/7 customer and
-                        operational support.
+                        Join us in experiencing the future of travel, where every journey is elevated by our
+                        personalized, premium service. Whether departing from or arriving in China, we are here to
+                        ensure a smooth, comfortable, and unforgettable travel experience.
+                        Global Airport Concierge & Travelzen – Redefining Travel, One Airport at a Time.
+
                     </CsTypography>
                 </Grid>
             </Grid>

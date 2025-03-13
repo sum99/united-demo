@@ -79,8 +79,8 @@ export default function Cart() {
             {!journeys.length
               ? <CsTypography size={'large'} textAlign={'center'} component={'div'}>Your Cart is Empty</CsTypography>
               : <Grid container spacing={2}>
-                    <Grid md={8} item>
-                        <CardContent sx={{ p: '2.5rem!important' }}>
+                    <Grid md={8} xs={12} item>
+                        <CardContent sx={{ p: { md: '2.5rem!important', xs: 0 } }}>
                             <Box mb={5}>
                                 <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
                                     headings.itinerary
@@ -130,7 +130,7 @@ export default function Cart() {
 
                             </CardContent>
                                 </Grid>
-                                <Grid md={4} item>
+                                <Grid md={4} xs={12} item>
                             <OrderSummary journeys={journeys} isValid={true}/>
                     </Grid>
                 </Grid>}

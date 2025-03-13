@@ -34,6 +34,7 @@
     "@mui/x-data-grid": "^7.11.0",
     "@mui/x-date-pickers": "^7.1.1",
     "@react-spring/parallax": "^9.7.3",
+    "@sentry/nextjs": "^8",
     "@stripe/react-stripe-js": "^2.7.1",
     "@stripe/stripe-js": "^3.5.0",
     "@typescript-eslint/eslint-plugin": "^7.6.0",
@@ -63,7 +64,7 @@
     "react-i18next": "^14.0.5",
     "react-number-format": "^5.4.0",
     "sharp": "^0.33.4",
-    "swiper": "^11.1.1",
+    "swiper": "^11.2.5",
     "yarn": "^1.22.22",
     "yup": "^1.4.0"
   },

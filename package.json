@@ -10,6 +10,7 @@
     "nx": "19.4.2"
   },
   "scripts": {
-    "test-action": "act --artifact-server-path /tmp/artifacts"
+    "test-action": "act --artifact-server-path /tmp/artifacts",
+    "dev": "npx lerna run dev --parallel --scope=chn"
   }
 }

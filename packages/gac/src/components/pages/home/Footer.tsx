@@ -1,5 +1,5 @@
-import React from 'react';
-import { Box, Stack } from '@mui/material';
+import React, { useRef } from 'react';
+import { Box, Stack, useMediaQuery } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import Grid from '@mui/material/Grid';
 import Link from 'next/link';
@@ -10,6 +10,7 @@ import ScrollToTop from 'gac/src/components/elements/ScrollToTop';
 
 export default function Footer(props) {
   const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return <>
       <ScrollToTop />
 
@@ -44,8 +45,8 @@ export default function Footer(props) {
         }}>
         </Box>
         <Grid container>
-            <Grid item md={7} position={'relative'} spacing={10}>
-                <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={40}>
+            <Grid item md={7} xs={12} position={'relative'} spacing={10}>
+                <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={matchDownMd ? 0 : 40}>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
                                       weight={'bold'}>headings.discover_services</CsTypography>
@@ -113,7 +114,7 @@ export default function Footer(props) {
                     </Box>
                 </Stack>
             </Grid>
-            <Grid item md={5} textAlign={'center'} position={'relative'}>
+            <Grid item md={5} xs={12} textAlign={'center'} position={'relative'} sx={{ display: matchDownMd ? 'none' : 'auto' }}>
                 <Box textAlign={'left'} width={350} display={'inline-block'}>
                     <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
                          sx={{ borderRadius: '0px 0px 150px 150px' }}>
@@ -121,17 +122,22 @@ export default function Footer(props) {
                     </Box>
                     <Box mb={15}/>
 
-                    <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
+                    <CsTypography size={'medium'} color={'white.main'} weight={'bold'} >
+                        <div className='htl'>
                         US: +1-866-662-4952<br/>
                         UK: +44-8000-124-007<br/>
                         IN: +91-000-800-919-0604<br/>
+                        </div>
+                       
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography color={'white.main'} translate={false}>
+                        <div className="htl">
                         customerservices@globalairportconcierge.com
+                        </div>
+                        
                     </CsTypography>
                 </Box>
-
             </Grid>
         </Grid>
     </Box>

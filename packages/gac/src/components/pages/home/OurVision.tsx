@@ -9,7 +9,7 @@ import 'swiper/css/autoplay';
 import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
 import { motion, Variants } from 'framer-motion';
-import { CardContent } from '@mui/material';
+import { CardContent, useMediaQuery } from '@mui/material';
 import AppsIcon from '@mui/icons-material/Apps';
 import GroupsIcon from '@mui/icons-material/Groups';
 import TurnedInIcon from '@mui/icons-material/TurnedIn';
@@ -17,6 +17,7 @@ import EqualizerIcon from '@mui/icons-material/Equalizer';
 import Image from 'next/image';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import { translate } from '@/lib/i18n';
+import { useTheme } from '@mui/material/styles';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -70,6 +71,8 @@ const container: Variants = {
   }),
 };
 export default function OurVision(props: BoxOwnProps) {
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
   return (
         <Box mt={20} {...props}>
             <Grid container spacing={5}>
@@ -115,7 +118,7 @@ export default function OurVision(props: BoxOwnProps) {
                 <Grid item md={8}>
                     <Grid container>
                         {items.map((item, index) => (
-                            <Grid key={index} md={6} sm={12} item>
+                            <Grid key={index} md={6} sm={12} xs={12} item>
                                 <motion.div
                                     initial="offscreen"
                                     whileInView="onscreen"
@@ -124,7 +127,7 @@ export default function OurVision(props: BoxOwnProps) {
                                     style={{ marginBottom: '30px' }}
                                     viewport={{ once: true }}
                                 >
-                                    <ReviewCard variant="outlined" sx={{ marginRight: '30px' }}>
+                                    <ReviewCard variant="outlined" sx={{ mr: matchDownMd ? 0 : '30px' }}>
                                         <CardContent>
                                             <CsTypography color={'secondary.main'}>{item.icon}</CsTypography>
                                             <Box mb={4}/>

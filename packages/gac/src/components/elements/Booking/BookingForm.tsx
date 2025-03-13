@@ -37,9 +37,10 @@ import moment from 'moment';
 import getFlightStats, { isConnection } from 'gac/src/services/booking/booking';
 import { Controller, useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
-import { convertMinutes, shouldDisableDate } from 'gac/src/services/helper';
+import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/services/helper';
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import SelectFlight from 'gac/src/components/elements/SelectFlight';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
@@ -69,16 +70,20 @@ function BookingForm({ handleSubmit }: any, ref) {
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const bookingRef = searchParams.get('ref');
+  const flightRef = useRef();
+
   const {
     register,
     control,
     watch,
     setValue,
+    getValues,
   } = useFormContext();
+  const journeys = watch('journeys');
   const adult = watch('journeys.0.adult', searchParams.get('adult') ?? 1);
   const child = watch('journeys.0.child', searchParams.get('child'));
   const infant = watch('journeys.0.infant', searchParams.get('infant'));
-  const bagMedium = watch('journeys.0.bagMedium', searchParams.get('bagMedium'));
+  const bagMedium = watch('journeys.0.bagMedium', searchParams.get('bagMedium') ?? 1);
 
   const firstArrivalTerminal = watch('journeys.0.stops.arrival.terminalId');
   const firstDepartureTerminal = watch('journeys.0.stops.departure.terminalId');
@@ -110,6 +115,26 @@ function BookingForm({ handleSubmit }: any, ref) {
   const handleStopType = (_e, currentStopType) => {
     setStopType(currentStopType);
   };
+
+  const setFlight = (data: any) => {
+    setFirstFlightDetails(data);
+    const duration = convertMinutes(data.elapsedTime);
+    setFirstFlightDuration(duration);
+
+    const selectedDepartureTerminal = data.departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
+      .pop() === data.departureTerminal);
+    const selectedArrivalTerminal = data.arrivalAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
+      .pop() === data.arrivalTerminal);
+
+    setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? data.departureAirport?.terminals[0]?.id);
+    setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? data.arrivalAirport?.terminals[0]?.id);
+    setValue('journeys.0.flightDetails', data);
+    setValue('journeys.0.flightDuration', duration);
+  };
+
+  const handleOnFlightSelect = (data: any) => {
+    setFlight(data);
+  };
   const addService = (type, selectedServices, index) => {
     setValue(`journeys.${index}.stops.${type}.services`, selectedServices);
   };
@@ -138,19 +163,11 @@ function BookingForm({ handleSubmit }: any, ref) {
       getFlightStats(flightNumber1, moment(flight1DepartureDate)
         .format('YYYY-MM-DD'))
         .then((res) => {
-          setFirstFlightDetails(res.flights[0]);
-          const duration = convertMinutes(res.flights[0].elapsedTime);
-          setFirstFlightDuration(duration);
-
-          const selectedDepartureTerminal = res.flights[0].departureAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
-            .pop() === res.flights[0].departureTerminal);
-          const selectedArrivalTerminal = res.flights[0].arrivalAirport?.terminals.find((terminal: any) => terminal?.terminal_name?.split(' ')
-            .pop() === res.flights[0].arrivalTerminal);
-
-          setValue('journeys.0.stops.departure.terminalId', selectedDepartureTerminal?.id ?? res.flights[0].departureAirport?.terminals[0].id);
-          setValue('journeys.0.stops.arrival.terminalId', selectedArrivalTerminal?.id ?? res.flights[0].arrivalAirport?.terminals[0].id);
-          setValue('journeys.0.flightDetails', res.flights[0]);
-          setValue('journeys.0.flightDuration', duration);
+          if (res.flights.length > 1) {
+            flightRef.current?.open(res.flights);
+          } else {
+            setFlight(res.flights[0]);
+          }
         })
         .catch((e) => {
           if (e.status === 401) {
@@ -203,7 +220,7 @@ function BookingForm({ handleSubmit }: any, ref) {
       setValue('journeys.0.adult', +(searchParams.get('adult') ?? 1));
       setValue('journeys.0.child', +(searchParams.get('child') ?? 0));
       setValue('journeys.0.infant', +(searchParams.get('infant') ?? 0));
-      setValue('journeys.0.bagMedium', +(searchParams.get('bags') ?? 0));
+      setValue('journeys.0.bagMedium', +(searchParams.get('bags') ?? 1));
       setValue('journeys.0.stops.arrival.terminalId', firstArrivalTerminal);
       setValue('journeys.0.stops.departure.terminalId', firstDepartureTerminal);
       setValue('journeys.0.stops.departure.date', moment(searchParams.get('flight1[date]')));
@@ -214,7 +231,7 @@ function BookingForm({ handleSubmit }: any, ref) {
         setValue('journeys.1.adult', +(searchParams.get('adult') ?? 1));
         setValue('journeys.1.child', +(searchParams.get('child') ?? 0));
         setValue('journeys.1.infant', +(searchParams.get('infant') ?? 0));
-        setValue('journeys.1.bagMedium', +(searchParams.get('bags') ?? 0));
+        setValue('journeys.1.bagMedium', +(searchParams.get('bags') ?? 1));
         setValue('journeys.1.stops.departure.date', moment(searchParams.get('flight2[date]')));
         setValue('journeys.1.stops.departure.meetingDate', moment(searchParams.get('flight2[date]')));
         setValue('journeys.1.stops.departure.terminalId', secondDepartureTerminal);
@@ -291,6 +308,7 @@ function BookingForm({ handleSubmit }: any, ref) {
     width: '100%',
     height: '100%',
   }}>
+        <SelectFlight ref={flightRef} onClose={handleOnFlightSelect}/>
         <Box sx={{
           height: '50vh',
           backgroundBlendMode: 'overlay',
@@ -322,7 +340,7 @@ function BookingForm({ handleSubmit }: any, ref) {
             </Box>
         </Box>
         <PaddedBox>
-            <CardContent sx={{ p: '2.5rem!important' }}>
+            <CardContent sx={{ p: { md: '2.5rem!important', xs: 0 } }}>
                 <Box>
                     <Box mb={5}>
                         <FormControl>
@@ -368,7 +386,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                         </FormControl>
                         <Box mb={4}/>
                         <Grid container spacing={6}>
-                            <Grid md={6} item>
+                            <Grid md={6} xs={12} item>
                                 <Controller
                                     control={control}
                                     {...register('journeys.0.flight')}
@@ -383,7 +401,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                     }
                                 />
                             </Grid>
-                            <Grid md={2} item>
+                            <Grid md={2} xs={12} item>
                                 <Controller
                                     control={control}
                                     {...register('journeys.0.stops.departure.date')}
@@ -392,12 +410,13 @@ function BookingForm({ handleSubmit }: any, ref) {
                                         field.value = moment(field.value);
                                       }
                                       return <DatePicker
+                                            sx={{ width: { xs: '100%', md: 'inherit' } }}
                                             shouldDisableDate={shouldDisableDate}
                                             format={'MMMM Do YYYY'}
                                             label={translate('flight_info.departure_date')}
                                             disablePast
                                             slots={{
-                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                              openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }}/>,
                                             }}
                                             slotProps={{
                                               textField: (params) => <TextField {...params} fullWidth
@@ -413,12 +432,12 @@ function BookingForm({ handleSubmit }: any, ref) {
                                 />
 
                             </Grid>
-                            <Grid md={2} item>
+                            <Grid md={2} xs={12} item>
                                 <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant}
                                                   bags={+bagMedium}
                                                   main="adult" label={'adult'}/>
                             </Grid>
-                            <Grid md={2} item>
+                            <Grid md={2} xs={12} item>
                                 <PassengersPicker onChange={handlePax} adult={+adult} child={+child} infant={+infant}
                                                   bags={+bagMedium}
                                                   main="bags" label={'bags'}/>
@@ -430,7 +449,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                                      sx={{ borderColor: 'grey.200' }}>
                         <TicketContent>
                             <Grid container>
-                                <Grid md={1} textAlign={'left'}>
+                                <Grid md={1} xs={12} textAlign={'left'}>
 
                                     <Box textAlign={'left'}>
                                         <CsTypography
@@ -452,7 +471,8 @@ function BookingForm({ handleSubmit }: any, ref) {
                                               .format('LL')}</CsTypography>
                                     </Box>
                                 </Grid>
-                                <Grid md={10} textAlign={'center'} position={'relative'}>
+                                <Grid md={10} xs={12} textAlign={'center'} position={'relative'}
+                                      sx={{ my: { xs: 10, md: 0 } }}>
                                     <PulsingBlob right={20} top={10}/>
                                     <Box borderTop={'dashed 1px #ccc'}
                                          textAlign={'center'}
@@ -472,13 +492,13 @@ function BookingForm({ handleSubmit }: any, ref) {
                                     <PulsingBlob left={0} top={10}/>
 
                                     <Box display={'inline-block'} mt={3}>
-                                        <CsTypography size={'tinyText'} >{firstFlightDuration}</CsTypography>
+                                        <CsTypography size={'tinyText'}>{firstFlightDuration}</CsTypography>
                                         <Box mb={1}/>
                                         <CsTypography translate={false}
                                                       weight={'bold'}>{firstFlightDetails.carrierFsCode} {firstFlightDetails.flightNumber}</CsTypography>
                                     </Box>
                                 </Grid>
-                                <Grid md={1} textAlign={'right'}>
+                                <Grid md={1} xs={12} textAlign={'right'}>
 
                                     <Box textAlign={'right'}>
                                         <CsTypography
@@ -506,7 +526,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                     </Ticket>
                         <Box mb={5}/>
                         <Grid container spacing={10}>
-                            <Grid item md={6}>
+                            <Grid item md={6} xs={12}>
                                 <CsTypography size={'extraSmall'}>departure</CsTypography>
                                 <CsTypography style={{ marginLeft: 4 }} size={'extraSmall'}>terminal</CsTypography>
                                 <Box mb={3}/>
@@ -517,7 +537,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                       value: terminal.id,
                                     }))}/>
                             </Grid>
-                            <Grid item md={6}>
+                            <Grid item md={6} xs={12}>
                                 <CsTypography size={'extraSmall'}>arrival</CsTypography>
                                 <CsTypography size={'extraSmall'} style={{ marginLeft: 4 }}>terminal</CsTypography>
                                 <Box mb={3}/>
@@ -544,7 +564,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                         <Box mb={5}>
                             <Box mb={4}/>
                             <Grid container spacing={6}>
-                                <Grid md={6} item>
+                                <Grid md={6} xs={12} item>
                                     <Controller
                                         control={control}
                                         {...register('journeys.1.flight')}
@@ -559,7 +579,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                         }
                                     />
                                 </Grid>
-                                <Grid md={2} item>
+                                <Grid md={2} xs={12} item>
                                     <Controller
                                         control={control}
                                         defaultValue={flight2DepartureDate}
@@ -570,12 +590,14 @@ function BookingForm({ handleSubmit }: any, ref) {
                                           }
 
                                           return <DatePicker
+                                                sx={{ width: { xs: '100%', md: 'inherit' } }}
                                                 shouldDisableDate={shouldDisableDate}
                                                 format={'MMMM Do YYYY'}
                                                 label={'Departure Date'}
                                                 disablePast
                                                 slots={{
-                                                  openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }} />,
+                                                  openPickerIcon: () => <CalendarMonthIcon
+                                                        sx={{ color: 'primary.main' }}/>,
                                                 }}
                                                 slotProps={{
                                                   textField: (params) => <TextField {...params} fullWidth
@@ -597,7 +619,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                                           sx={{ borderColor: 'grey.200' }}>
                             <TicketContent>
                                 <Grid container>
-                                    <Grid md={1} textAlign={'left'}>
+                                    <Grid md={1} xs={12} textAlign={'left'}>
 
                                         <Box textAlign={'left'}>
                                             <CsTypography
@@ -616,7 +638,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                                   .format('LL')}</CsTypography>
                                         </Box>
                                     </Grid>
-                                    <Grid md={10} textAlign={'center'} position={'relative'}>
+                                    <Grid md={10} xs={12} textAlign={'center'} position={'relative'}>
                                         <PulsingBlob right={20} top={10}/>
                                         <Box borderTop={'dashed 1px #ccc'}
                                              textAlign={'center'}
@@ -642,7 +664,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                                 weight={'bold'}>{secondFlightDetails.carrierFsCode} {secondFlightDetails.flightNumber}</CsTypography>
                                         </Box>
                                     </Grid>
-                                    <Grid md={1} textAlign={'right'}>
+                                    <Grid md={1} xs={12} textAlign={'right'}>
 
                                         <Box textAlign={'right'}>
                                             <CsTypography
@@ -740,7 +762,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                           handleSubmit();
                         }}
                         loading={loading}
-                        disabled={!isConnectionFlight && stopType === 'connection'}>buttons.add_service_cart</GButton>
+                        disabled={(!isConnectionFlight && stopType === 'connection') || (journeys?.length && !isServiceAdded(journeys))}>buttons.add_service_cart</GButton>
                 </Box>
 
             </CardContent>

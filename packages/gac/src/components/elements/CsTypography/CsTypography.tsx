@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { TypographyProps } from '@mui/system';
 import { CommonProps } from '@mui/material/OverridableComponent';
 import translateText from '@/services/translateHelper';
-import { Skeleton } from '@mui/material';
+import { Skeleton, useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 
 export interface CsTypographyProps extends TypographyProps, CommonProps {
     children: string | ReactNode;
@@ -78,7 +79,7 @@ const getFontWeight = (currentWeight: string | undefined | number) => {
       return {};
   }
 };
-const getFontSize = (currentSize: string | undefined | number) => {
+const getFontSize = (currentSize: string | undefined | number, matchDownMd:boolean, matchDownLg:boolean) => {
   switch (currentSize) {
     case 'tinyText':
       return { fontSize: '0.875rem' }; // 14px
@@ -89,19 +90,19 @@ const getFontSize = (currentSize: string | undefined | number) => {
     case 'small':
       return { fontSize: '1.125rem' }; // 18px
     case 'smallish':
-      return { fontSize: '1.25rem' }; // 20px
+      return { fontSize: matchDownMd ? '1rem' : '1.25rem' }; // 20px
     case 'regular':
       return { fontSize: '1.375rem' }; // 22px
     case 'medium':
-      return { fontSize: '1.5625rem' }; // 25px
+      return { fontSize: matchDownMd ? '1rem' : '1.5625rem' }; // 45px
     case 'mediumLarge':
       return { fontSize: '1.875rem' }; // 30px
     case 'large':
-      return { fontSize: '2.8125rem' }; // 45px
+      return { fontSize: matchDownMd ? '1.5rem' : '2.8125rem' }; // 45px
     case 'extraLarge':
       return { fontSize: '3.4375rem' }; // 55px
     case 'giant':
-      return { fontSize: '4.375rem' }; // 70px
+      return { fontSize: matchDownLg ? '3.5rem' : '4.375rem' }; // 70px
     case 'massive':
       return { fontSize: '4.4375rem' }; // 71px
     case 'huge':
@@ -123,6 +124,9 @@ const CsTypography = ({
 }: CsTypographyProps) => {
   const [content, setContent] = useState<React.ReactNode | string>('');
   const [loading, setLoading] = useState(true);
+  const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
+  const matchDownLg = useMediaQuery(theme.breakpoints.down('lg'));
 
   const {
     t,
@@ -132,7 +136,7 @@ const CsTypography = ({
   const updatedProps = {
     ...otherProps,
     ...getFontWeight(weight),
-    ...getFontSize(size),
+    ...getFontSize(size, matchDownMd, matchDownLg),
   };
 
   useEffect(() => {

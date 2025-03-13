@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { debounce } from '@mui/material/utils';
 import Country from 'gac/src/components/elements/Country';
 import Autocomplete from '@mui/material/Autocomplete';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 export default function Passenger({
@@ -17,7 +17,7 @@ export default function Passenger({
   const [lastName, setLastName] = useState('');
   const [pnr, setPnr] = useState('');
   const [classType, setClassType] = useState('Business Class');
-  const [nameSign, setNameSign] = useState('');
+  const [signage, setSignage] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [phoneCountryCode, setPhoneCountryCode] = useState(null);
   const [passengers, setPassengers] = useState([]);
@@ -38,7 +38,7 @@ export default function Passenger({
     setLastName(passenger.surname ?? passenger.lastName);
     setPhoneNumber(passenger?.contacts?.find((item) => item.type === 'phone')?.value ?? '');
 
-    setNameSign(passenger.signage ?? '');
+    setSignage(passenger.signage ?? '');
     setPnr(passenger.pnr ?? '');
   };
   const get = useCallback(() => {
@@ -67,7 +67,7 @@ export default function Passenger({
       lastName,
       pnr,
       classType,
-      nameSign,
+      signage,
       phoneNumber,
       phoneCountryCode: phoneCountryCode?.dial_code,
       type,
@@ -75,14 +75,14 @@ export default function Passenger({
     return () => {
       debouncedOnChange.clear();
     };
-  }, [classType, firstName, lastName, nameSign, phoneNumber, phoneCountryCode, pnr]);
+  }, [classType, firstName, lastName, signage, phoneNumber, phoneCountryCode, pnr]);
 
   useEffect(() => {
     setFirstName(value?.firstName);
     setLastName(value?.lastName);
     setPnr(value?.pnr);
     setClassType(value?.classType ?? 'Business Class');
-    setNameSign(value?.nameSign);
+    setSignage(value?.signage);
     setPhoneNumber(value?.phoneNumber);
     // setPhoneCountryCode(value?.phoneCountryCode);
   }, [value]);
@@ -93,7 +93,7 @@ export default function Passenger({
             </CsTypography>
             <Box mb={2}/>
             <Grid container spacing={8}>
-                {booker && <Grid md={12} item>
+                {booker && <Grid md={12} xs={12} item>
                     <Autocomplete
                         onChange={(e, value) => onPassengerSelect(value)}
                         fullWidth
@@ -111,7 +111,7 @@ export default function Passenger({
                         )}
                     />
                 </Grid>}
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>First Name</CsTypography>}
@@ -126,7 +126,7 @@ export default function Passenger({
                         title={errors?.firstName?.message}
                     />
                 </Grid>
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>Last Name</CsTypography>}
@@ -141,7 +141,7 @@ export default function Passenger({
                         title={errors?.lastName?.message}
                     />
                 </Grid>
-                <Grid md={6} item>
+                <Grid md={6} xs={12} item>
                     <TextField
                         variant="standard"
                         label={'PNR'}
@@ -156,7 +156,7 @@ export default function Passenger({
                         title={errors?.pnr?.message}
                     />
                 </Grid>
-                <Grid md={6} item>
+                <Grid md={6} xs={12} item>
                     <CsBaseSelect
                         value={classType}
                         variant="standard"
@@ -182,24 +182,24 @@ export default function Passenger({
                     />
                 </Grid>
 
-                <Grid md={12} item>
+                <Grid md={12} xs={12} item>
                     <TextField
                         variant="standard"
                         label={<CsTypography>Name Sign</CsTypography>}
                         color={'secondary'}
                         fullWidth
                         size={'medium'}
-                        value={nameSign}
+                        value={signage}
                         onChange={(e) => {
-                          setNameSign(e.target.value);
+                          setSignage(e.target.value);
                         }}
-                        error={!!errors?.nameSign}
-                        title={errors?.nameSign?.message}
+                        error={!!errors?.signage}
+                        title={errors?.signage?.message}
                     />
                 </Grid>
                 {type === 'adult'
                   ? <>
-                        <Grid md={4} item>
+                        <Grid md={4} xs={12} item>
                             <Country
                                 autocompleteProps={{
                                   defaultValue: phoneCountryCode,
@@ -214,7 +214,7 @@ export default function Passenger({
                                 title={errors?.phoneCountryCode?.message}
                             />
                         </Grid>
-                        <Grid md={8} item>
+                        <Grid md={8} xs={12} item>
                             <TextField
                                 variant="standard"
                                 label={<CsTypography>Phone Number</CsTypography>}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import request from '@/services/request';
+import request from 'gac/src/services/request';
 import {
   Autocomplete, Box, CircularProgress, Skeleton, TextField,
 } from '@mui/material';

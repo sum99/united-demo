@@ -9,7 +9,9 @@ import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/autoplay';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import { CardContent, CardMedia, Stack } from '@mui/material';
+import {
+  CardContent, CardMedia, Stack, useMediaQuery,
+} from '@mui/material';
 import Image from 'next/image';
 import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
@@ -40,6 +42,7 @@ const ReviewCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 export default function FeaturedServices(props: BoxOwnProps) {
   const swiperRef = useRef(null);
   const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
         <Box
@@ -109,7 +112,7 @@ export default function FeaturedServices(props: BoxOwnProps) {
                     }}
                     modules={[Autoplay, Pagination, Navigation]}
                     pagination={{ clickable: true }}
-                    slidesPerView={4}
+                    slidesPerView={matchDownMd ? 1 : 4}
                     spaceBetween={30}
                     autoplay={{
                       delay: 2000,

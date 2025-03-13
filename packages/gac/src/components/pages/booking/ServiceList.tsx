@@ -7,7 +7,7 @@ import {
   Alert,
   Box,
   ImageListItem as MuiImageListItem,
-  Snackbar,
+  Snackbar, useMediaQuery,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
@@ -77,6 +77,7 @@ export default function ServiceList({
   const journey: JourneyType = watch('journeys.0', null);
   const helpRef = useRef(null);
   const theme = useTheme();
+  const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
 
   const fixFields = (serviceItems: any) => serviceItems.map((service: any) => {
     const updatedFields = service.fields.map((field: any) => {
@@ -156,7 +157,7 @@ export default function ServiceList({
   }, [terminal]);
 
   useEffect(() => {
-    if (services.length) {
+    if (services.length && terminal) {
       getRate(terminal, fixFields(services))
         .then((a) => {
           setRates(a);
@@ -220,7 +221,7 @@ export default function ServiceList({
                     </Alert>
 
                 </Snackbar>
-                <ImageList cols={4} rowHeight={300} gap={20}>
+                <ImageList cols={matchDownMd ? 2 : 4} rowHeight={300} gap={20}>
                     {services.map((item) => (
                         <ImageListItem key={item.service.title}
                                        onClick={() => handleAdd(item)}
@@ -281,7 +282,7 @@ export default function ServiceList({
                                     </CsTypography>
                                     <Box/>
                                     <CsTypography size={'extraSmall'} weight={'bold'}
-                                                  color={'white.main'}>{rates?.[item.service.id]?.price} {rates?.[item.service.id]?.currency.code}</CsTypography>
+                                                  color={'white.main'}>{rates?.[item.service.id]?.price ? `${rates?.[item.service.id]?.price} ${rates?.[item.service.id]?.currency.code}` : ''}</CsTypography>
                                 </Box>
 
                             </Box>

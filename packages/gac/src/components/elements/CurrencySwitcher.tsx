@@ -45,7 +45,7 @@ export default function CurrencySwitcher(props: any) {
       setCurrencies(data);
     });
     getUserCountry().then((a) => {
-      setCurrentCurrency(getCountryCurrency(a.country)?.id ?? 'USD');
+      setCurrentCurrency(getCountryCurrency(a?.country)?.id ?? 'USD');
     });
   }, []);
 
