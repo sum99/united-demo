@@ -1,9 +1,9 @@
-name: Deploy to Testing
+name: Deploy to China
 
 on:
   push:
     branches:
-      - china
+      - china-dev
 jobs:
   set-envs:
     name: Set each .env.local files
@@ -24,24 +24,24 @@ jobs:
       - name: Create Archive
         run: |
           tar --exclude='packages/fcc' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss' --exclude='packages/gac' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
-      - name: Upload to the Server ${{ vars.CHINA_HOST }}
+      - name: Upload to the Server ${{ vars.CHINA_DEV_HOST }}
         uses: appleboy/scp-action@master
         with:
-          host: ${{ vars.CHINA_HOST }}
-          username: ${{ vars.CHINA_USER }}
-          port: ${{ vars.CHINA_PORT }}
-          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          host: ${{ vars.CHINA_DEV_HOST }}
+          username: ${{ vars.CHINA_DEV_USER }}
+          port: ${{ vars.CHINA_DEV_PORT }}
+          key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           source: web-all.tar.gz
-          target: /home/${{ vars.CHINA_USER }}/web-all/upload
+          target: /home/${{ vars.CHINA_DEV_USER }}/web-all/upload
       - name: Extract files to release
         uses: appleboy/ssh-action@master
         env:
-          BASE_PATH: /home/${{ vars.CHINA_USER }}/web-all
+          BASE_PATH: /home/${{ vars.CHINA_DEV_USER }}/web-all
         with:
-          host: ${{ vars.CHINA_HOST }}
-          username: ${{ vars.CHINA_USER }}
-          port: ${{ vars.CHINA_PORT }}
-          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          host: ${{ vars.CHINA_DEV_HOST }}
+          username: ${{ vars.CHINA_DEV_USER }}
+          port: ${{ vars.CHINA_DEV_PORT }}
+          key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           envs: BASE_PATH
           script: |
             mkdir -p "${BASE_PATH}"/release
@@ -57,10 +57,10 @@ jobs:
       - name: Restart
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ vars.CHINA_HOST }}
-          username: ${{ vars.CHINA_USER }}
-          port: ${{ vars.CHINA_PORT }}
-          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          host: ${{ vars.CHINA_DEV_HOST }}
+          username: ${{ vars.CHINA_DEV_USER }}
+          port: ${{ vars.CHINA_DEV_PORT }}
+          key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           script: |
             sudo service nginx restart
             pm2 ps
@@ -73,11 +73,11 @@ jobs:
       - name: Remove temp files
         uses: appleboy/ssh-action@master
         with:
-          host: ${{ vars.CHINA_HOST }}
-          username: ${{ vars.CHINA_USER }}
-          port: ${{ vars.CHINA_PORT }}
-          key: ${{ vars.CHINA_PRIVATE_KEY }}
+          host: ${{ vars.CHINA_DEV_HOST }}
+          username: ${{ vars.CHINA_DEV_USER }}
+          port: ${{ vars.CHINA_DEV_PORT }}
+          key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           script: |
-            rm -rf /home/${{ vars.CHINA_USER }}/web-all/upload
-            rm -rf /home/${{ vars.CHINA_USER }}/web-all/release/web-all.tar.gz
+            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all/upload
+            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all/release/web-all.tar.gz
 
