@@ -15,9 +15,9 @@ jobs:
           node-version: '20.x'
       - name: Build the app
         env:
-          CHINA_ENV: ${{ vars.CHINA_ENV }}
+          CHINA_DEV_ENV: ${{ vars.CHINA_DEV_ENV }}
         run: |
-          echo $CHINA_ENV >> "packages/chn/.env.local"
+          echo $CHINA_DEV_ENV >> "packages/chn/.env.local"
           
           yarn --ignore-scripts 
           npx lerna run build --scope=chn
