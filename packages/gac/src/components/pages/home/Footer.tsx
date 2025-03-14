@@ -144,7 +144,7 @@ export default function Footer(props) {
 
         <Box bgcolor={'secondary.light'} p={6.5}>
             <CsTypography component={'div'} textAlign={'center'} color={'white.main'}
-                          variable={{ year: 2024 }}>copyright</CsTypography>
+                          variable={{ year: 2025 }}>copyright</CsTypography>
         </Box>
 
     </>;
