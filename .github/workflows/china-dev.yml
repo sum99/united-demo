@@ -23,7 +23,7 @@ jobs:
           npx lerna run build --scope=chn
       - name: Create Archive
         run: |
-          tar --exclude='packages/fcc' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss' --exclude='packages/gac' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+          tar --exclude='packages/fcc' --exclude='packages/gac' --exclude='packages/hys' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss'  --exclude='web-all.tar.gz' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
       - name: Upload to the Server ${{ vars.CHINA_DEV_HOST }}
         uses: appleboy/scp-action@master
         with:
