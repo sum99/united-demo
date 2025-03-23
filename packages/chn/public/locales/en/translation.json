@@ -11,7 +11,7 @@
     "placeholder": "Enter Your Flight Number e.g. UA918",
     "departure_date": "Departure Date",
     "departure_date_info": "Original flight departure date"
-  },
+  }, 
   "adult": "Adult(s)",
   "child": "Child",
   "infant": "Infant",
@@ -39,7 +39,7 @@
     "why_choose_us": {
       "title": "Why Choose GAC",
       "seamless_travel": "SEAMLESS TRAVEL DEFINED",
-      "seamless_travel_description": "Welcome to the VIP world of Global Airport Concierge. With concierge services available at over 35 Indian airports and 1000 international airports.",
+      "seamless_travel_description": "Welcome to the VIP world of Global Airport Concierge. With concierge services available at over 1000 international airports.",
       "deals": "DEALS FOR EVERY BUDGET",
       "deals_description": "Incredible prices on VIP Meet and Assist, Lounge, Chauffeur and other passenger services worldwide.",
       "personalized_services": "PERSONALISED SERVICES",
