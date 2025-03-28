@@ -85,9 +85,9 @@ export const ancillaryServices = [
     description: 'Our service is fully customizable, and our concierge greeters are there to help you with anything you may need – from surprise gifts and last-minute purchases to various travel services. We can arrange for a number of items including but not limited to flowers, chocolates, phone chargers, newspapers, sim cards, coffee and more. Whether you wish to book a buggy to take you through the terminal, a spa treatment, or a table in an exclusive airport restaurant, let our team know and we can ensure you enjoy a truly special airport experience!',
   },
   {
-    title: 'Travelzen Visa Services',
-    imageUrl: '/service_image/travelzen_visa_services.jpg',
-    description: 'Global Airport Concierge partner Travelzen Visa is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs.',
+    title: 'CIBT Visa',
+    imageUrl: '/service_image/cibt_visa.jpg',
+    description: 'Global Airport Concierge partner CIBT Visa is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs.',
   },
   {
     title: 'Airside Limo',
@@ -133,7 +133,7 @@ export function allServicesOrder() {
       title: 'Tax Reclaim',
     },
     {
-      title: 'Travelzen Visa Services',
+      title: 'CIBT Visa',
     },
     {
       title: 'Meeting and Conference Rooms',
