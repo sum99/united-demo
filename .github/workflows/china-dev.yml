@@ -13,17 +13,22 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: '20.x'
-#      - name: Build the app
-#        env:
-#          CHINA_DEV_ENV: ${{ vars.CHINA_DEV_ENV }}
-#        run: |
-#          echo $CHINA_DEV_ENV >> "packages/chn/.env.local"
-#
-#          yarn --ignore-scripts
-#          npx lerna run build --scope=chn
-      - name: Create Archive
+      - name: Build the app
+        env:
+          CHINA_DEV_ENV: ${{ vars.CHINA_DEV_ENV }}
         run: |
-          tar --exclude='packages/fcc' --exclude='packages/gac' --exclude='packages/hys' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss'  --exclude='web-all.tar.gz' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+          echo $CHINA_DEV_ENV >> "packages/chn/.env.local"
+          
+          yarn --ignore-scripts 
+          npx lerna run build --scope=chn
+      - name: Create Archive for CHN
+        run: |
+          tar -czf web-chn.tar.gz \
+            -C packages/chn \
+            .next \
+            public \
+            package.json \
+            package-lock.json
       - name: Upload to the Server ${{ vars.CHINA_DEV_HOST }}
         uses: appleboy/scp-action@v0.1.7
         with:
