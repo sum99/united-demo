@@ -26,8 +26,7 @@ jobs:
           tar -czf web-chn.tar.gz \
             packages/chn/.next \
             packages/chn/public \
-            packages/chn/package.json \
-            packages/chn/package-lock.json \
+            packages/chn/package.json \ 
             packages/chn/node_modules
       - name: Upload to the Server ${{ vars.CHINA_DEV_HOST }}
         uses: appleboy/scp-action@v0.1.7
