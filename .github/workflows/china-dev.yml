@@ -24,11 +24,11 @@ jobs:
       - name: Create Archive for CHN
         run: |
           tar -czf web-chn.tar.gz \
-            -C packages/chn \
-            .next \
-            public \
-            package.json \
-            package-lock.json
+            packages/chn/.next \
+            packages/chn/public \
+            packages/chn/package.json \
+            packages/chn/package-lock.json \
+            packages/chn/node_modules
       - name: Upload to the Server ${{ vars.CHINA_DEV_HOST }}
         uses: appleboy/scp-action@v0.1.7
         with:
