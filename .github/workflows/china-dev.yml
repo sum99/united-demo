@@ -29,8 +29,8 @@ jobs:
         with:
           host: ${{ vars.CHINA_DEV_HOST }}
           username: ${{ vars.CHINA_DEV_USER }}
-          port: ${{ vars.CHINA_DEV_PORT }}
           key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
+          port: ${{ vars.CHINA_DEV_PORT }}
           source: web-all.tar.gz
           target: /home/${{ vars.CHINA_DEV_USER }}/web-all/upload
       - name: Extract files to release
