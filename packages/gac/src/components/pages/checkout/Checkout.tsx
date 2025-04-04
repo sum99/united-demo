@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { clearCart, getBooking } from 'gac/src/services/booking/booking';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import { Box } from '@mui/material';
+import { Box, Container } from '@mui/material';
 import request from 'gac/src/services/request';
 import { useRouter } from 'next/navigation';
+import AliPayment from 'gac/src/components/pages/checkout/AliPayment';
 
 export default function Checkout({ bookingId }) {
   const [booking, setBooking] = useState<number | null>(null);
@@ -39,7 +40,7 @@ export default function Checkout({ bookingId }) {
 
   return <>
         <Box p={4} sx={{ maxWidth: 'sm' }}>
-            {booking.company?.roles?.includes('customer') && booking.company?.paymentType
+            {process?.env?.NEXT_PUBLIC_CLIENT === 'CN' ? <AliPayment booking={booking} /> : booking.company?.roles?.includes('customer') && booking.company?.paymentType
               ? <CsTypography component="div" align="center">
                     <GButton
                         disabled={loading}

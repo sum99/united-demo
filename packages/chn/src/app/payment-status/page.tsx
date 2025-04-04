@@ -1,12 +1,44 @@
 'use client';
 
-import { Box } from '@mui/material';
-import React from 'react';
+import { Box, Container } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
+import { useSearchParams } from 'next/navigation';
+import request from 'gac/src/services/request';
 
 export default function Booking() {
+  const [loading, setLoading] = useState(true);
+  const searchParams = useSearchParams();
+  const data = Object.fromEntries(searchParams.entries());
+  const [booking, setBooking]: any = useState({});
+  const validate = () => {
+    setLoading(true);
+
+    return request({
+      path: 'alipay/return',
+      method: 'POST',
+      data,
+    })
+      .then((res) => {
+        setBooking(res.data.data.booking);
+      })
+      .catch((error) => {
+        setBooking(null);
+        // window.location.replace('/');
+      })
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    validate();
+  }, []);
+
+  if (loading || !booking) {
+    return (<Container sx={{ mt: 30 }}>Loading...</Container>);
+  }
+
   return <div style={{ width: '100%', height: '100%', textAlign: 'center' }}>
         <Box sx={{
           height: '30vh',
