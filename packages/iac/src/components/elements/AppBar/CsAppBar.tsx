@@ -6,7 +6,7 @@ import Toolbar from '@mui/material/Toolbar';
 import React, { useEffect, useState } from 'react';
 import TallLogo from '@/components/elements/Logos/TallLogo';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocalization';
+import CsLocalization from '@/components/elements/CsLocalization/CsLocalization';
 import Link from 'next/link';
 import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';

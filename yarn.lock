@@ -930,6 +930,11 @@
   resolved "https://registry.npmjs.org/@nx/nx-linux-x64-gnu/-/nx-linux-x64-gnu-19.4.2.tgz"
   integrity sha512-hyf0cDZ3rAM8WERZ/M82v1rnf6oO1X+xwYq363Qx04SufU+Knto7xHGndLNkx2i18+UtCoEr4ZhDYrIb8ZWHww==
 
+"@nx/nx-linux-x64-musl@19.4.2":
+  version "19.4.2"
+  resolved "https://registry.npmjs.org/@nx/nx-linux-x64-musl/-/nx-linux-x64-musl-19.4.2.tgz"
+  integrity sha512-XbKut3RTb04FNA0diDhO/OM8DgqaWaaXhyybRocfhITxH+mPQBZPUs/NM3xeQCrzlGjwrBYxt+Y9Ep8Ftgd/MA==
+
 "@octokit/auth-token@^3.0.0":
   version "3.0.4"
   resolved "https://registry.npmjs.org/@octokit/auth-token/-/auth-token-3.0.4.tgz"
@@ -2828,7 +2833,7 @@ chardet@^0.7.0:
   resolved "https://registry.npmjs.org/chardet/-/chardet-0.7.0.tgz"
   integrity sha512-mT8iDcrh03qDGRRmoA2hmBJnxpllMR+0/0qlzjqZES6NdiWDcZkCNAk4rPFZ9Q85r27unkiNNg8ZOiwZXBHwcA==
 
-"chn@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/chn":
+"chn@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/chn":
   version "0.1.0"
   resolved "file:packages/chn"
   dependencies:
@@ -4152,7 +4157,7 @@ fastq@^1.6.0:
   dependencies:
     reusify "^1.0.4"
 
-"fcc@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/fcc":
+"fcc@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/fcc":
   version "0.0.0"
   resolved "file:packages/fcc"
   dependencies:
@@ -4363,7 +4368,7 @@ functions-have-names@^1.2.3:
   resolved "https://registry.npmjs.org/functions-have-names/-/functions-have-names-1.2.3.tgz"
   integrity sha512-xckBUXyTIqT97tq2x2AMb+g163b5JFysYk0x4qxNFwbfQkmNZoiRHb6sPzI9/QV33WeuvVYBUIiD4NzNIyqaRQ==
 
-"gac@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/gac":
+"gac@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/gac":
   version "0.1.0"
   resolved "file:packages/gac"
   dependencies:
@@ -4411,7 +4416,7 @@ functions-have-names@^1.2.3:
     react-i18next "^14.0.5"
     react-number-format "^5.4.0"
     sharp "^0.33.4"
-    swiper "^11.1.1"
+    swiper "^11.2.5"
     yarn "^1.22.22"
     yup "^1.4.0"
 
@@ -4846,7 +4851,7 @@ human-signals@^2.1.0:
   resolved "https://registry.npmjs.org/human-signals/-/human-signals-2.1.0.tgz"
   integrity sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==
 
-"hys@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/hys":
+"hys@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/hys":
   version "0.0.0"
   resolved "file:packages/hys"
   dependencies:
@@ -4875,7 +4880,7 @@ i18next@^23.10.0, "i18next@>= 23.2.3":
   dependencies:
     "@babel/runtime" "^7.23.2"
 
-"iac@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/iac":
+"iac@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/iac":
   version "0.0.0"
   resolved "file:packages/iac"
   dependencies:
@@ -5955,7 +5960,7 @@ map-obj@5.0.0:
   resolved "https://registry.npmjs.org/map-obj/-/map-obj-5.0.0.tgz"
   integrity sha512-2L3MIgJynYrZ3TYMriLDLWocz15okFakV6J12HXvMXDHui2x/zgChzg1u9mFFGbbGWE+GsLpQByt4POb9Or+uA==
 
-"mcs@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/mcs":
+"mcs@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/mcs":
   version "0.1.0"
   resolved "file:packages/mcs"
   dependencies:
@@ -8628,7 +8633,7 @@ uri-js@^4.2.2:
   dependencies:
     punycode "^2.1.0"
 
-"uss@file:/home/malinda/dev/GAC/gac-web-monorepo/packages/uss":
+"uss@file:/home/malinda/dev/GAC/Web/New/GAC/gac-web-monorepo/packages/uss":
   version "0.0.0"
   resolved "file:packages/uss"
   dependencies:

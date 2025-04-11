@@ -15,13 +15,12 @@ const options = [
   { code: 'en', name: 'English' },
   { code: 'de', name: 'Deutsch' },
   { code: 'es', name: 'Español' },
-  { code: 'fr', name: 'Français' },
-  { code: 'pt', name: 'Português' },
   { code: 'ja', name: '日本語' },
-  { code: 'mr', name: 'मराठी' },
-  { code: 'ar', name: 'العربية' },
   { code: 'zh-cn', name: '简体中文' },
-  { code: 'ru', name: 'Русский' },
+  { code: 'hi', name: 'Hindi' },
+  { code: 'ta', name: 'Tamil' },
+  { code: 'te', name: 'Telugu' },
+  { code: 'ml', name: 'Malayalam' },
 ];
 
 export default function CsLocalization() {
