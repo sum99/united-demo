@@ -56,10 +56,11 @@ jobs:
           key: ${{ vars.DEV_PRIVATE_KEY }}
           envs: BASE_PATH
           script: |
+            pm2 delete web-fcc web-gac web-hys web-iac web-chn web-uss
+            rm -rf "${BASE_PATH}/release/"*
             mkdir -p "${BASE_PATH}"/release
             tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
-            pm2 delete web-fcc web-gac web-hys web-iac web-chn web-uss
             pm2 start "npx lerna run start --scope=fcc" --name 'web-fcc' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=gac" --name 'web-gac' --max-memory-restart 4000M
             pm2 start "npx lerna run start --scope=hys" --name 'web-hys' --max-memory-restart 4000M
