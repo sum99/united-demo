@@ -3,7 +3,7 @@
 module.exports = {
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'de', 'es', 'fr', 'pt', 'ja', 'mr', 'ar', 'zh-CN', 'ru'],
+    locales: ['en', 'de', 'es', 'fr', 'pt', 'ja', 'mr', 'ar', 'zh-CN', 'ru','hi','ta','te','ml'],
     localeDetection: false,
   },
 };
