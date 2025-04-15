@@ -6,6 +6,7 @@ import Footer from '@/components/pages/home/Footer';
 import { Box, Typography } from '@mui/material';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Partners from 'gac/src/components/pages/home/Partners';
+import { translate } from '@/lib/i18n';
 
 export default function Booking() {
   return <>
@@ -45,22 +46,16 @@ export default function Booking() {
         }}>
             <Box sx={{ marginBottom: 10 }}>
                 <Typography paragraph>
-                    We have been operating the United Signature Service on behalf of United Airlines for years and have
-                    supported their partnerships through package deals with Marriot and helicopter companies, as well as
-                    organized pop-up services for their major sponsored events.
+                   {translate("partnerships.united_experience")}
                 </Typography>
                 <Typography paragraph>
-                    We have also done similar arrangements for international services for Emirates, as well as partnered
-                    with a multitude of travel companies and associations, providing services across the globe through
-                    our travel agent network.
+                {translate("partnerships.international_partners")}
                 </Typography>
                 <Typography paragraph>
-                    Furthermore, we have worked with card providers, financial institutions and banks, providing
-                    passenger services to their members.
+                {translate("partnerships.financial_partners")}
                 </Typography>
                 <Typography paragraph>
-                    Our partnerships are fulfilled by our state-of-the-art technology, dedicated 24/7 support team and
-                    personalized account management.
+                {translate("partnerships.technology_support")}
                 </Typography>
             </Box>
 

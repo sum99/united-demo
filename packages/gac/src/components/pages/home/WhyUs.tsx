@@ -66,9 +66,8 @@ const items = [
     icon: <ChatBubbleIcon fontSize="large" color={'secondary'}/>,
     title: translate('home.why_choose_us.support'),
     description: <CsTypography><CsTypography>home.why_choose_us.support_description</CsTypography> <br/>
-            US: +1-866-662-4952 <br/>
-            UK: +44-8000-124-007 <br/>
-            IN: +91-000-800-919-0604</CsTypography>,
+             +86-21-6276-8326 <br/>
+</CsTypography>,
   },
 ];
 

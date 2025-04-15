@@ -1,19 +1,23 @@
 {
-  "gac": "全球机场礼宾服务",
+  "gac": "全球机场礼宾",
+  "US":"美国",
+  "UK":"英国",
+  "IN":"印度",
+  "CH":"中国",
   "header": {
-    "home": "首页",
+    "home": "主页",
     "about_us": "关于我们",
     "services": "服务",
     "corporate_signup": "企业注册",
     "contact_us": "联系我们"
   },
   "flight_info": {
-    "placeholder": "输入您的航班号，例如EK1",
+    "placeholder": "输入您的航班号，例如：UA918",
     "departure_date": "出发日期",
     "departure_date_info": "原始航班出发日期"
   },
   "adult": "成人",
-  "child": "儿童",
+  "child": "儿童", 
   "infant": "婴儿",
   "bags": "行李",
   "search": "搜索",
@@ -21,19 +25,20 @@
   "arrival": "到达",
   "departure": "出发",
   "terminal": "航站楼",
-  "connection": "连接",
+  "connection": "转机",
   "booking": "预订",
   "cart": "购物车",
   "flight": "航班",
+  "Submit":"提交",
   "services": {
-    "meet_assist": "迎宾服务",
+    "meet_assist": "迎接和协助服务",
     "porter_service": "行李搬运服务",
     "fast_track": "快速通道",
-    "lounge_access": "休息室进入",
-    "tax_reclaim": "退税服务",
-    "car_transfer": "车辆接送",
+    "lounge_access": "休息室使用",
+    "tax_reclaim": "退税",
+    "car_transfer": "汽车接送服务",
     "flower_bouquets": "花束服务",
-    "personal_shopper": "个人购物服务",
+    "personal_shopper": "购物服务",
     "valet_parking": "代客泊车",
     "pet_care": "宠物护理",
     "gift_service": "礼品服务",
@@ -42,43 +47,43 @@
     "baggage_protection": "行李保护",
     "connection_service": "连接服务",
     "gac_rate_card": "全球机场礼宾服务价格表",
-    "airport_by_invitation": "机场邀请服务",
+    "airport_by_invitation": "VVIP服务",
     "usa_international_arrival_assistance": "美国国际到达协助服务",
     "united_signature_service": "美国联合航空签名服务",
-    "baggage_wrap": "行李包装服务",
-    "electric_buggy": "电动车服务",
+    "baggage_wrap": "行李打包",
+    "electric_buggy": "电瓶车",
     "tarmac_transfer": "停机坪转运服务",
-    "cibt_visa": "CIBT签证",
-    "special_requests": "特别要求",
-    "meeting_and_conference_rooms": "会议和会议室",
-    "baggage_delivery": "行李送达",
+    "cibt_visa": "真旅签证服务",
+    "special_requests": "特殊要求",
+    "meeting_and_conference_rooms": "会议室",
+    "baggage_delivery": "行李运输",
     "hotel_bookings": "酒店预订"
   },
   "home": {
-    "welcome": "欢迎来到全球机场礼宾服务",
-    "service_tips": "如果您需要多种服务类型，您可以在下一步轻松添加。请先选择您目前需要的第一个服务类型，然后在下一页添加其他服务。如果需要进一步帮助，请从顶部菜单联系我们。",
+    "welcome": "欢迎访问全球机场礼宾公司官网",
+    "service_tips": "如果您需要一种以上服务，您可以在下一步添加。请首先选择您需要的第一个服务，在下一页面您可以再添加其他服务。如果您需要其他帮助，请在上方菜单页选择“联系我们”。",
     "headline": {
-      "one": "您的护照",
-      "two": "通往轻松与",
-      "three": "豪华旅行"
+      "one": "带上护照，",
+      "two": "即刻开启轻松的",
+      "three": "豪华旅程！"
     },
     "cta": "立即预订",
-    "need_more_tips": "需要多种服务类型吗？",
-    "quote_section": "欢迎！只需点击几下即可为您下次旅行获得即时报价。",
+    "need_more_tips": "需要多种服务类型？",
+    "quote_section": "欢迎！输入您的行程信息即可获得报价",
     "why_choose_us": {
-      "title": "为什么选择全球机场礼宾服务",
-      "seamless_travel": "定义无缝旅行体验",
-      "seamless_travel_description": "欢迎来到全球机场礼宾服务的贵宾世界。在超过35个印度机场和1000个国际机场提供礼宾服务。",
-      "deals": "适合每个预算的优惠",
-      "deals_description": "全球范围内VIP迎宾、休息室、专车等乘客服务的令人难以置信的价格。",
+      "title": "为什么选择GAC",
+      "seamless_travel": "定义无缝旅行",
+      "seamless_travel_description": "欢迎选择全球机场礼宾公司的VIP服务。我们的礼宾服务遍布在XXX个中国机场和1000多个国际机场。",
+      "deals": "符合各种预算",
+      "deals_description": "在全球范围内提供高性价比的VIP会面和协助、休息室、专车和其他乘客服务。",
       "personalized_services": "个性化服务",
-      "personalized_services_description": "根据您的具体需求个性化每项服务。从一系列附加服务和定制品牌选项中选择。告诉我们您的偏好，我们将尽力满足。",
-      "support": "全天候全球支持",
-      "support_description": "我们的客户服务支持团队全年无休，每天24小时！请通过以下方式联系我们："
+      "personalized_services_description": "根据您的具体需求定制每项服务。您可以从从一系列额外服务和品牌选项中进行选择。根据您的喜好，我们将尽力满足您的需求！",
+      "support": "24/7全球服务",
+      "support_description": "我们的客户服务支持团队全年365天，每天24小时待命！欢迎随时联系我们："
     },
     "support": {
-      "availability": "全天候全球支持",
-      "description": "我们的客户服务支持团队全年无休，每天24小时！请通过以下方式联系我们："
+      "availability": "24/7全球服务",
+      "description": "我们的客户服务支持团队全年365天，每天24小时待命！欢迎随时联系我们："
     },
     "company_info": {
       "description": "全球机场礼宾服务已有十多年的机场乘客服务经验，拥有经验丰富的航空和旅行专业人员团队，致力于使旅行变得无缝和无忧。在此期间，我们在美国和欧洲设有办事处，并在全球范围内拥有超过1000个机场的网络。"
@@ -88,28 +93,28 @@
     "ancillary_services": "附加服务",
     "vision": {
       "headline": "我们的愿景",
-      "offer": "探索全球机场礼宾服务的所有优势",
-      "description": "乘客服务的无缝创新",
-      "details": "全球机场礼宾服务旨在改变旅行格局，确保客户提供相关产品并享有个性化的旅行体验。通过我们的各种技术服务访问广泛的产品和优化服务，所有服务均由先进的推荐引擎支持，并配备先进的机器学习和商品化功能。",
-      "cta": "开始您的旅程",
+      "offer": "探索GAC所有服务",
+      "description": "旅客服务的无缝连接创新",
+      "details": "GAC致力于改变旅游模式，确保为客户提供契合的产品，并拥有个性化的旅行体验。您可以通过我们的各种技术服务获取广泛的产品和优化服务，所有技术均由先进的推荐引擎支持，并辅以领先的机器学习和商品化特性。",
+      "cta": "开启您的旅程",
       "book": "预订我们的服务"
     },
     "technology": {
       "omni_api": {
-        "title": "全能API",
-        "description": "用于预订流程集成提供动态产品和内容推荐的系统响应时间≤600ms"
+        "title": "OMNI API接口",
+        "description": "动态产品和内容推荐预订流集成提供系统响应时间≤600ms"
       },
       "agent_portal": {
         "title": "代理商门户",
-        "description": "用于旅行代理商购买的访问受控UI"
+        "description": "访问受控的旅游采购商用户界面"
       },
       "white_label": {
         "title": "白标",
-        "description": "设备响应式网站，用于独立购买，便于后期预订增值策略"
+        "description": "独立采购设备响应式网站，促进后期预订、追加销售策略"
       },
       "sales_dashboard": {
-        "title": "销售仪表板",
-        "description": "实时查看跨多个销售渠道的销售情况"
+        "title": "销售数据看板",
+        "description": "实时查看多个渠道的销售情况"
       }
     }
   },
@@ -126,7 +131,7 @@
   },
   "buttons": {
     "add_service_cart": "将服务添加到购物车",
-    "explore": "探索",
+    "explore": "开始探索",
     "remove": "移除",
     "apply": "应用",
     "checkout": "结账"
@@ -142,5 +147,78 @@
   },
   "placeholders": {
     "promo": "促销代码"
-  }
+  },
+"term": {
+  "cancellation": "取消政策",
+  "cancellation_disc": "如需更改行程、出发日期、旅客姓名或取消服务，请至少在所请求服务日期前48小时通知，否则将根据情况收取修改/取消附加费。",
+  
+  "urgent_bookings": "紧急预订",
+  "urgent_bookings_disc": "在服务时间前48小时内提交的新预订请求或核心信息更改将收取服务总金额50%的附加费。24小时内修改核心信息将收取100%的附加费。服务需视供应情况而定，无法保证可用性，我们将尽力安排。确认信息将在预订确认后发送。",
+  
+  "additional_hours": "额外服务时间（超过3小时）",
+  "additional_hours_disc": "若服务时间超过3小时，可能会根据服务地点收取额外人工费用。请注意：Global Airport Concierge 无法提前告知具体费用。这些费用将在服务结束后根据实际情况收取，例如机械故障、航班延误、临时额外需求等情况。",
+  
+  "additonal_services": "附加服务",
+  "additonal_services_disc_one": "接待人员无法也不会搬运任何行李，包括手提行李。如需行李协助，可预订行李搬运员。请注意，搬运服务不包含在接送服务中，需单独预订。",
+  "additonal_services_disc_two": "如有可能，我们将提供快速通道服务，接待人员会尽力加快流程。请与 Global Airport Concierge 客服团队确认该地点是否提供此服务。",
+  "additonal_services_disc_three": "如需轮椅协助，请直接联系航空公司确认服务。请注意，接待人员无权推动轮椅。",
+  
+  "commission": "佣金政策",
+  "commission_disc": "如您为旅游行业专业人士，请联系客户服务团队注册以获取佣金资格。佣金将在每月月底发放，仅适用于基本接送服务。已取消的服务、“贵宾机场服务”及其他附加服务（如休息室、车辆接送、行李搬运等）不包含在佣金范围内。",
+  
+  "united_signature": "美联航尊享服务",
+  "united_signature_disc": "美国的 United Signature Service 包含：United Club 休息室、优先值机、安全检查优先通道以及第二区登机服务。更多信息及预订，请访问 united.globalairportconcierge.com。",
+  
+  "services_usa": "美国境内服务",
+  "services_usa_disc_one": "根据美国海关与边境保护局 (CBP) 的规定，我们的国际抵达服务将于旅客完成海关通关后开始。由于第三方不得进入海关安全区域，因此我们无法在国际航班到达门口迎接旅客。美国国际到达的会面地点为海关/移民检查区外的到达大厅。",
+  "services_usa_disc_two": "目前，美国海关与移民局不提供快速通关服务，除非旅客是 Global Entry 或其他政府认证项目的成员。唯一的例外是洛杉矶国际机场（LAX）的“贵宾机场服务”，此服务将提供从登机口到私人海关处理区的停机坪接送。如需更多信息，请联系我们的团队。",
+  
+  "connection_services": "中转服务",
+  "connection_services_disc": "若中转服务超过5小时，或涉及两张不同航班/航空公司的票，或需重新托运行李，则将按一次到达和一次出发服务计算，旅客需完成全部入境手续（包括提取行李），然后再次办理出发航班的登机手续与安全检查。",
+  
+  "rules_payment": "规定与付款政策",
+  "rules_payment_disc_one": "所有在线预订均视供应情况而定，我们的团队将在确认后尽快联系您。客户有责任与接待人员或司机在机场、车站或码头会面。",
+  "rules_payment_disc_two": "这是为了确保旅客顺利在指定会面点找到接待人员。如您未能找到接待人员或司机，旅客有责任致电 +1-866-662-4952、+44-8000-124-007 或 +91-000-800-919-0604 联系我们的 24/7 客服团队以获取即时帮助。如未及时通知客服团队此类问题，则该服务不予退款。所有退款将在最多10个工作日内返还。",
+  "rules_payment_disc_three": "通过网站外预订将收取3.5%的处理费。请注意，此费用适用于所有项目，且不予退还。",
+  "rules_payment_disc_four": "Global Airport Concierge 对因航班延误/天气原因导致的任何问题不承担责任。如发生此类情况，请及时告知我们的客服团队。",
+  "rules_payment_disc_five": "所有反馈请通过邮件发送至 customerservices@globalairportconcierge.com。",
+  "rules_payment_disc_six": "如有任何疑问或需要即时协助，请联系 24/7 客服团队：customerservices@globalairportconcierge.com 或拨打 +1-866-662-4952、+44-8000-124-007 或 +91-000-800-919-0604。"
+},
+"privacy": {
+  "title": "隐私声明",
+  "intro": "本隐私声明说明了我们为保护信息安全所采取的措施。我们致力于保护您的隐私。我们只会按照1998年《数据保护法》的规定合法地使用我们收集的关于您的信息。",
+  "accuracy": "我们保留的信息将准确且最新。您可以通过电子邮件与我们联系，核实我们持有的关于您的信息。如果发现任何不准确之处，我们将立即删除或更正。我们所持有的个人信息将根据我们的内部安全政策安全保存。",
+  "online_security": "我们尽一切可能保护我们的网站安全，包括使用安全认证，但GAC无法保证防止非法入侵或信息泄露。GAC不能确保您通过互联网传输给我们的信息的安全性，传输行为需由您自行承担风险。一旦我们收到您的信息传输，我们将尽最大努力确保其在我们系统中的安全性。",
+  "how_use_info_title": "我们如何使用收集的信息？",
+  "how_use_info": "通常，GAC将使用您提供的个人数据用于完成您申请的服务与产品，包括信用审查（如适用），以及了解如何改进我们的服务。",
+  "partner_services": "GAC的一些服务可能会与合作公司共同提供。为提供这些联合品牌服务，我们可能需要与合作伙伴共享您的个人信息。如您不希望信息被共享，请不要使用该项服务。",
+  "third_party_links": "我们网站上链接的其他网站可能会收集您的个人可识别信息。这些网站的数据保护措施不在本政策范围内。建议您在使用这些网站前，查阅其隐私政策。",
+  "legal_disclosure": "GAC在特殊情况下也可能披露您的信息，例如我们有理由相信该信息的披露对于识别、联系或采取法律行动对抗可能对GAC的权益、其他用户或他人造成伤害或干扰（无论是否故意）的人是必要的。当我们真诚信任法律要求时，GAC也可能会披露用户信息。",
+  "info_collect_title": "我们收集的信息",
+  "info_collect_intro": "我们收集的所有旅行信息，均为准确地处理并提供机场礼宾服务所必需。GAC收集的个人信息包括：",
+  "info_collect_list_1": "姓名、地址、电话号码、电子邮件地址、旅行信息、护照号以及出生日期（个别情况）——用于预订机场接送服务，协助服务提供方及机场当局顺利执行服务。",
+  "info_collect_list_2": "信用卡/借记卡号、有效期及持卡人姓名——仅用于开票或收取服务费用。",
+  "info_collect_sensitive": "我们绝不会在未经您明确同意的情况下收集敏感信息。敏感信息包括：(1) 信用/借记卡信息 和/或 (2) 护照信息，且仅在确认预订时收集一次。",
+  "info_share_title": "我们分享的信息",
+  "info_share": "GAC不会将任何数据与无关的第三方分享，也不会将数据用于销售用途。我们只会在必要时与服务合作方共享相关数据，以顺利提供机场礼宾服务。即便如此，我们也不会共享任何财务信息，仅共享如姓名、护照号、出生日期和航班详情等个人信息。",
+  "analytics_title": "网站分析",
+  "analytics": "本网站使用Google网页分析服务。Google可能记录鼠标点击、移动、滚动以及您在本网站输入的文本。本网站不会使用Google收集任何个人身份信息。详细信息请查阅Google网站隐私政策。我们使用Google收集的信息来分析网站使用情况，从而优化用户体验。服务详情请访问：www.google.co.uk/intl/en/policies/privacy/",
+  "email_policy_title": "Global Airport Concierge 电子邮件政策",
+  "email_policy": "GAC主要通过电子邮件与客户保持联系。在购买、修改或取消服务时，GAC会发送确认邮件，并确保及时送达。我们重视您的隐私，并遵守英国及欧盟法律。",
+  "protect_personal_info_title": "我们如何保护个人信息",
+  "protect_personal_info": "我们采取了符合联邦法规的管理、技术和物理措施，保护我们持有的非公开个人信息。我们在网站中涉及传输个人信息的部分使用SSL加密技术。",
+  "privacy_updates_title": "隐私声明的更新",
+  "privacy_updates": "本隐私声明可能会不定期更新，且无需提前通知，以反映我们个人信息处理实践的变更。如有重大变更，我们将在网站上发布明显通知，并在顶部注明最新更新时间。",
+  "contact_us_title": "如何联系我们？",
+  "contact_us": "如您对本隐私声明有任何疑问或意见，或希望更新我们持有的关于您的信息或偏好设置，请致电 +1-866-662-4952、+44-8000-124-007 或 +91-000-800-919-0604 与我们联系。"
+},
+"See Our FAQ":"查看我们的常见问题解答",
+"partnerships": {
+  "united_experience": "多年来，我们代表美联航运营其 United Signature Service，并通过与万豪酒店集团及直升机公司的套餐合作，以及在其主要赞助活动中提供临时服务，支持了他们的多项合作关系。",
+  "international_partners": "我们也为阿联酋航空等国际航司提供类似服务，并与众多旅游公司和协会建立了合作关系，通过我们的旅行代理网络在全球范围内提供服务。",
+  "financial_partners": "此外，我们还与信用卡机构、金融机构和银行合作，为其会员提供贵宾接送服务。",
+  "technology_support": "我们通过先进的技术平台、全天候的客户支持团队以及个性化的账户管理来实现和支持这些合作关系。"
+}
+
+
 }

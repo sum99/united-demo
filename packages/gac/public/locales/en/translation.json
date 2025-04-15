@@ -25,6 +25,7 @@
   "booking": "Booking",
   "cart": "Cart",
   "flight": "FLIGHT",
+  "Submit":"Submit",
   "home": {
     "welcome": "Welcome to Global Airport Concierge",
     "service_tips": "If you require more than one service type you can easily add these on the next step. Please just select the first service type you require for now and you can add additional services on the next page. If you require any further assistance, please contact us from the top menu.",

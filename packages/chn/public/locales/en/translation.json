@@ -25,6 +25,7 @@
   "booking": "Booking",
   "cart": "Cart",
   "flight": "FLIGHT",
+  "Submit":"Submit",
   "home": {
     "welcome": "Welcome to Global Airport Concierge",
     "service_tips": "If you require more than one service type you can easily add these on the next step. Please just select the first service type you require for now and you can add additional services on the next page. If you require any further assistance, please contact us from the top menu.",
@@ -117,5 +118,85 @@
   "passenger": {
     "title": "Choose Passengers",
     "below": "Below {{value}}"
-  }
+  },
+  "term":{
+ "cancellation":"Cancellations",
+ "cancellation_disc":"Change to itinerary, travel date(s), traveller’s name(s) and cancellation, should be made known at least 48 hours prior to service date requested, otherwise an amendment/cancellation surcharge, where applicable may apply.",
+ "urgent_bookings":"Urgent Bookings",
+ "urgent_bookings_disc":"New booking requests and amendments (to core details) made within 48 hours prior to the service time will incur a surcharge of 50% of the service total. Amendments (to core details) made inside of 24 hours will incur a surcharge of 100% of the service total. Services are subject to availability which cannot be guaranteed; however, we will do our best to accommodate. Confirmation will be sent when the booking is confirmed.",
+ "additional_hours":"Additional Hours (> 3 hours)",
+ "additional_hours_disc":"Should the service exceed the duration of 3 hours; additional labour charges may apply and will vary depending on service location. Please note: Global Airport Concierge is unable to advise charge fees in advance. These charges will be available once the service has been completed; as we cannot determine the potential duration of service in advance, for example mechanical issues, flight delays, last minute additional requests etc.",
+ "additonal_services":"Additional Services",
+ "additonal_services_disc_one":"Greeters are unable to and will not carry any pieces of luggage including hand luggage. Should you require baggage assistance a baggage porter can be booked. Note that porters are not inclusive and are an additional service to the meet and greet.",
+ "additonal_services_disc_two":"Fast-track will be provided where possible, however, our greeters will do their best to expedite the process. Please check with the Global Airport Concierge customer service team if this is available in the requested location.",
+"additonal_services_disc_three":"If wheelchair assistance is required, we ask that you reach out directly to your airline carrier to confirm this service. Please note greeters are not authorized to push wheelchairs.",
+"commission": "Commission",
+"commission_disc": "If you are a travel industry professional, please enquire with our customer service team to register should you be eligible for commission. Please note that commission is paid monthly at the end of each month for the previous month of completed bookings. Commission only applies to the base meet and greet. Cancelled services, Airport By Invitation and any additional services, e.g. lounge, car transfers, baggage porter etc. are not commissionable.",
+
+"united_signature": "United Signature Service",
+"united_signature_disc": "The United Signature Service in USA includes: United Club lounge access, premier check in, premier access through security and group boarding two. For more details and to book the service kindly visit united.globalairportconcierge.com.",
+
+"services_usa": "Services in USA",
+"services_usa_disc_one": "Due to US Customs and Border Patrol (CBP) regulations our international arrival service begins after the passenger(s) have cleared US customs. CBP states that no third party is allowed in the secured area of customs, therefore we are not able to meet passengers directly at the arrival gate of an international flight. The meeting point for international arrivals into the US will be the arrivals hall outside of customs/immigration.", 
+"services_usa_disc_two":"Currently, there is no fast-track for customs and immigration in the US unless passengers are members of Global Entry or other government-approved programs. The only exception is our Airport by Invitation service at Los Angeles International Airport (LAX). This is a premium service from the gate with a tarmac transfer to a private customs terminal for processing. For more information about our Airport by Invitation service at LAX, please contact our team.",
+
+"connection_services": "Connection Services",
+"connection_services_disc": "If a connection service exceeds 5 hours or involves 2 separate flight tickets/airlines OR baggage needs to be re-checked, this would be treated as an arrival + departure service as the passenger needs to perform all arrival formalities (including baggage claim) and then check-in for their departing flight while proceeding with security/passport control.",
+
+"rules_payment": "Rules and Payment Policies",
+"rules_payment_disc_one": "All online bookings are subject to availability and our team will get back to you soon regarding the availability. It is the responsibility of the client to connect with the greeter or driver for services beginning at airports, stations or ports.",
+ "rules_payment_disc_two":"This is to ensure that the passengers receiving the service connect with the greeter at the meeting point. If you are unable to locate your greeter or driver, it is the passenger’s responsibility to contact our 24/7 customer service team at +1-866-662-4952, +44-8000-124-007 or +91-000-800-919-0604 for immediate assistance. Should the passenger not contact the Global Airport Concierge customer service team to inform them of any issues that may have occurred this service will not be eligible for a refund. Any refunds issued will take up to ten days to reach your account.",
+ "rules_payment_disc_three":"For bookings not processed via the website a 3.5% processing fee will be applied. Please note that this fee applies to all charges and is non-refundable.",
+"rules_payment_disc_four":"Global Airport Concierge is not responsible for any issues caused by flight delays/weather issues. Consequently, if this affects your travels please advise the Global Airport Concierge customer service team.",
+"rules_payment_disc_five":"All feedback should be sent via email to customerservices@globalairportconcierge.com. ",
+"rules_payment_disc_six": "For any questions or immediate assistance please contact our 24/7 customer service team on customerservices@globalairportconcierge.com or call +1-866-662-4952, +44-8000-124-007 or +91-000-800-919-0604."  
+
+
+
+
+  },
+  "privacy": {
+  "title": "Privacy Notice",
+  "intro": "The Privacy Notice describes the measures we take to protect the security of the information. We are committed to protecting your privacy. We will only use the information that we collect about you lawfully (in accordance with the Data Protection Act 1998).",
+  "accuracy": "The information we hold will be accurate and up to date. You can check the information that we hold about you by emailing us. If you find any inaccuracies we will delete it or correct it promptly. The personal information which we hold will be held securely in accordance with our internal security policy.",
+  "online_security": "We have made every possible effort to secure our website for your protection including security certifications but GAC cannot warrant against any unlawful hacking or leak of information from the internet. GAC cannot ensure or warrant the security of any information you transmit to us via the internet, and you do so at your own risk. Once we have received your transmission, we will use our best efforts to ensure its security on our systems.",
+
+  "how_use_info_title": "How We Use the Information We Collect?",
+  "how_use_info": "Generally, GAC will use the personal data which you have provided for the purposes of fulfilling your application for any of our services and products, credit checks in the case of applications, and for understanding how we can improve our services to you.",
+  "partner_services": "Some of GAC’s services may be offered in conjunction with partner companies. In order to provide such co-branded services to you, it may be necessary for us to share your personal information with our partner companies. If you do not want your data to be shared, you can choose not to allow the transfer by not using that particular service.",
+  "third_party_links": "Websites that have links on our site may collect personally identifiable information about you. The data protection practices of those websites linked to GAC are not covered by this policy statement. You are advised to check the data protection policies of these third-party websites yourself before using those sites.",
+  "legal_disclosure": "GAC may also disclose your information in special cases when we have reason to believe that disclosing this information is necessary to identify, contact or bring legal action against someone who may be causing injury to or interference with (either intentionally or unintentionally) GAC’s rights or property, other GAC users, or anyone else that could be harmed by such activities. GAC may disclose user information when we believe in good faith that the law requires it.",
+
+  "info_collect_title": "Information We Collect",
+  "info_collect_intro": "All travel information collected is necessary for the purpose of processing and delivering precise Airport Concierge services. GAC collects personal information such as:",
+  "info_collect_list_1": "Name, Address, Phone Numbers, Email Address, Travel Details, Passport Number and Date of Birth (on few instances) for the sole purposes of booking Airport Meet and Greet services to allow Service Providers and Airport Authorities to deliver Airport Concierge services in a successful manner.",
+  "info_collect_list_2": "Credit/Debit card number, Expiration date and Name on the card for sole purposes of invoicing and/or charging for services.",
+  "info_collect_sensitive": "We will never collect sensitive information about you without your explicit consent. Sensitive information is considered as either (1) Credit/Debit card information and/or (2) Passport information and is only collected once to confirm the reservation(s)/booking(s).",
+
+  "info_share_title": "Information We Share",
+  "info_share": "GAC does not share any data with any non-related third party. GAC does not share any data for any sales purposes. The only time the relevant data is shared is with our Service partners and that’s only for the purposes of delivering Airport Concierge services. Even with our service partners we never share any financial data but only personal information such as names, passport numbers, date of birth and travel details such as flight numbers, destination, origin of flight and transportation details to and from the airport.",
+
+  "analytics_title": "Analytics",
+  "analytics": "This site uses Google web analytics service. Google may record mouse clicks, mouse movements, scrolling activity as well as text you type in this website. This site does not use Google to collect any personally identifiable information entered in this website. For more information see Privacy Policy for Information Collected by the Google Web Analytics Service. We are using the information collected by Google service to see how parts of our site are used and how we can improve the overall experience of our visitors and customers. You can learn more about the Service at www.google.co.uk/intl/en/policies/privacy/",
+
+  "email_policy_title": "Global Airport Concierge Email Policy",
+  "email_policy": "GAC primarily uses email addresses to keep in touch with customers. GAC sends email confirmations when purchasing/amending/cancelling services. GAC delivers emails straight to your inbox in a timely fashion. Your privacy is important to us and complies with UK and EU law.",
+
+  "protect_personal_info_title": "How We Protect Personal Information",
+  "protect_personal_info": "We maintain administrative, technical and physical safeguards that comply with federal regulations to protect the nonpublic personal information we have about you. We use SSL encryption on the portions of our Site from which we transfer certain personal information.",
+
+  "privacy_updates_title": "Updates to Our Privacy Notice",
+  "privacy_updates": "This Privacy Notice may be updated periodically and without prior notice to you to reflect changes in our personal information practices. We will post a prominent notice on our Site to notify you of any significant changes to our Privacy Notice and indicate at the top of the notice when it was most recently updated.",
+
+  "contact_us_title": "How to Contact Us?",
+  "contact_us": "If you have any questions or comments about this Privacy Notice, or if you would like us to update the information we have about you or your preferences, please contact us at +1-866-662-4952, +44-8000-124-007 or +91-000-800-919-0604."
+},
+"See Our FAQ":"See Our FAQ",
+"partnerships": {
+  "united_experience": "We have been operating the United Signature Service on behalf of United Airlines for years and have supported their partnerships through package deals with Marriot and helicopter companies, as well as organized pop-up services for their major sponsored events.",
+  "international_partners": "We have also done similar arrangements for international services for Emirates, as well as partnered with a multitude of travel companies and associations, providing services across the globe through our travel agent network.",
+  "financial_partners": "Furthermore, we have worked with card providers, financial institutions and banks, providing passenger services to their members.",
+  "technology_support": "Our partnerships are fulfilled by our state-of-the-art technology, dedicated 24/7 support team and personalized account management."
+}
+
 }
