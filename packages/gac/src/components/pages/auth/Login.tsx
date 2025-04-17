@@ -76,7 +76,7 @@ export default function Login() {
                     </Grid>
                 </Grid>
                 <Box textAlign='right' mt={2}>
-                    <CsLink href={'/forgot'}>Forgot Password</CsLink>
+                    <CsLink href={'/forgot'}>{translate("forgot_password")}</CsLink>
                 </Box>
                 <Box my={10}>
                     {success ? <Alert color={'success'}><CsTypography>{success}</CsTypography></Alert> : null}
