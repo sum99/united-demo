@@ -223,7 +223,7 @@ export default function BookingMini() {
                                     <Stack direction={'row'} spacing={2}>
                                         <DatePicker
                                             disablePast
-                                            label={'Departure Date'}
+                                            label={translate('flight_info.departure_date')}
                                             format={'MMMM Do YYYY'}
                                             shouldDisableDate={shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}

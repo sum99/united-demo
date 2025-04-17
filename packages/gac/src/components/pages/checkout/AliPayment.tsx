@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import { BookingType } from '@/types/booking';
 import { Box } from '@mui/material';
 import Button from '@mui/material/Button';
+import { translate } from '@/lib/i18n';
 
 interface AliPaymentProps {
   booking?: any;
@@ -72,7 +73,7 @@ const AliPayment: React.FC<AliPaymentProps> = ({ booking }) => {
   return <>
       <Box sx={{ textAlign: 'center' }}>
         <form method='POST' action={actionUrl} dangerouslySetInnerHTML={{ __html: paymentForm }} ref={formRef} />
-          <Button disabled={payableAmount < 1} onClick={handleSubmit} fullWidth loading={loading} color='info'>Pay {payableAmount} {currency}</Button>
+          <Button disabled={payableAmount < 1} onClick={handleSubmit} fullWidth loading={loading} color='info'>{translate("Pay")} {payableAmount} {currency}</Button>
       </Box>
     </>;
 };
