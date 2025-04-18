@@ -32,11 +32,11 @@ jobs:
           port: ${{ vars.CHINA_DEV_PORT }}
           key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           source: web-all.tar.gz
-          target: /home/${{ vars.CHINA_DEV_USER }}/web-all/upload
+          target: /home/${{ vars.CHINA_DEV_USER }}/web-all-prod/upload
       - name: Extract files to release
         uses: appleboy/ssh-action@master
         env:
-          BASE_PATH: /home/${{ vars.CHINA_DEV_USER }}/web-all
+          BASE_PATH: /home/${{ vars.CHINA_DEV_USER }}/web-all-prod
         with:
           host: ${{ vars.CHINA_DEV_HOST }}
           username: ${{ vars.CHINA_DEV_USER }}
@@ -47,8 +47,8 @@ jobs:
             mkdir -p "${BASE_PATH}"/release
             tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
-            pm2 delete web-all
-            pm2 start "npx lerna run start --scope=chn" --name 'web-all'
+            pm2 delete web-all-prod
+            pm2 start "npx lerna run start --scope=chn" --name 'web-all-prod'
   config:
     name: Check config status
     runs-on: ubuntu-latest
@@ -78,6 +78,6 @@ jobs:
           port: ${{ vars.CHINA_DEV_PORT }}
           key: ${{ vars.CHINA_DEV_PRIVATE_KEY }}
           script: |
-            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all/upload
-            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all/release/web-all.tar.gz
+            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all-prod/upload
+            rm -rf /home/${{ vars.CHINA_DEV_USER }}/web-all-prod/release/web-all.tar.gz
 
