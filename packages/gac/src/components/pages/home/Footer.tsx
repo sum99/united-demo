@@ -117,9 +117,12 @@ export default function Footer(props) {
             </Grid>
             <Grid item md={5} xs={12} textAlign={'center'} position={'relative'} sx={{ display: matchDownMd ? 'none' : 'auto' }}>
                 <Box textAlign={'left'} width={350} display={'inline-block'}>
-                    <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
+                <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
                          sx={{ borderRadius: '0px 0px 150px 150px' }}>
-                        <TallLogo maxWidth={150} width={'inherit'} color={'#084d61'} mt={10}/>
+                            <div className='footer-logo'>
+                            <TallLogo maxWidth={150} width={'inherit'} color={'#084d61'} mt={10} />
+                            </div>
+                        
                     </Box>
                     <Box mb={15}/>
 

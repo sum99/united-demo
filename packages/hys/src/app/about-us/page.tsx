@@ -81,7 +81,7 @@ export default function Booking() {
             <Box mb={5}/>
             <Grid container spacing={10}>
                 <Grid item md={6} textAlign={'right'}>
-                    <Image src={'/sample/about-1.png'} alt={''} height={500} width={500}/>
+                    <Image src={'/sample/about-2.png'} alt={''} height={500} width={500}/>
                 </Grid>
                 <Grid item md={6} textAlign={'left'}>
                     <CsTypography weight={'bold'} size={'mediumLarge'} color={'secondary.main'}>
