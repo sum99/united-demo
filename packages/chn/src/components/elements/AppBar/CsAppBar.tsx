@@ -11,6 +11,7 @@ import CsLocalization from 'gac/src/components/elements/CsLocalization/CsLocaliz
 import Link from 'next/link';
 import { allServicesOrder as allService } from 'gac/src/lib/services';
 import AccountMenu from 'gac/src/components/elements/AppBar/AccountMenu';
+import { translate } from '@/lib/i18n';
 
 const AppBarStyled = styled(AppBar)(({ theme }: { theme: Theme }) => ({
   boxShadow: 'none',
@@ -32,6 +33,53 @@ export default function Header() {
   useEffect(() => {
     setServices(allService());
   }, []);
+
+
+
+
+  const getServiceLabel = (name: string) =>{
+    switch (name) {
+      case 'Meet & Assist':
+        return translate('meet_and_assist_s.title');
+      case 'Porter Service':
+        return translate('porter_service_s.title');
+      case 'Lounge Access':
+        return translate('lounge_access_s.title');
+      case 'Car Transfer':
+        return translate('car_transfer_s.title');
+      case 'Fast Track':
+        return translate('fast_track.title');
+      case 'Baggage Protection':
+        return translate('baggage_protection_s.title');
+      case 'Baggage Wrap':
+          return translate('baggage_wrap.title');
+      case 'Meeting and Conference Rooms':
+          return translate('meeting_and_conference_rooms.title');
+      case 'Airport by Invitation':
+          return translate('airport_by_invitation_s.title');
+      case 'Tax Reclaim':
+            return translate('tax_reclaim.title');
+      case 'Electric Buggy':
+            return translate('electric_buggy_s.title');
+      case 'Baggage Delivery':
+              return translate('baggage_delivery.title');
+      case 'Shopper Service':
+              return translate('shopper_service.title');
+      case 'Hotel Bookings':
+              return translate('hotel_bookings.title');
+      case 'Special Requests':
+          return translate('special_requests.title');
+      case 'Travelzen Visa Services':
+          return translate('travelzen_visa_services.title');
+      case 'Airside Limo':
+          return translate('airside_limo.title');
+    
+      default:
+        return name;
+    }
+  }
+
+
 
   return <Box sx={{ flexGrow: 1 }}>
         <AppBarStyled position="relative" color={'transparent'}>
@@ -60,7 +108,7 @@ export default function Header() {
                         <MenuItem onClick={handleCloseServiceMenu} key={index} sx={{ display: 'block' }}>
                             <Link style={{ textDecoration: 'none', color: 'black', display: 'block' }}
                                   href={`/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                                {service.title}
+                                {getServiceLabel(service.title)}
                             </Link>
                         </MenuItem>
                     ))}

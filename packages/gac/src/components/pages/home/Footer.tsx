@@ -7,6 +7,7 @@ import TallLogo from '@/components/elements/Logos/TallLogo';
 import { useTheme } from '@mui/material/styles';
 import allService from 'gac/src/lib/services';
 import ScrollToTop from 'gac/src/components/elements/ScrollToTop';
+import { translate } from '@/lib/i18n';
 
 export default function Footer(props) {
   const theme = useTheme();
@@ -63,51 +64,51 @@ export default function Footer(props) {
                     </Box>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>Useful Links</CsTypography>
+                                      weight={'bold'}>{translate("useful_link")}</CsTypography>
                         <Box mb={2}/>
                             <Box mb={2}>
                                 <Link href={'/booking'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        Access your booking/quote
+                                    {translate("access_your_booking")}
                                     </CsTypography>
                                 </Link>
                             </Box>
                               <Box mb={2}>
                                 <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        Our Partners
+                                    {translate("our_partners")}
                                     </CsTypography>
                                 </Link>
                             </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>Help</CsTypography>
+                                      weight={'bold'}>{translate("help")}</CsTypography>
                         <Box mb={5}/>
                         <Box mb={2}>
                             <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                    Terms & Conditions
+                                {translate("terms_conditions")}
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/faqs'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                    FAQ’s
+                                {translate("faq")}
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/privacy-policy'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                    Privacy Policy
+                                {translate("privacy_policy")}
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                    Contact Us
+                                {translate("contact_us")}
                                 </CsTypography>
                             </Link>
                         </Box>

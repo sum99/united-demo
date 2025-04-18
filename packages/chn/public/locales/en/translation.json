@@ -243,6 +243,86 @@
 },
 "Ok":"OK",
 "Pay":"Pay",
-"forgot_password":"Forgot Password"
+"forgot_password":"Forgot Password",
+"useful_link":"Useful Links",
+"access_your_booking":"Access your booking/quote",
+"our_partners":"Our Partners",
+"help":"Help",
+"terms_conditions":"Terms & Conditions",
+"faq":"FAQ’s",
+"privacy_policy":"Privacy Policy",
+"contact_us":"Contact Us",
+"meet_and_assist_s": {
+  "title": "Meet & Assist",
+  "description": "Our concierge greeters will help create a stress-free airport experience with expedited assistance from curbside to gate and back. Available at 1000+ airports worldwide."
+},
+"porter_service_s": {
+  "title": "Porter Service",
+  "description": "By far the easiest way of getting your baggage either to check-in or from baggage reclaim to your vehicle. Our baggage porters will help carry your bags, alongside our concierge greeters for a truly seamless airport experience. This service can be booked as an add-on to your VIP Greeter Service."
+},
+"lounge_access_s": {
+  "title": "Lounge Access",
+  "description": "Regardless of what cabin you are travelling in, we can arrange for access to a lounge for you to relax in while you wait for your flight. This is the perfect way to escape the often-hectic terminal environment."
+},
+"car_transfer_s": {
+  "title": "Car Transfer",
+  "description": "We can arrange both inter-terminal transfers as well as private transportation to and from city centres with our wide-ranging choice of executive cars."
+},
+
+"fast_track": {
+  "title": "Fast Track",
+  "description": "Sail through security or immigration and enjoy a smoother path with our Fast Track Vouchers, guaranteeing you access to an exclusive lane through security or immigration. Pre-book today and get your journey off to a great start.\n\nFast-track security\nPremium security experience\nA dedicated security lane\nA queue-free, stress-free gateway to shops, restaurants and lounges\n\nFast-track immigration\nAn exclusive lane, dedicated to you\nLimited number of vouchers available each hour, to ensure a truly fast track experience\nAvailable to passengers of all airlines and cabins\nGet through the border faster so you can continue on to your onward journey"
+},
+"baggage_protection_s": {
+  "title": "Baggage Protection",
+  "description": "Protect your bags for EVERY flight, on EVERY airline, everywhere in the world. We will track and expedite the return of airline delayed baggage for the first 96 hours from when the destination flight lands. Passengers will receive automatic updates every time there is any change to the status of their mishandled bag. If we fail to locate the misplaced luggage within 96 hours (4 days), we will pay $1,000 USD as our Satisfaction Guarantee."
+},
+"baggage_wrap": {
+  "title": "Baggage Wrap",
+  "description": "The baggage wrapping service wraps your important suitcases and other checked baggage with a special film that will:\n- Prolong the life of your suitcase, thus reducing expenses.\n- Ensure that your new luggage remains in pristine condition.\n- Stop overloaded luggage from breaking open.\n- Seal previously damaged luggage for temporary use.\n- Protect your luggage from staining, mishandling, weather including rain and snow, damage in transit, and day-to-day wear and tear.\n- Deter potential thieves."
+},
+"meeting_and_conference_rooms": {
+  "title": "Meeting and Conference Rooms",
+  "description": "If you are flying in on business and require a room to hold a meeting in, then our concierge team can arrange this for you. Whatever your room size requirement, let our team members assist you with your reservation. For a quotation, please do not hesitate to contact us."
+},
+"airport_by_invitation_s": {
+  "title": "Airport by Invitation",
+  "description": "Our Airport by Invitation (ABI) is our most exclusive, premium service offered at over 100 airports worldwide. The ABI service caters to VIP travelers on commercial flights by providing exclusive access to private terminals, ensuring travelers avoid the chaos of the commercial terminals. With media discretion guaranteed, this is the only way to ensure complete privacy prior to your flight."
+},
+"tax_reclaim": {
+  "title": "Tax Reclaim",
+  "description": "A great shopping experience does not end when a shopper leaves the store; it ends at the airport when the shopper completes all administrative tasks, including their tax refund. We can process travelers’ tax refunds quickly and efficiently, while at the same time eliminating the stress and hassle associated with modern air travel. Let one of our concierge greeters assist you every step of the way."
+},
+"electric_buggy_s": {
+  "title": "Electric Buggy",
+  "description": "Introducing our Electric Buggy Service by Global Airport Concierge, offering a convenient and comfortable way to navigate airports. Our electric buggies provide effortless mobility, allowing you to cover longer distances without walking. With professional drivers guiding you to your gate or desired location, personalized assistance is guaranteed. Wheelchair and stroller-friendly, our buggies ensure accessibility for all passengers. Please note that the Electric Buggy Service is subject to availability. We recommend pre-booking through our online platform or customer service team. Experience a stress-free airport journey with Global Airport Concierge's Electric Buggy Service."
+},
+"baggage_delivery": {
+  "title": "Baggage Delivery",
+  "description": "We can arrange an airport courier service for you to ensure that your items arrive at their appropriate destination both promptly and safely. For more information or to book this service please do not hesitate to contact us."
+},
+"shopper_service": {
+  "title": "Shopper Service",
+  "description": "All our concierge greeters are terminal experts. Whether you need assistance in finding a particular type of shop or want something purchased for you while you unwind in the lounge, we can arrange this for you with our exclusive personal shopper service. For more information or to book this service please do not hesitate to contact us."
+},
+"hotel_bookings": {
+  "title": "Hotel Bookings",
+  "description": "Global Airport Concierge, in partnership with Zen Hotels, offers a seamless hotel booking service with a focus on airport hotels. Travelers can effortlessly book accommodations through Global Airport Concierge, gaining access to a wide range of high-quality airport hotels worldwide. The collaboration ensures a convenient and tailored experience for travelers in need of comfortable stays near airports.\nWith a user-friendly platform and dedicated customer support, Global Airport Concierge and Zen Hotels make it easy for travelers to manage their entire airport journey, from arrival to departure. Trust in their expertise to find and book the perfect airport hotel, enhancing your overall travel experience."
+},
+"special_requests": {
+  "title": "Special Requests",
+  "description": "Our service is fully customizable, and our concierge greeters are there to help you with anything you may need – from surprise gifts and last-minute purchases to various travel services. We can arrange for a number of items including but not limited to flowers, chocolates, phone chargers, newspapers, sim cards, coffee and more. Whether you wish to book a buggy to take you through the terminal, a spa treatment, or a table in an exclusive airport restaurant, let our team know and we can ensure you enjoy a truly special airport experience!"
+},
+"travelzen_visa_services": {
+  "title": "Travelzen Visa Services",
+  "description": "Global Airport Concierge partner Travelzen Visa is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs."
+},
+"airside_limo": {
+  "title": "Airside Limo",
+  "description": "Enjoy the ultimate VIP experience with access to a private terminal where all airport formalities are performed away from the chaos and be taken to the plane directly via our most exclusive tarmac car transfer. Available at 100+ airports worldwide"
+}
+
+
+
 
 }

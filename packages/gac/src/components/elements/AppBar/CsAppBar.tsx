@@ -75,7 +75,7 @@ export default function Header() {
                                 sx={{ display: 'block' }}
                                 target={service.url ? '_blank' : '_self'}
                                 href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                                {service.title}
+                                {service.name}
                             </MenuItem>
                         ))}
                     </Menu>
