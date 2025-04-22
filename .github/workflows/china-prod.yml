@@ -44,6 +44,7 @@ jobs:
           key: ${{ vars.CHINA_PROD_PRIVATE_KEY }}
           envs: BASE_PATH
           script: |
+            rm -rf "${BASE_PATH}/release"
             mkdir -p "${BASE_PATH}"/release
             tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
