@@ -401,7 +401,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                     <Box textAlign={'left'}>
                                         <CsTypography
-                                            weight={'bold'}>{firstFlightDetails.departureAirport.iata}</CsTypography>
+                                            weight={'bold'} translate={false}>{firstFlightDetails.departureAirport.iata}</CsTypography>
                                         <Box/>
                                         <CsTypography
                                             size={'tinyText'}>{firstFlightDetails.departureAirport.city}</CsTypography>
@@ -449,7 +449,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                     <Box textAlign={'right'}>
                                         <CsTypography
-                                            weight={'bold'}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
+                                            weight={'bold'} translate={false}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
                                         <Box/>
                                         <CsTypography
                                             size={'tinyText'}>{firstFlightDetails.arrivalAirport.city}</CsTypography>
@@ -565,10 +565,10 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                         <Box textAlign={'left'}>
                                             <CsTypography
-                                                weight={'bold'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                                weight={'bold'} translate={false}>{secondFlightDetails.departureAirport.iata}</CsTypography>
                                             <Box/>
                                             <CsTypography
-                                                size={'tinyText'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                                size={'tinyText'} translate={false}>{secondFlightDetails.departureAirport.iata}</CsTypography>
                                         </Box>
                                         <Box textAlign={'left'} mt={2}>
                                             <CsTypography
@@ -610,7 +610,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                         <Box textAlign={'right'}>
                                             <CsTypography
-                                                weight={'bold'}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
+                                                weight={'bold'} translate={false}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
                                             <Box/>
                                             <CsTypography
                                                 size={'tinyText'}>{secondFlightDetails.arrivalAirport.city}</CsTypography>

@@ -226,7 +226,7 @@ export default function BookingDetails() {
                                                             <Grid container>
                                                                 <Grid md={2} textAlign={'left'}>
                                                                     <Box textAlign={'left'} display={'inline-block'}>
-                                                                        <CsTypography weight={'bold'}>
+                                                                        <CsTypography weight={'bold'} translate={false}>
                                                                             {journey.flightDetails.departureAirport.iata}
                                                                         </CsTypography>
                                                                         <Box/>
@@ -275,7 +275,7 @@ export default function BookingDetails() {
                                                                 </Grid>
                                                                 <Grid md={2} textAlign={'right'}>
                                                                     <Box textAlign={'right'} display={'inline-block'}>
-                                                                        <CsTypography weight={'bold'}>
+                                                                        <CsTypography weight={'bold'} translate={false}>
                                                                             {journey.flightDetails.arrivalAirport.iata}
                                                                         </CsTypography>
                                                                         <Box/>
@@ -312,7 +312,7 @@ export default function BookingDetails() {
                                                             <Grid container>
                                                                 <Grid md={2} textAlign={'left'}>
                                                                     <Box textAlign={'left'} display={'inline-block'}>
-                                                                        <CsTypography weight={'bold'}>
+                                                                        <CsTypography weight={'bold'} translate={false}>
                                                                             {journeys[index + 1].flightDetails.departureAirport.iata}
                                                                         </CsTypography>
                                                                         <Box/>
@@ -361,7 +361,7 @@ export default function BookingDetails() {
                                                                 </Grid>
                                                                 <Grid md={2} textAlign={'right'}>
                                                                     <Box textAlign={'right'} display={'inline-block'}>
-                                                                        <CsTypography weight={'bold'}>
+                                                                        <CsTypography weight={'bold'} translate={false}>
                                                                             {journeys[index + 1].flightDetails.arrivalAirport.iata}
                                                                         </CsTypography>
                                                                         <Box/>
@@ -680,7 +680,7 @@ export default function BookingDetails() {
                                                         <Grid container>
                                                             <Grid md={2} textAlign={'left'}>
                                                                 <Box textAlign={'left'} display={'inline-block'}>
-                                                                    <CsTypography weight={'bold'}>
+                                                                    <CsTypography weight={'bold'} translate={false}>
                                                                         {journey.flightDetails.departureAirport.iata}
                                                                     </CsTypography>
                                                                     <Box/>
@@ -729,7 +729,7 @@ export default function BookingDetails() {
                                                             </Grid>
                                                             <Grid md={2} textAlign={'right'}>
                                                                 <Box textAlign={'right'} display={'inline-block'}>
-                                                                    <CsTypography weight={'bold'}>
+                                                                    <CsTypography weight={'bold'} translate={false}>
                                                                         {journey.flightDetails.arrivalAirport.iata}
                                                                     </CsTypography>
                                                                     <Box/>

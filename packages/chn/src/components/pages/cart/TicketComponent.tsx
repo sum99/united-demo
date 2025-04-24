@@ -81,7 +81,7 @@ export default function TicketComponent({ journey, onRefresh }: TicketComponentP
             <Grid container>
                 <Grid md={2} textAlign={'left'}>
                     <Box textAlign={'left'}>
-                        <CsTypography weight={'bold'}>{journey.flightDetails.departureAirport.iata}</CsTypography>
+                        <CsTypography weight={'bold'} translate={false}>{journey.flightDetails.departureAirport.iata}</CsTypography>
                         <Box/>
                         <CsTypography size={'tinyText'}>{journey.flightDetails.departureAirport.city}</CsTypography>
                     </Box>
@@ -123,7 +123,7 @@ export default function TicketComponent({ journey, onRefresh }: TicketComponentP
                 </Grid>
                 <Grid md={2} textAlign={'right'}>
                     <Box textAlign={'right'} display={'inline-block'}>
-                        <CsTypography weight={'bold'}>{journey.flightDetails.arrivalAirport.iata}</CsTypography>
+                        <CsTypography weight={'bold'} translate={false}>{journey.flightDetails.arrivalAirport.iata}</CsTypography>
                         <Box/>
                         <CsTypography size={'tinyText'}>{journey.flightDetails.arrivalAirport.city}</CsTypography>
                     </Box>
