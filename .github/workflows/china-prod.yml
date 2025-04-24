@@ -23,7 +23,7 @@ jobs:
           npx lerna run build --scope=chn
       - name: Create Archive
         run: |
-          tar  --exclude='packages/chn/.next/cache' --exclude='packages/fcc' --exclude='packages/gac' --exclude='packages/hys' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss'  --exclude='web-all.tar.gz' -czf web-all.tar.gz . || [[ $? -eq 1 ]]
+          tar  --exclude='packages/chn/.next/cache' --exclude='packages/fcc' --exclude='packages/gac' --exclude='packages/hys' --exclude='packages/iac' --exclude='packages/mcs' --exclude='packages/uss'  --exclude='web-all-prod.tar.gz' -czf web-all-prod.tar.gz . || [[ $? -eq 1 ]]
       - name: Upload to the Server ${{ vars.CHINA_PROD_HOST }}
         uses: appleboy/scp-action@v0.1.7
         with:
@@ -31,12 +31,12 @@ jobs:
           username: ${{ vars.CHINA_PROD_USER }}
           port: ${{ vars.CHINA_PROD_PORT }}
           key: ${{ vars.CHINA_PROD_PRIVATE_KEY }}
-          source: web-all.tar.gz
-          target: /home/${{ vars.CHINA_PROD_USER }}/web-all/upload
+          source: web-all-prod.tar.gz
+          target: /home/${{ vars.CHINA_PROD_USER }}/web-all-prod/upload
       - name: Extract files to release
         uses: appleboy/ssh-action@master
         env:
-          BASE_PATH: /home/${{ vars.CHINA_PROD_USER }}/web-all
+          BASE_PATH: /home/${{ vars.CHINA_PROD_USER }}/web-all-prod
         with:
           host: ${{ vars.CHINA_PROD_HOST }}
           username: ${{ vars.CHINA_PROD_USER }}
@@ -47,7 +47,7 @@ jobs:
             pm2 delete web-all-prod
             rm -rf "${BASE_PATH}/release/"*
             mkdir -p "${BASE_PATH}"/release
-            tar xzf ${BASE_PATH}/upload/web-all.tar.gz -C "${BASE_PATH}"/release
+            tar xzf ${BASE_PATH}/upload/web-all-prod.tar.gz -C "${BASE_PATH}"/release
             cd $BASE_PATH/release
             pm2 start "npx lerna run start --scope=chn" --name 'web-all-prod'
   config:
@@ -79,6 +79,6 @@ jobs:
           port: ${{ vars.CHINA_PROD_PORT }}
           key: ${{ vars.CHINA_PROD_PRIVATE_KEY }}
           script: |
-            rm -rf /home/${{ vars.CHINA_PROD_USER }}/web-all/upload
-            rm -rf /home/${{ vars.CHINA_PROD_USER }}/web-all/release/web-all.tar.gz
+            rm -rf /home/${{ vars.CHINA_PROD_USER }}/web-all-prod/upload
+            rm -rf /home/${{ vars.CHINA_PROD_USER }}/web-all-prod/release/web-all-prod.tar.gz
 
