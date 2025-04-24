@@ -13,7 +13,7 @@ import { CardContent, CardMedia, Stack } from '@mui/material';
 import Image from 'next/image';
 import { styled } from '@/theme/proxy/style';
 import Card from '@mui/material/Card';
-import { ancillaryServices } from 'gac/src/lib/services';
+import { ancillaryServices } from '@/lib/services';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { translate } from '@/lib/i18n';

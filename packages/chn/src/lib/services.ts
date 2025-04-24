@@ -87,159 +87,69 @@ export const ancillaryServices = [
   {
     title: 'Travelzen Visa Services',
     imageUrl: '/service_image/travelzen_visa_services.jpg',
-    description: 'Global Airport Concierge partner CIBT visas is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs.',
-  },
-];
-
-const services = [
-  {
-    id: 1,
-    imageUrl: '/service_image/meet_&_assist.jpg',
+    description: 'Global Airport Concierge partner Travelzen Visa is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs.',
   },
   {
-    id: 2,
-    imageUrl: '/service_image/porter_service.jpg',
-  },
-  {
-    id: 3,
-    imageUrl: '',
-  },
-  {
-    id: 4,
-    imageUrl: '/service_image/lounge_access.jpg',
-  },
-  {
-    id: 5,
-    imageUrl: '/service_image/tax_reclaim.jpg',
-  },
-  {
-    id: 6,
-    imageUrl: '/service_image/car_transfer.jpg',
-  },
-  {
-    id: 7,
-    imageUrl: '',
-  },
-  {
-    id: 8,
-    imageUrl: '/service_image/shopper_service.jpg',
-  },
-  {
-    id: 9,
-    imageUrl: '',
-  },
-  {
-    id: 10,
-    imageUrl: '',
-  },
-  {
-    id: 11,
-    imageUrl: '',
-  },
-  {
-    id: 12,
-    imageUrl: '',
-  },
-  {
-    id: 13,
-    imageUrl: '',
-  },
-  {
-    id: 14,
-    imageUrl: '/service_image/baggage_protection.jpg',
-  },
-  {
-    id: 15,
-    imageUrl: '',
-  },
-  {
-    id: 16,
-    imageUrl: '/service_image/baggage_protection.jpg',
-  },
-  {
-    id: 17,
-    imageUrl: '/service_image/airport_by_invitation.jpg',
-  },
-  {
-    id: 18,
-    imageUrl: '',
-  },
-  {
-    id: 19,
-    imageUrl: '/service_image/airport_by_invitation.jpg',
-  },
-  {
-    id: 20,
-    imageUrl: '',
-  },
-  {
-    id: 21,
-    imageUrl: '',
-  },
-  {
-    id: 22,
-    imageUrl: '/service_image/meet_&_assist.jpg',
-  },
-  {
-    id: 23,
-    imageUrl: '/service_image/porter_service.jpg',
-  },
-  {
-    id: 24,
-    imageUrl: '',
-  },
-  {
-    id: 25,
-    imageUrl: '/service_image/lounge_access.jpg',
-  },
-  {
-    id: 26,
-    imageUrl: '/service_image/tax_reclaim.jpg',
-  },
-  {
-    id: 27,
-    imageUrl: '/service_image/car_transfer.jpg',
-  },
-  {
-    id: 28,
-    imageUrl: '',
-  },
-  {
-    id: 29,
-    imageUrl: '/service_image/shopper_service.jpg',
-  },
-  {
-    id: 30,
-    imageUrl: '',
-  },
-  {
-    id: 31,
-    imageUrl: '',
-  },
-  {
-    id: 32,
-    imageUrl: '',
-  },
-  {
-    id: 33,
-    imageUrl: '',
-  },
-  {
-    id: 34,
-    imageUrl: '/service_image/baggage_protection.jpg',
-  },
-  {
-    id: 35,
-    imageUrl: '/service_image/airport_by_invitation.jpg',
-  },
-  {
-    id: 84,
-    imageUrl: '/service_image/electric_buggy.jpg',
+    title: 'Airside Limo',
+    imageUrl: '/service_image/airside_limo.jpg',
+    description: 'Enjoy the ultimate VIP experience with access to a private terminal where all airport formalities are performed away from the chaos and be taken to the plane directly via our most exclusive tarmac car transfer. Available at 100+ airports worldwide',
   },
 ];
 
 export default function allService() {
   return [...coreServices, ...ancillaryServices, ...featuredServices];
+}
+
+export function allServicesOrder() {
+  return [
+    {
+      title: 'Airport by Invitation',
+    },
+    {
+      title: 'Meet & Assist',
+    },
+    {
+      title: 'Lounge Access',
+    },
+    {
+      title: 'Car Transfer',
+    },
+    {
+      title: 'Airside Limo',
+    },
+    {
+      title: 'Electric Buggy',
+    },
+    {
+      title: 'Fast Track',
+    },
+    {
+      title: 'Baggage Protection',
+    },
+    {
+      title: 'Baggage Wrap',
+    },
+    {
+      title: 'Tax Reclaim',
+    },
+    {
+      title: 'CIBT Visa',
+    },
+    {
+      title: 'Meeting and Conference Rooms',
+    },
+    {
+      title: 'Baggage Delivery',
+    },
+    {
+      title: 'Shopper Service',
+    },
+    {
+      title: 'Hotel Bookings',
+    },
+    {
+      title: 'Special Requests',
+    }];
 }
 
 export function getServiceImage(service: any) {
@@ -251,7 +161,7 @@ export async function getRate(terminalId: number, servicesList: BookingServiceTy
   if (!currencyId) {
     // eslint-disable-next-line no-param-reassign
     currencyId = await getUserCountry()
-      .then((a) => getCountryCurrency(a.country)?.index ?? 1);
+      .then((a) => getCountryCurrency(a?.country)?.index ?? 1);
   }
 
   const data = {
