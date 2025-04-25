@@ -31,6 +31,7 @@ export function getCountryCurrency(code: string) {
     { id: 'GBP', country: 'GB', index: 3 },
     { id: 'INR', country: 'IN', index: 4 },
     { id: 'JPY', country: 'JP', index: 5 },
+    { id: 'CNY', country: 'CN', index: 121 },
     // { id: 'MXN', country: 'MX', index: 6 },
     // { id: 'BRL', country: 'BR', index: 7 },
     // { id: 'DOP', country: 'DO', index: 8 },
