@@ -177,8 +177,7 @@ export default function Booking() {
                 </Typography>
                 <Typography paragraph>
                     If you have any questions or comments about this Privacy Notice, or if you would like us to update
-                    the information we have about you or your preferences, please contact us at +1-866-662-4952,
-                    +44-8000-124-007 or +91-000-800-919-0604.
+                    the information we have about you or your preferences, please contact us at +86-21-6276-8326.
                 </Typography>
             </Box>
         </Box>
