@@ -58,7 +58,7 @@ export function getCountryCurrency(code: string) {
     { id: 'CDF', country: 'CD', index: 30 },
     { id: 'CHF', country: 'CH', index: 31 },
     { id: 'CLP', country: 'CL', index: 32 },
-    { id: 'CNY', country: 'CN', index: 33 },
+    { id: 'CNY', country: 'CN', index: 121 },
     { id: 'CRC', country: 'CR', index: 34 },
     { id: 'CVE', country: 'CV', index: 35 },
     { id: 'CZK', country: 'CZ', index: 36 },
