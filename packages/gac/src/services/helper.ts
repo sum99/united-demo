@@ -42,7 +42,7 @@ export const shouldDisableDate = (date) => {
   const selectedDate = new Date(date);
   const diffTime = Math.abs(selectedDate - today);
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return diffDays <= 2; // Disable the next 3 days (0, 1, 2)
+  return diffDays <= 2;
 };
 
 export function convertMinutes(minutes) {

@@ -30,6 +30,7 @@ import HelpIcon from '@mui/icons-material/Help';
 import querystring from 'qs';
 import { shouldDisableDate } from '@/services/helper';
 import { translate } from '@/lib/i18n';
+import { useBooker } from '@/providers/auth/BookerProvider';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const CardHeaderStyled = styled(CardHeader)(({ theme }: { theme: Theme }) => ({
@@ -56,6 +57,7 @@ function BpRadio(props: RadioProps | { label: string }) {
 }
 
 export default function BookingMini() {
+  const { booker } = useBooker();
   const [stopType, setStopType] = useState('arrival');
   const [pax, setPax] = useState({
     adult: 1,
@@ -185,7 +187,7 @@ export default function BookingMini() {
                                             disablePast
                                             label={translate('flight_info.departure_date')}
                                             format={'MMMM Do YYYY'}
-                                            shouldDisableDate={shouldDisableDate}
+                                            shouldDisableDate={booker?.company?.roles?.includes('customer') ? null : shouldDisableDate}
                                             onChange={(value) => handleFlight1('date', value.format('YYYY-MM-DD'))}
                                             slots={{
                                               openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }}/>,
@@ -225,7 +227,7 @@ export default function BookingMini() {
                                             disablePast
                                             label={translate('flight_info.departure_date')}
                                             format={'MMMM Do YYYY'}
-                                            shouldDisableDate={shouldDisableDate}
+                                            shouldDisableDate={booker?.company?.roles?.includes('customer') ? null : shouldDisableDate}
                                             onChange={(value) => handleFlight2('date', value.format('YYYY-MM-DD'))}
                                             slots={{
                                               openPickerIcon: () => <CalendarMonthIcon sx={{ color: 'primary.main' }}/>,
