@@ -63,29 +63,36 @@ export default function Footer(props) {
                     </Box>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>Useful Links</CsTypography>
+                                      weight={'bold'}>
+                                        Useful Links
+                        </CsTypography>
                         <Box mb={2}/>
                             <Box mb={2}>
                                 <Link href={'/booking'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        Access your booking/quote
+                                        Access your booking/quote 
+
                                     </CsTypography>
                                 </Link>
                             </Box>
                               <Box mb={2}>
                                 <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                        Our Partners
+                                        Our Partners 
+
                                     </CsTypography>
                                 </Link>
                             </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>Help</CsTypography>
+                                      weight={'bold'}>
+                                        Help
+                                      </CsTypography>
                         <Box mb={5}/>
                         <Box mb={2}>
                             <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
+
                                     Terms & Conditions
                                 </CsTypography>
                             </Link>
@@ -93,6 +100,7 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/faqs'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
+
                                     FAQ’s
                                 </CsTypography>
                             </Link>
@@ -100,6 +108,7 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/privacy-policy'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
+
                                     Privacy Policy
                                 </CsTypography>
                             </Link>
@@ -107,6 +116,7 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
+                                    
                                     Contact Us
                                 </CsTypography>
                             </Link>
