@@ -64,51 +64,72 @@ export default function Footer(props) {
                     </Box>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
+
+                                      weight={'bold'}>
+                                        Useful Links
+                        </CsTypography>
+
                                       weight={'bold'}>{translate("useful_link")}</CsTypography>
+
                         <Box mb={2}/>
                             <Box mb={2}>
                                 <Link href={'/booking'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                    {translate("access_your_booking")}
+
+                                        Access your booking/quote 
+
                                     </CsTypography>
                                 </Link>
                             </Box>
                               <Box mb={2}>
                                 <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
-                                    {translate("our_partners")}
+
+                                        Our Partners 
+
                                     </CsTypography>
                                 </Link>
                             </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
+
+                                      weight={'bold'}>
+                                        Help
+                                      </CsTypography>
+
                                       weight={'bold'}>{translate("help")}</CsTypography>
+
                         <Box mb={5}/>
                         <Box mb={2}>
                             <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                {translate("terms_conditions")}
+
+                                    Terms & Conditions
+
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/faqs'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                {translate("faq")}
+                                    FAQ’s
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/privacy-policy'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                {translate("privacy_policy")}
+                                    Privacy Policy
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-                                {translate("contact_us")}
+
+                                    
+                                    Contact Us
+
                                 </CsTypography>
                             </Link>
                         </Box>
