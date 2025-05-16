@@ -7,6 +7,7 @@ import TallLogo from '@/components/elements/Logos/TallLogo';
 import { useTheme } from '@mui/material/styles';
 import allService from 'gac/src/lib/services';
 import ScrollToTop from 'gac/src/components/elements/ScrollToTop';
+import { translate } from '@/lib/i18n';
 
 export default function Footer(props) {
   const theme = useTheme();
@@ -63,13 +64,18 @@ export default function Footer(props) {
                     </Box>
                     <Box>
                         <CsTypography size={'medium'} color={'white.main'}
+
                                       weight={'bold'}>
                                         Useful Links
                         </CsTypography>
+
+                                      weight={'bold'}>{translate("useful_link")}</CsTypography>
+
                         <Box mb={2}/>
                             <Box mb={2}>
                                 <Link href={'/booking'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
+
                                         Access your booking/quote 
 
                                     </CsTypography>
@@ -78,6 +84,7 @@ export default function Footer(props) {
                               <Box mb={2}>
                                 <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
                                     <CsTypography size="verySmall" color="white.main">
+
                                         Our Partners 
 
                                     </CsTypography>
@@ -85,22 +92,26 @@ export default function Footer(props) {
                             </Box>
                         <Box mb={15}/>
                         <CsTypography size={'medium'} color={'white.main'}
+
                                       weight={'bold'}>
                                         Help
                                       </CsTypography>
+
+                                      weight={'bold'}>{translate("help")}</CsTypography>
+
                         <Box mb={5}/>
                         <Box mb={2}>
                             <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
 
                                     Terms & Conditions
+
                                 </CsTypography>
                             </Link>
                         </Box>
                         <Box mb={2}>
                             <Link href={'/faqs'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-
                                     FAQ’s
                                 </CsTypography>
                             </Link>
@@ -108,7 +119,6 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/privacy-policy'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-
                                     Privacy Policy
                                 </CsTypography>
                             </Link>
@@ -116,8 +126,10 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
+
                                     
                                     Contact Us
+
                                 </CsTypography>
                             </Link>
                         </Box>
@@ -137,16 +149,15 @@ export default function Footer(props) {
 
                     <CsTypography size={'medium'} color={'white.main'} weight={'bold'} >
                         <div className='htl'>
-                        US: +1-866-662-4952<br/>
-                        UK: +44-8000-124-007<br/>
-                        IN: +91-000-800-919-0604<br/>
+                        +86-21-6276-8326<br/>
+                     
                         </div>
                        
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography color={'white.main'} translate={false}>
                         <div className="htl">
-                        customerservices@globalairportconcierge.com
+                        service@globalairportconcierge.cn
                         </div>
                         
                     </CsTypography>

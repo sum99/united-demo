@@ -54,7 +54,7 @@ export default function Booking() {
         <Box sx={{
           m: '5%',
           mx: '20%',
-          backgroundColor: 'secondary.main',
+          backgroundColor: 'primary.main',
           p: 10,
           borderRadius: 3,
           minWidth: '500px',
@@ -64,10 +64,10 @@ export default function Booking() {
 
             <Box sx={{ display: 'flex' }}>
                 <Box sx={{ flexGrow: 1 }}>
-                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'primary.main'}>Payment
+                    <CsTypography size={'mediumLarge'} weight={'bold'} color={'secondary.main'}>Payment
                         Info</CsTypography></Box>
                 <Box>
-                    <Image src={Cards} alt={''} height={30}/>
+                    <img alt={'alipay'} src={'/icons/alipay-logo.svg'} width={100}/>
                 </Box>
             </Box>
 

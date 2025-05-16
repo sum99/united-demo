@@ -14,7 +14,7 @@ import { translate } from '@/lib/i18n';
 import Image from 'next/image';
 import LongArrow from '@public/icons/long-arrow.svg';
 import { motion, Variants } from 'framer-motion';
-import allService from 'gac/src/lib/services';
+import allService from '@/lib/services';
 import CsLink from 'gac/src/components/elements/CsLink/CsLink';
 
 const img2: Variants = {

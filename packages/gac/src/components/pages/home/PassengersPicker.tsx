@@ -106,14 +106,14 @@ export default function PassengersPicker({
                             <Paper sx={{ borderRadius: '20px' }}>
                                 <ClickAwayListener onClickAway={handleClose}>
                                     <Box p={8} width={'390px'} textAlign={'left'}>
-                                        <CsTypography weight={'bold'} size={'small'}>passenger.title</CsTypography>
+                                        <CsTypography weight={'bold'} size={'small'}>passenger.title </CsTypography>
                                         <Box mb={5}/>
                                         <Grid container spacing={2}>
                                             <Grid item md={6} mt={1}>
                                                 <CsTypography weight={'bold'} size={'verySmall'}>adult</CsTypography>
                                                 <CsTypography
-                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(12
-                                                    years+)</CsTypography>
+                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={true}>(12
+                                                    years+ 1)</CsTypography>
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput
@@ -126,7 +126,7 @@ export default function PassengersPicker({
                                             <Grid item md={6} mt={1}>
                                                 <CsTypography weight={'bold'} size={'verySmall'}>child</CsTypography>
                                                 <CsTypography
-                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={false}>(2
+                                                    color={'grey'} weight={'bold'} size={'tinyText'} translate={true}>(2
                                                     -
                                                     12 years)</CsTypography>
                                             </Grid>
@@ -139,8 +139,8 @@ export default function PassengersPicker({
 
                                             <Grid item md={6} mt={1}>
                                                 <CsTypography weight={'bold'} size={'verySmall'}>infant</CsTypography> (<CsTypography
-                                                color={'grey'} weight={'bold'} variable={{ value: '2 years' }}
-                                                size={'tinyText'}>passenger.below</CsTypography>)
+                                                color={'grey'} weight={'bold'}  translate={true} variable={{ value: '2 years' }}
+                                                size={'tinyText'}>passenger.below </CsTypography>)
                                             </Grid>
                                             <Grid item md={6}>
                                                 <GNumberInput

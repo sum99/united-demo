@@ -13,7 +13,7 @@ import { getCountryCurrency, getCurrencies, getUserCountry } from '@/services/he
 import { CurrencyType } from '@/types/rate';
 
 export default function CurrencySwitcher(props: any) {
-  const [currentCurrency, setCurrentCurrency] = useState<string>('USD');
+  const [currentCurrency, setCurrentCurrency] = useState<string>(process?.env?.NEXT_PUBLIC_CLIENT === 'CN' ? 'CNY' : 'USD');
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLButtonElement>(null);
   const [currencies, setCurrencies] = useState([]);
@@ -45,7 +45,7 @@ export default function CurrencySwitcher(props: any) {
       setCurrencies(data);
     });
     getUserCountry().then((a) => {
-      setCurrentCurrency(getCountryCurrency(a?.country)?.id ?? 'USD');
+      setCurrentCurrency(getCountryCurrency(a?.country)?.id ?? (process?.env?.NEXT_PUBLIC_CLIENT === 'CN' ? 'CNY' : 'USD'));
     });
   }, []);
 

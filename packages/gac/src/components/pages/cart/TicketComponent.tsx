@@ -85,7 +85,7 @@ export default function TicketComponent({
             <Box mb={15}/>
             <Grid container>
                 <Grid md={2} xs={12} textAlign={'left'}>
-                    <Box textAlign={'left'}>
+                    <Box textAlign={'left'} translate={false}>
                         <CsTypography weight={'bold'}>{journey.flightDetails.departureAirport.iata}</CsTypography>
                         <Box/>
                         <CsTypography size={'tinyText'}>{journey.flightDetails.departureAirport.city}</CsTypography>
@@ -127,7 +127,7 @@ export default function TicketComponent({
                     </Box>
                 </Grid>
                 <Grid md={2} xs={12} textAlign={'right'}>
-                    <Box textAlign={'right'} display={'inline-block'}>
+                    <Box textAlign={'right'} display={'inline-block'} translate={false}>
                         <CsTypography weight={'bold'}>{journey.flightDetails.arrivalAirport.iata}</CsTypography>
                         <Box/>
                         <CsTypography size={'tinyText'}>{journey.flightDetails.arrivalAirport.city}</CsTypography>

@@ -93,7 +93,7 @@ export default function BookingList() {
                                         <CsTypography variant="h6">{task.refNo}</CsTypography>
                                         <CsTypography variant="body2">Status: {task.status}</CsTypography>
                                         <CsTypography
-                                            variant="body2">Flights: {task.journey.flight} | {task.journey.stops.departure.airport.iata} => {task.journey.stops.arrival.airport.iata}</CsTypography>
+                                            variant="body2" translate={false}>Flights: {task.journey.flight} | {task.journey.stops.departure.airport.iata} => {task.journey.stops.arrival.airport.iata}</CsTypography>
                                         <CsTypography variant="body2">Grand
                                             Total: {task.billing.grandTotal} {task.currency.code}</CsTypography>
                                     </CardContent>

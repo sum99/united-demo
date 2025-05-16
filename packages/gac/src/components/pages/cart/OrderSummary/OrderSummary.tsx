@@ -282,7 +282,7 @@ export default function OrderSummary({
                                     <Grid container>
                                         <Grid md={3} xs={12} textAlign={'left'}>
                                             <Box textAlign={'left'} display={'inline-block'}>
-                                                <CsTypography weight={'bold'} color={'white.main'}>
+                                                <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                     {journey.flightDetails.departureAirport.iata}
                                                 </CsTypography>
                                                 <Box/>
@@ -332,7 +332,7 @@ export default function OrderSummary({
                                         </Grid>
                                         <Grid md={3} xs={12} textAlign={'right'}>
                                             <Box textAlign={'right'} display={'inline-block'}>
-                                                <CsTypography weight={'bold'} color={'white.main'}>
+                                                <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                     {journey.flightDetails.arrivalAirport.iata}
                                                 </CsTypography>
                                                 <Box/>
@@ -371,7 +371,7 @@ export default function OrderSummary({
                                         <Grid container>
                                             <Grid md={3} xs={12} textAlign={'left'}>
                                                 <Box textAlign={'left'} display={'inline-block'}>
-                                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                                    <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                         {journeys[index + 1].flightDetails.departureAirport.iata}
                                                     </CsTypography>
                                                     <Box/>
@@ -421,7 +421,7 @@ export default function OrderSummary({
                                             </Grid>
                                             <Grid md={3} xs={12} textAlign={'right'}>
                                                 <Box textAlign={'right'} display={'inline-block'}>
-                                                    <CsTypography weight={'bold'} color={'white.main'}>
+                                                    <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                         {journeys[index + 1].flightDetails.arrivalAirport.iata}
                                                     </CsTypography>
                                                     <Box/>
@@ -510,7 +510,7 @@ export default function OrderSummary({
                                 <Grid container>
                                     <Grid md={3} xs={12} textAlign={'left'}>
                                         <Box textAlign={'left'} display={'inline-block'}>
-                                            <CsTypography weight={'bold'} color={'white.main'}>
+                                            <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                 {journey.flightDetails.departureAirport.iata}
                                             </CsTypography>
                                             <Box/>
@@ -560,7 +560,7 @@ export default function OrderSummary({
                                     </Grid>
                                     <Grid md={3} xs={12} textAlign={'right'}>
                                         <Box textAlign={'right'} display={'inline-block'}>
-                                            <CsTypography weight={'bold'} color={'white.main'}>
+                                            <CsTypography weight={'bold'} color={'white.main'} translate={false}>
                                                 {journey.flightDetails.arrivalAirport.iata}
                                             </CsTypography>
                                             <Box/>
@@ -632,7 +632,7 @@ export default function OrderSummary({
 
                   return (<Grid container my={2}>
                         <Grid md={6} xs={12} item>
-                            <CsTypography>
+                            <CsTypography translate={false}>
                                 {journeys[index].flightDetails.departureAirport.iata} - {journeys[index].flightDetails.arrivalAirport.iata}
                             </CsTypography>
                         </Grid>

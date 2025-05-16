@@ -41,6 +41,7 @@ import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/servi
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SelectFlight from 'gac/src/components/elements/SelectFlight';
+import { useBooker } from '@/providers/auth/BookerProvider';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
@@ -71,7 +72,7 @@ function BookingForm({ handleSubmit }: any, ref) {
   const searchParams = useSearchParams();
   const bookingRef = searchParams.get('ref');
   const flightRef = useRef();
-
+  const { booker } = useBooker();
   const {
     register,
     control,
@@ -411,7 +412,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                       }
                                       return <DatePicker
                                             sx={{ width: { xs: '100%', md: 'inherit' } }}
-                                            shouldDisableDate={shouldDisableDate}
+                                            shouldDisableDate={booker?.company?.roles?.includes('customer') ? null : shouldDisableDate}
                                             format={'MMMM Do YYYY'}
                                             label={translate('flight_info.departure_date')}
                                             disablePast
@@ -453,7 +454,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                     <Box textAlign={'left'}>
                                         <CsTypography
-                                            weight={'bold'}>{firstFlightDetails.departureAirport.iata}</CsTypography>
+                                            weight={'bold'} translate={false}>{firstFlightDetails.departureAirport.iata}</CsTypography>
                                         <Box/>
                                         <CsTypography
                                             size={'tinyText'}>{firstFlightDetails.departureAirport.city}</CsTypography>
@@ -502,7 +503,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                     <Box textAlign={'right'}>
                                         <CsTypography
-                                            weight={'bold'}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
+                                            weight={'bold'} translate={false}>{firstFlightDetails.arrivalAirport.iata}</CsTypography>
                                         <Box/>
                                         <CsTypography
                                             size={'tinyText'}>{firstFlightDetails.arrivalAirport.city}</CsTypography>
@@ -591,7 +592,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                           return <DatePicker
                                                 sx={{ width: { xs: '100%', md: 'inherit' } }}
-                                                shouldDisableDate={shouldDisableDate}
+                                                shouldDisableDate={booker?.company?.roles?.includes('customer') ? null : shouldDisableDate}
                                                 format={'MMMM Do YYYY'}
                                                 label={'Departure Date'}
                                                 disablePast
@@ -623,10 +624,10 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                         <Box textAlign={'left'}>
                                             <CsTypography
-                                                weight={'bold'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                                weight={'bold'} translate={false}>{secondFlightDetails.departureAirport.iata}</CsTypography>
                                             <Box/>
                                             <CsTypography
-                                                size={'tinyText'}>{secondFlightDetails.departureAirport.iata}</CsTypography>
+                                                size={'tinyText'} translate={false}>{secondFlightDetails.departureAirport.iata}</CsTypography>
                                         </Box>
                                         <Box textAlign={'left'} mt={2}>
                                             <CsTypography
@@ -668,7 +669,7 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                                         <Box textAlign={'right'}>
                                             <CsTypography
-                                                weight={'bold'}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
+                                                weight={'bold'} translate={false}>{secondFlightDetails.arrivalAirport.iata}</CsTypography>
                                             <Box/>
                                             <CsTypography
                                                 size={'tinyText'}>{secondFlightDetails.arrivalAirport.city}</CsTypography>
