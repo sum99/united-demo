@@ -30,7 +30,7 @@ import HelpIcon from '@mui/icons-material/Help';
 import querystring from 'qs';
 import { shouldDisableDate } from '@/services/helper';
 import { translate } from '@/lib/i18n';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 import LongArrow from '../../../../public/icons/long-arrow.svg';
 
 const CardHeaderStyled = styled(CardHeader)(({ theme }: { theme: Theme }) => ({

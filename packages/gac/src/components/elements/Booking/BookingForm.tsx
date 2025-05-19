@@ -41,7 +41,7 @@ import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/servi
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SelectFlight from 'gac/src/components/elements/SelectFlight';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
