@@ -153,9 +153,9 @@ export default function Footer(props) {
                                 textAlign={'center'}
                                 sx={{ borderRadius: '0px 0px 150px 150px' }}
                             >
-                                <div className="footer-logo">
-                                    <TallLogo maxWidth={150} width={'inherit'} color={'#084d61'} mt={10} />
-                                </div>
+                                <Box bgcolor={'white.main'} textAlign={'center'}>
+                                    <TallLogo maxWidth={150} width={'110px'} mt={10} />
+                                </Box>
                             </Box>
                             <Box mb={15} />
                             <CsTypography size="medium" color="white.main" weight="bold">
