@@ -137,7 +137,7 @@ function BookingForm({ handleSubmit }: any, ref) {
     setFlight(data);
   };
   const addService = (type, selectedServices, index) => {
-    setValue(`journeys.${index}.stops.${type}.services`, selectedServices);
+    setValue(`journeys.${index}.stops.${type}.services`, selectedServices?.map((service: any) => ({ ...service, id: service.serviceId })));
   };
 
   const handlePax = (pax: any) => {
