@@ -12,7 +12,8 @@ import { translate } from '@/lib/i18n';
 export default function Footer(props) {
   const theme = useTheme();
   const matchDownMd = useMediaQuery(theme.breakpoints.down('sm'));
-  return <>
+  return (
+    <>
       <ScrollToTop />
 
       <Box sx={{
@@ -49,8 +50,9 @@ export default function Footer(props) {
             <Grid item md={7} xs={12} position={'relative'} spacing={10}>
                 <Stack direction={'row'} ml={'20%'} mt={'10%'} spacing={matchDownMd ? 0 : 40}>
                     <Box>
-                        <CsTypography size={'medium'} color={'white.main'}
-                                      weight={'bold'}>headings.discover_services</CsTypography>
+                        <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
+                          {translate("headings.discover_services")}
+                        </CsTypography>
                         <Box mb={5}/>
                         {allService().map((service, index) => (
                             <Box key={index} mb={2}>
@@ -63,49 +65,34 @@ export default function Footer(props) {
                         ))}
                     </Box>
                     <Box>
-                        <CsTypography size={'medium'} color={'white.main'}
-
-                                      weight={'bold'}>
-                                        Useful Links
+                        <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
+                          {translate("useful_link")}
                         </CsTypography>
 
-                                      weight={'bold'}>{translate("useful_link")}</CsTypography>
-
                         <Box mb={2}/>
-                            <Box mb={2}>
-                                <Link href={'/booking'} style={{ textDecoration: 'none' }}>
-                                    <CsTypography size="verySmall" color="white.main">
-
-                                        Access your booking/quote 
-
-                                    </CsTypography>
-                                </Link>
-                            </Box>
-                              <Box mb={2}>
-                                <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
-                                    <CsTypography size="verySmall" color="white.main">
-
-                                        Our Partners 
-
-                                    </CsTypography>
-                                </Link>
-                            </Box>
+                        <Box mb={2}>
+                            <Link href={'/booking'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    Access your booking/quote 
+                                </CsTypography>
+                            </Link>
+                        </Box>
+                        <Box mb={2}>
+                            <Link href={'/partnerships'} style={{ textDecoration: 'none' }}>
+                                <CsTypography size="verySmall" color="white.main">
+                                    Our Partners 
+                                </CsTypography>
+                            </Link>
+                        </Box>
                         <Box mb={15}/>
-                        <CsTypography size={'medium'} color={'white.main'}
-
-                                      weight={'bold'}>
-                                        Help
-                                      </CsTypography>
-
-                                      weight={'bold'}>{translate("help")}</CsTypography>
-
+                        <CsTypography size={'medium'} color={'white.main'} weight={'bold'}>
+                          {translate("help")}
+                        </CsTypography>
                         <Box mb={5}/>
                         <Box mb={2}>
                             <Link href={'/terms-conditions'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-
                                     Terms & Conditions
-
                                 </CsTypography>
                             </Link>
                         </Box>
@@ -126,10 +113,7 @@ export default function Footer(props) {
                         <Box mb={2}>
                             <Link href={'/contact-us'} style={{ textDecoration: 'none' }}>
                                 <CsTypography size="verySmall" color="white.main">
-
-                                    
                                     Contact Us
-
                                 </CsTypography>
                             </Link>
                         </Box>
@@ -138,38 +122,35 @@ export default function Footer(props) {
             </Grid>
             <Grid item md={5} xs={12} textAlign={'center'} position={'relative'} sx={{ display: matchDownMd ? 'none' : 'auto' }}>
                 <Box textAlign={'left'} width={350} display={'inline-block'}>
-                <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
+                    <Box bgcolor={'white.main'} width={230} height={320} textAlign={'center'}
                          sx={{ borderRadius: '0px 0px 150px 150px' }}>
-                            <div className='footer-logo'>
+                        <div className='footer-logo'>
                             <TallLogo maxWidth={150} width={'inherit'} color={'#084d61'} mt={10} />
-                            </div>
-                        
+                        </div>
                     </Box>
                     <Box mb={15}/>
-
                     <CsTypography size={'medium'} color={'white.main'} weight={'bold'} >
                         <div className='htl'>
-                        +86-21-6276-8326<br/>
-                     
+                          +86-21-6276-8326<br/>
                         </div>
-                       
                     </CsTypography>
                     <Box mb={5}/>
                     <CsTypography color={'white.main'} translate={false}>
                         <div className="htl">
-                        service@globalairportconcierge.cn
+                          service@globalairportconcierge.cn
                         </div>
-                        
                     </CsTypography>
                 </Box>
             </Grid>
         </Grid>
-    </Box>
+      </Box>
 
-        <Box bgcolor={'secondary.light'} p={6.5}>
-            <CsTypography component={'div'} textAlign={'center'} color={'white.main'}
-                          variable={{ year: 2024 }}>copyright</CsTypography>
-        </Box>
-
-    </>;
+      <Box bgcolor={'secondary.light'} p={6.5}>
+        <CsTypography component={'div'} textAlign={'center'} color={'white.main'}
+                      variable={{ year: 2024 }}>
+          copyright
+        </CsTypography>
+      </Box>
+    </>
+  );
 }
