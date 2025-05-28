@@ -1,16 +1,21 @@
 import { PaletteColorOptions, PaletteOptions } from '@mui/material/styles/createPalette';
+import { alpha } from '@mui/material';
 
-const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorOptions } = {
+const Light: PaletteOptions | {
+    black: PaletteColorOptions,
+    white: PaletteColorOptions,
+    background: PaletteColorOptions | any
+} = {
   mode: 'light',
   primary: {
-    main: '#4c774e',
-    light: '#6b936d',
-    dark: '#355538',
+    main: '#70c5bc',
+    light: '#9cd6d1',
+    dark: '#008074',
   },
   secondary: {
-    main: '#e8740f',
-    light: '#f08e3b',
-    dark: '#a6520b',
+    main: '#084C61',
+    light: '#0a5d77',
+    dark: '#05303D',
   },
   text: {
     primary: '#333333',
@@ -19,19 +24,20 @@ const Light: PaletteOptions | { black: PaletteColorOptions, white: PaletteColorO
   background: {
     default: '#ffffff',
     paper: '#ffffff',
-    box: '#ededed',
+    box: '#084C61',
+    text: '#fff',
   },
   black: {
-    main: '#000000',
+    main: '#000',
     light: '#231f20',
-    dark: '#333333',
-    contrastText: '#ffffff',
+    dark: '#333',
+    contrastText: '#fff',
   },
   white: {
     main: '#ffffff',
-    light: 'rgba(255, 255, 255, 0.3)',
+    light: alpha('#ffffff', 0.3),
     dark: '#e6e7e8',
-    contrastText: '#000000',
+    contrastText: '#000',
   },
 };
 export default Light;
