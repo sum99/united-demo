@@ -17,10 +17,10 @@ const options = [
   { code: 'es', name: 'Español' },
   { code: 'ja', name: '日本語' },
   { code: 'zh-cn', name: '简体中文' },
-  { code: 'hi', name: 'Hindi' },
-  { code: 'ta', name: 'Tamil' },
-  { code: 'te', name: 'Telugu' },
-  { code: 'ml', name: 'Malayalam' },
+  { code: 'hi', name: 'हिन्दी' },
+  { code: 'ta', name: 'தமிழ்' },
+  { code: 'te', name: 'తెలుగు' },
+  { code: 'ml', name: 'മലയാളം' },
 ];
 
 export default function CsLocalization() {
