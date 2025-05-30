@@ -41,7 +41,7 @@ import { convertMinutes, isServiceAdded, shouldDisableDate } from 'gac/src/servi
 import { translate } from '@/lib/i18n';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import SelectFlight from 'gac/src/components/elements/SelectFlight';
-import { useBooker } from '@/providers/auth/BookerProvider';
+import { useBooker } from 'gac/src/providers/auth/BookerProvider';
 
 function BpRadio(props: RadioProps | { label: string }) {
   return (
@@ -137,7 +137,7 @@ function BookingForm({ handleSubmit }: any, ref) {
     setFlight(data);
   };
   const addService = (type, selectedServices, index) => {
-    setValue(`journeys.${index}.stops.${type}.services`, selectedServices);
+    setValue(`journeys.${index}.stops.${type}.services`, selectedServices?.map((service: any) => ({ ...service, id: service.serviceId })));
   };
 
   const handlePax = (pax: any) => {
