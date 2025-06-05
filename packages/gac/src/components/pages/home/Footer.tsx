@@ -166,7 +166,7 @@ export default function Footer(props) {
                             </CsTypography>
                             <Box mb={5} />
                             <CsTypography color="white.main" translate={false}>
-                                <div className="htl">service@globalairportconcierge.cn</div>
+                                <div className="htl">service@globalairportconcierge.com</div>
                             </CsTypography>
                         </Box>
                     </Grid>
