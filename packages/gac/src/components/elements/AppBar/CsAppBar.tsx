@@ -65,7 +65,7 @@ export default function Header() {
                           vertical: 'top',
                           horizontal: 'right',
                         }}
-                        open={Boolean(anchorElService)}
+                        open={Boolean(anchorElService)} 
                         onClose={handleCloseServiceMenu}
                     >
                         {services.map((service, index) => (
@@ -75,7 +75,7 @@ export default function Header() {
                                 sx={{ display: 'block' }}
                                 target={service.url ? '_blank' : '_self'}
                                 href={service.url ?? `/services/${service.title?.toLowerCase().replace(/ /g, '_')}`}>
-                                {service.name}
+                                {service.title}
                             </MenuItem>
                         ))}
                     </Menu>

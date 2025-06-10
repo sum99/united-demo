@@ -117,5 +117,45 @@
   "passenger": {
     "title": "Elegir Pasajeros",
     "below": "Menores de {{value}}"
+  },
+    "meet_and_assist": {
+    "title": "Ofreciendo una experiencia sin estrés",
+    "intro": "Estaremos con usted desde el momento en que llegue, para que su experiencia en el aeropuerto sea segura, fluida y completamente libre de estrés.",
+    "description_1": "Su acompañante autorizado en el aeropuerto lo recibirá en el punto de encuentro acordado, lo asistirá con los trámites aeroportuarios, el equipaje y el paso acelerado por seguridad, y luego lo acompañará a la sala VIP, puerta de embarque o punto de traslado, según sea necesario.",
+    "description_2": "La inclusión del servicio varía según la ubicación y el tipo de paquete. Por favor, consulte las descripciones del servicio al momento de la reserva para más detalles. Donde esté disponible, se puede organizar acceso a la sala VIP, servicio de carrito eléctrico y/o servicio de maletero por un cargo adicional."
+  },
+  "porter_service": {
+    "title": "Permítanos ayudar con el equipaje",
+    "description_1": "Nuestros amables maleteros en el aeropuerto le ayudarán a recoger el equipaje de la cinta transportadora, cargarlo en el carrito y trasladarlo al área de llegada/acera o al punto de recogida designado.",
+    "description_2": "La inclusión del servicio varía según la ubicación y el tipo de paquete. Por favor, consulte las descripciones del servicio al momento de la reserva para más detalles."
+  },
+  "lounge_access": {
+    "title": "¿Por qué reservar una sala VIP?",
+    "description_1": "Comience sus vacaciones antes del despegue en una de las salas VIP exclusivas del aeropuerto, que ofrecen un oasis acogedor para los viajeros con innumerables beneficios.",
+    "comfort_title": "Comodidad y entorno agradable",
+    "description_2": "Relájese en asientos lujosos, sillones reclinables y áreas dedicadas diseñadas para su máxima comodidad. Disfrute de una selección de cocinas internacionales y una variedad de bebidas frías y calientes.",
+    "wifi_title": "Conexión de alta velocidad",
+    "description_3": "Ya sea que necesite trabajar o simplemente navegar por Internet, se ofrece Wi-Fi de alta velocidad gratuito para que el tiempo pase de manera agradable."
+  },
+  "baggage_protection": {
+    "title": "Protección de equipaje de GAC",
+    "description_1": "Cada año, las aerolíneas pierden más de 25 millones de maletas. De ellas, alrededor de 1,3 millones nunca se recuperan. Otras se dañan o se retrasan… ¡Eso equivale aproximadamente a una maleta perdida por cada vuelo promedio!",
+    "description_2": "¡No queremos que esto le pase a su cliente! La Protección de Equipaje GAC es una solución integral diseñada para reducir la incidencia de equipaje perdido o retrasado para los viajeros en todo el mundo.",
+    "how_it_works_title": "Cómo funciona",
+    "description_3": "Una vez adquirida la protección, enviaremos un enlace por correo electrónico para descargar su etiqueta de equipaje VIP Smart ID antes de viajar. Solo tiene que imprimirla, adherirla a su maleta y hacer el check-in normalmente. O bien, nuestro personal puede hacerlo por usted.",
+    "description_4": "GAC asistirá en el rastreo del equipaje registrado mal manejado tras el aterrizaje, gracias a nuestro acceso exclusivo a los sistemas globales de gestión de equipaje.",
+    "description_5": "Si su maleta no llega al aeropuerto de destino del cliente dentro de las 100 horas posteriores al aterrizaje del vuelo y al reporte, será elegible para una compensación por demora del equipaje por un monto garantizado de $1,000 USD, sin preguntas."
+  },
+  "car_transfer": {
+    "title": "Traslado en coche",
+    "description": "Podemos organizar tanto traslados entre terminales como transporte privado desde y hacia los centros urbanos con nuestra amplia selección de coches ejecutivos."
+  },
+  "airport_by_invitation": {
+    "title": "Aeropuerto por invitación",
+    "description": "Nuestro servicio 'Aeropuerto por Invitación' (ABI) es nuestro servicio premium más exclusivo, ofrecido en más de 100 aeropuertos en todo el mundo. El servicio ABI está diseñado para viajeros VIP en vuelos comerciales y proporciona acceso exclusivo a terminales privadas, evitando el caos de las terminales convencionales. Con discreción garantizada, esta es la única manera de asegurar privacidad total antes de su vuelo."
+  },
+  "electric_buggy": {
+    "title": "Carrito eléctrico",
+    "description": "Presentamos nuestro Servicio de Carrito Eléctrico de Global Airport Concierge: una forma cómoda y conveniente de moverse por el aeropuerto. Nuestros carritos eléctricos permiten una movilidad sin esfuerzo, permitiéndole recorrer largas distancias sin caminar. Conductores profesionales lo guiarán hasta su puerta o destino deseado. Accesible para sillas de ruedas y cochecitos, nuestro servicio garantiza inclusión para todos los pasajeros. Tenga en cuenta que el servicio de carrito eléctrico está sujeto a disponibilidad. Recomendamos reservar con antelación a través de nuestra plataforma en línea o equipo de atención al cliente. Disfrute de un viaje sin estrés en el aeropuerto con el Servicio de Carrito Eléctrico de Global Airport Concierge."
   }
 }

@@ -117,5 +117,46 @@
   "passenger": {
     "title": "Escolher Passageiros",
     "below": "Abaixo de {{value}}"
+  },
+  "meet_and_assist": {
+    "title": "Proporcionando uma experiência livre de estresse",
+    "intro": "Estaremos com você desde o momento da sua chegada para garantir que sua experiência no aeroporto seja segura, tranquila e sem complicações.",
+    "description_1": "Seu assistente credenciado no aeroporto irá encontrá-lo no ponto de encontro combinado, ajudará nas formalidades aeroportuárias, bagagem e passagem acelerada pela segurança, e depois o acompanhará ao lounge, portão de embarque ou ponto de transporte, conforme necessário.",
+    "description_2": "Os serviços incluídos variam conforme o local e o tipo de pacote. Por favor, consulte as descrições dos serviços no momento da reserva para detalhes. Onde disponível, o acesso ao lounge do aeroporto, serviço de buggy elétrico e/ou serviço de bagageiros podem ser organizados por uma taxa adicional."
+  },
+  "porter_service": {
+    "title": "Permita-nos ajudar com a bagagem",
+    "description_1": "Nossos simpáticos carregadores no aeroporto irão ajudá-lo a recolher suas bagagens da esteira, carregá-las no carrinho e transportá-las até o ponto de chegada ou local de transporte designado.",
+    "description_2": "Os serviços incluídos variam conforme o local e o tipo de pacote. Por favor, consulte as descrições dos serviços no momento da reserva para detalhes."
+  },
+  "lounge_access": {
+    "title": "Por que reservar um lounge?",
+    "description_1": "Comece suas férias antes mesmo de embarcar, aproveitando um dos lounges exclusivos do aeroporto, uma verdadeira área de relaxamento com inúmeros benefícios para viajantes.",
+    "comfort_title": "Conforto e Ambiente Agradável",
+    "description_2": "Relaxe em assentos luxuosos, poltronas reclináveis e áreas especialmente projetadas para seu conforto máximo. Aproveite uma variedade de pratos internacionais e bebidas quentes e frias.",
+    "wifi_title": "Conexão de alta velocidade",
+    "description_3": "Seja para trabalhar ou simplesmente navegar na internet, o Wi-Fi gratuito de alta velocidade está disponível para tornar sua espera mais agradável."
+  },
+  "baggage_protection": {
+    "title": "Proteção de Bagagem GAC",
+    "description_1": "Todos os anos, as companhias aéreas perdem mais de 25 milhões de bagagens. Cerca de 1,3 milhão nunca são encontradas. Outras são danificadas ou atrasadas… Isso equivale a aproximadamente uma bagagem perdida em cada voo médio!",
+    "description_2": "Não queremos que isso aconteça com seu cliente! A Proteção de Bagagem GAC é uma solução completa projetada para reduzir a incidência de bagagens perdidas ou atrasadas para viajantes em todo o mundo.",
+    "how_it_works_title": "Como funciona",
+    "description_3": "Após adquirir o serviço, enviaremos por e-mail um link para baixar sua etiqueta VIP Smart ID antes da viagem. Basta imprimi-la, anexá-la à bagagem e fazer o check-in normalmente. Alternativamente, nosso agente pode fazer isso por você.",
+    "description_4": "A GAC ajudará a rastrear bagagens despachadas com problemas após o pouso, usando nosso acesso exclusivo aos sistemas globais de gestão de bagagem.",
+    "description_5": "Se a bagagem não chegar ao aeroporto de destino em até 100 horas após o pouso e notificação, seu cliente será elegível para uma indenização garantida de atraso de bagagem de US$ 1.000 – sem perguntas."
+  },
+  "car_transfer": {
+    "title": "Transferência de carro",
+    "description": "Podemos organizar tanto transfers entre terminais quanto transporte privado de e para centros das cidades, com nossa ampla seleção de veículos executivos."
+  },
+  "airport_by_invitation": {
+    "title": "Aeroporto por Convite",
+    "description": "Nosso serviço 'Aeroporto por Convite' (ABI) é nosso serviço premium mais exclusivo, disponível em mais de 100 aeroportos ao redor do mundo. O serviço ABI atende viajantes VIP em voos comerciais, proporcionando acesso exclusivo a terminais privados para evitar o caos dos terminais convencionais. Com discrição garantida em relação à mídia, é a melhor maneira de assegurar total privacidade antes do voo."
+  },
+  "electric_buggy": {
+    "title": "Serviço de Buggy Elétrico",
+    "description": "Apresentamos o Serviço de Buggy Elétrico da Global Airport Concierge, uma maneira conveniente e confortável de se deslocar pelo aeroporto. Nossos buggies elétricos permitem que você percorra grandes distâncias sem esforço. Motoristas profissionais guiarão você até seu portão ou local desejado, com assistência personalizada garantida. Acessível para cadeiras de rodas e carrinhos de bebê, nosso serviço garante comodidade para todos os passageiros. Observe que o serviço de buggy elétrico está sujeito a disponibilidade. Recomendamos a pré-reserva através de nossa plataforma online ou equipe de atendimento ao cliente. Tenha uma experiência aeroportuária sem estresse com o Serviço de Buggy Elétrico da Global Airport Concierge."
   }
+
 }

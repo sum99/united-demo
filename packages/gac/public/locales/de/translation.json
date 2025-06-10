@@ -82,5 +82,49 @@
     "footer": {
       "copyright": "© 2024 Global Airport Concierge"
     }
+  },
+  "meet_and_assist": {
+    "title": "Ein stressfreies Erlebnis bieten",
+    "intro": "Wir sind ab dem Moment Ihrer Ankunft für Sie da, damit Ihr Aufenthalt am Flughafen sicher, reibungslos und vollkommen stressfrei verläuft.",
+    "description_1": "Ihr lizenzierter Flughafenbegleiter empfängt Sie am vereinbarten Treffpunkt, unterstützt Sie bei allen Flughafenformalitäten, dem Gepäck und einer beschleunigten Sicherheitskontrolle und begleitet Sie anschließend entweder zur Lounge, zur Abflug-Gates oder zum Transferpunkt – je nach Bedarf.",
+    "description_2": "Der Leistungsumfang variiert je nach Standort und Pakettyp. Bitte entnehmen Sie die Details den Servicebeschreibungen bei der Buchung. Wo verfügbar, können Zugang zur Lounge, Elektrofahrzeug-Service und/oder Portierservice gegen Aufpreis arrangiert werden."
+  },
+  "porter_service": {
+    "title": "Lass uns beim Gepäck helfen",
+    "description_1": "Unsere freundlichen Gepäckträger am Flughafen helfen Ihnen beim Abholen des Gepäcks vom Förderband, dem Aufladen auf den Transportwagen und dem Transport zur Ankunfts-/Kurbseite oder zum vorgesehenen Transferpunkt.",
+    "description_2": "Der Leistungsumfang variiert je nach Standort und Pakettyp. Bitte entnehmen Sie die Details den Servicebeschreibungen bei der Buchung."
+  },
+  "lounge_access": {
+    "title": "Warum eine Lounge buchen?",
+    "description_1": "Starten Sie Ihren Urlaub bereits vor dem Abflug in einer der exklusiven Flughafenlounges – eine entspannende Oase mit zahlreichen Vorteilen für Reisende.",
+    "comfort_title": "Komfort & angenehme Atmosphäre",
+    "description_2": "Entspannen Sie sich in luxuriösen Sitzen, bequemen Liegesesseln und speziell eingerichteten Bereichen, die auf Ihren Komfort ausgelegt sind. Genießen Sie eine Auswahl internationaler Speisen und eine Vielfalt heißer und kalter Getränke.",
+    "wifi_title": "High‑Speed‑Verbindung",
+    "description_3": "Ob Sie arbeiten möchten oder einfach nur im Internet surfen – kostenloses High‑Speed‑WLAN steht Ihnen zur Verfügung, um die Zeit angenehm zu gestalten."
+  },
+  "baggage_protection": {
+    "title": "Gepäckschutz von GAC",
+    "description_1": "Jedes Jahr verlieren Fluggesellschaften über 25 Millionen Gepäckstücke. Davon werden rund 1,3 Millionen nie wiedergefunden. Andere werden beschädigt oder verspätet… Das entspricht in etwa einem verlorenen Gepäckstück pro durchschnittlichem Flug!",
+    "description_2": "Wir möchten nicht, dass dies Ihrem Kunden passiert! Der GAC Gepäckschutz ist eine umfassende Lösung, die entwickelt wurde, um die Häufigkeit von verspätetem und verlorenem Gepäck für Reisende weltweit zu verringern.",
+    "how_it_works_title": "So funktioniert es",
+    "description_3": "Nach dem Kauf der Dienstleistung senden wir Ihnen per E‑Mail einen Link zum Download Ihres persönlichen VIP‑Smart‑ID‑Gepäckanhängers vor der Reise. Drucken Sie ihn aus, befestigen Sie ihn an Ihrem Gepäck und checken Sie wie gewohnt ein. Alternativ kann unser Team den Anhänger anbringen.",
+    "description_4": "GAC hilft Ihnen, nach der Landung problematisches aufgegebenes Gepäck zu verfolgen – dank unseres exklusiven Zugangs zu globalen Gepäckverwaltungssystemen.",
+    "description_5": "Sollte Ihr Gepäck innerhalb von 100 Stunden nach Landung und Meldung am Zielflughafen nicht ankommen, erhalten Sie automatisch eine Entschädigung für Gepäckverspätung in Höhe von 1 000 USD – ganz ohne Wenn und Aber."
+  },
+  "car_transfer": {
+    "title": "Transfer im Auto",
+    "description": "Wir organisieren sowohl Transfers zwischen Terminals im Flughafen als auch Privatfahrten von und zu Stadtzentren mit unserer Auswahl an Executive-Fahrzeugen."
+  },
+  "airport_by_invitation": {
+    "title": "Airport by Invitation",
+    "description": "Unser „Airport by Invitation“ (ABI) ist unser exklusivster Premium-Service, der an über 100 Flughäfen weltweit angeboten wird. Der ABI-Service richtet sich an VIP-Reisende auf Linienflügen und bietet exklusiven Zugang zu privaten Terminals, damit Reisende den Trubel der normalen Terminals umgehen können. Diskretion gegenüber Medien ist garantiert – so stellen Sie vor Ihrem Flug völlige Privatsphäre sicher."
+  },
+  "electric_buggy": {
+    "title": "Elektrisches Buggy",
+    "description": "Wir präsentieren unseren Elektrischen Buggy-Service von Global Airport Concierge – eine bequeme und komfortable Art der Fortbewegung im Flughafen. Unsere elektrischen Buggys ermöglichen müheloses Navigieren, sodass Sie längere Strecken zurücklegen können, ohne zu laufen. Professionelle Fahrer bringen Sie zu Ihrer Gate oder Ihrem gewünschten Ziel. Barrierefrei für Rollstühle und Kinderwagen, garantiert unser Service Zugänglichkeit für alle Reisenden. Bitte beachten Sie, dass der Buggy-Service je nach Verfügbarkeit erfolgt. Wir empfehlen eine Vorabbuchung über unsere Online-Plattform oder unseren Kundenservice. Genießen Sie eine stressfreie Flughafenreise mit dem Elektrischen Buggy-Service von Global Airport Concierge."
   }
+
+
+
+
 }
