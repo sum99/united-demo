@@ -209,7 +209,12 @@ export default function Booking() {
                                 </CsTypography>
                                 <Box mb={4} />
                                 <CsTypography color={'white.main'} size={'extraSmall'} weight={'bold'}>
-                                +86-21-6276-8326
+                                 <div className="htl"> US: +1-866-662-4952
+                                    <br />
+                                    UK: +44-8000-124-007
+                                    <br />
+                                    IN: +91-000-800-919-0604
+                                    </div>
 
                                     
                                    
