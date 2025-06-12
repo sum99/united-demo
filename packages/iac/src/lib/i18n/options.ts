@@ -1,4 +1,4 @@
-const languages = ['en', 'de', 'es', 'fr', 'pt', 'ja', 'mr', 'ar', 'zh-CN', 'ru','hi','ta','te','ml'];
+const languages = ['en', 'de', 'es', 'fr', 'pt', 'ja', 'mr', 'ar', 'zh-CN', 'ru','hi','ta','te','ml','kn'];
 
 const options = {
   fallbackLng: 'en',

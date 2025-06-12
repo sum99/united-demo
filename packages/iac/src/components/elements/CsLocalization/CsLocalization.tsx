@@ -13,14 +13,11 @@ import { Box } from '@/theme/proxy/material';
 
 const options = [
   { code: 'en', name: 'English' },
-  { code: 'de', name: 'Deutsch' },
-  { code: 'es', name: 'Español' },
-  { code: 'ja', name: '日本語' },
-  { code: 'zh-cn', name: '简体中文' },
   { code: 'hi', name: 'हिन्दी' },
   { code: 'ta', name: 'தமிழ்' },
   { code: 'te', name: 'తెలుగు' },
   { code: 'ml', name: 'മലയാളം' },
+  { code: 'kn', name: 'ಕನ್ನಡ' }
 ];
 
 export default function CsLocalization() {

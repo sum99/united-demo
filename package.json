@@ -11,6 +11,6 @@
   },
   "scripts": {
     "test-action": "act --artifact-server-path /tmp/artifacts",
-    "dev": "npx lerna run dev --parallel --scope=gac"
+    "dev": "npx lerna run dev --parallel --scope=iac"
   }
 }
