@@ -581,7 +581,13 @@ export default function ServicePage() {
                 <Header />
                 <CsTypography size={'giant'} color={'white.main'} weight={'bold'} textAlign={'center'}
                     component={'div'}>
+
                     {service.title}
+
+                    {service.title === 'United Signature Service' && (
+                        <small><sup>SM</sup></small>
+                    )}
+
                 </CsTypography>
             </Box>
         </Box>
