@@ -117,5 +117,11 @@
   "passenger": {
     "title": "Choose Passengers",
     "below": "Below {{value}}"
+  },
+  "partnerships": {
+    "united_experience": "We have been operating the United Signature Service on behalf of United Airlines for years and have supported their partnerships through package deals with Marriot and helicopter companies, as well as organized pop-up services for their major sponsored events.",
+    "international_partners": "We have also done similar arrangements for international services for Emirates, as well as partnered with a multitude of travel companies and associations, providing services across the globe through our travel agent network.",
+    "financial_partners": "Furthermore, we have worked with card providers, financial institutions and banks, providing passenger services to their members.",
+    "technology_support": "Our partnerships are fulfilled by our state-of-the-art technology, dedicated 24/7 support team and personalized account management."
   }
 }
