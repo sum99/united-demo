@@ -89,6 +89,12 @@ export const ancillaryServices = [
     imageUrl: '/service_image/cibt_visa.jpg',
     description: 'Global Airport Concierge partner CIBT visas is one of the world’s leading global travel visa services. Offering travelers an unrivaled capability to obtain business and other travel visas. Whether you’re a business or an individual, tap into over 1,600 expert immigration and visa professionals that utilize industry-leading technology to always ensure that you will always have the correct legal documents required for your travel. A Fast, Easy, and Secure Service that operates with strict adherence to complex global and national legislation and regulations in addition to the securing and safeguarding of your personal data. Global Airport Concierge is pleased to introduce them as our preferred partner for your visa needs.',
   },
+
+  {
+    title: 'United Signature Service',
+    imageUrl: '/service_image/united_signature_service.jpg',
+    description: 'provided by Global Airport Concierge, lets you hire a concierge to help you at the airport. Whenever you are flying United. Our concierges take care of all your travel details so you can focus on enjoying your trip. ',
+  },
 ];
 
 const services = [

@@ -94,6 +94,11 @@ export const ancillaryServices = [
     imageUrl: '/service_image/airside_limo.jpg',
     description: 'Enjoy the ultimate VIP experience with access to a private terminal where all airport formalities are performed away from the chaos and be taken to the plane directly via our most exclusive tarmac car transfer. Available at 100+ airports worldwide',
   },
+  {
+    title: 'United Signature Service',
+    imageUrl: '/service_image/united_signature_service.jpg',
+    description: 'SM, provided by Global Airport Concierge, lets you hire a concierge to help you at the airport. Whenever you are flying United. Our concierges take care of all your travel details so you can focus on enjoying your trip. ',
+  },
 ];
 
 export default function allService() {
@@ -149,7 +154,11 @@ export function allServicesOrder() {
     },
     {
       title: 'Special Requests',
-    }];
+    },
+    {
+      title: 'United Signature Service'
+    }
+  ];
 }
 
 export function getServiceImage(service: any) {
