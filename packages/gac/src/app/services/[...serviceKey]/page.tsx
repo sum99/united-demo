@@ -302,17 +302,9 @@ export default function ServicePage() {
                         <CsTypography size={'medium'} lineHeight={1.5} sx={{ mb: 3 }}>
                             {'United Signature Service'}
                             <small><sup>SM</sup></small>
-                            {', provided by Global Airport Concierge, lets you hire a concierge to help you '}
+                            {', provided by Global Airport Concierge, lets you hire a concierge to help you at the airport. Our concierges take care of all your travel details so you can focus on enjoying your trip.'}
 
-                            <CsLink
-                                href="https://www.united.com/ual/en/us/fly/travel/airport.html"
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                at the airport
-                            </CsLink>
 
-                            {'. '}
 
                             <strong>Whenever you are flying United.</strong>
 
@@ -463,7 +455,7 @@ export default function ServicePage() {
                         </CsLink>
                     </Grid>
 
-                    <Box sx={{ mt: 5 }}>
+                    {/* <Box sx={{ mt: 5 }}>
                         <Accordion sx={{
                             backgroundColor: '#ffffffff',
                             '&:before': {
@@ -495,7 +487,7 @@ export default function ServicePage() {
                                 </CsTypography>
                             </AccordionDetails>
                         </Accordion>
-                    </Box>
+                    </Box> */}
 
 
                 </Grid >
