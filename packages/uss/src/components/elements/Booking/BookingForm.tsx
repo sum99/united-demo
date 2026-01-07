@@ -24,10 +24,10 @@ import FlightLandIcon from '@mui/icons-material/FlightLand';
 import FlightIcon from '@mui/icons-material/Flight';
 import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import PassengersPicker from 'gac/src/components/pages/home/PassengersPicker';
+import PassengersPicker from '@/components/pages/home/PassengersPicker';
 import GButton from 'gac/src/components/elements/GButton/GButton';
 import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
-import ServiceList from 'gac/src/components/pages/booking/ServiceList';
+import ServiceList from '@/components/pages/booking/ServiceList';
 import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import { Ticket, TicketContent } from 'gac/src/components/elements/GTicket';
 import { useSearchParams } from 'next/navigation';
@@ -477,7 +477,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                         <Grid container spacing={10}>
                             <Grid item md={6}>
                                 <CsTypography size={'extraSmall'}>departure</CsTypography>
-                                <CsTypography style={{ marginLeft: 4 }} size={'extraSmall'}>terminal</CsTypography>
+                                <CsTypography style={{ marginLeft: 4 , textTransform: 'lowercase'}} size={'extraSmall'}>terminal</CsTypography>
                                 <Box mb={3}/>
                                 <CsBaseSelect
                                     value={firstDepartureTerminal}
@@ -488,7 +488,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                             </Grid>
                             <Grid item md={6}>
                                 <CsTypography size={'extraSmall'}>arrival</CsTypography>
-                                <CsTypography size={'extraSmall'} style={{ marginLeft: 4 }}>terminal</CsTypography>
+                                <CsTypography size={'extraSmall'} style={{ marginLeft: 4, textTransform: 'lowercase' }}>terminal</CsTypography>
                                 <Box mb={3}/>
                                 <CsBaseSelect
                                     value={firstArrivalTerminal}
@@ -635,7 +635,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                             <Box mb={5}/>
                             <Grid container spacing={10}>
                                 <Grid item md={6}>
-                                    <CsTypography size={'extraSmall'}>Departure Terminal</CsTypography>
+                                    <CsTypography size={'extraSmall'}>Departure terminal</CsTypography>
                                     <Box mb={3}/>
                                     <CsBaseSelect
                                         value={secondDepartureTerminal}
@@ -645,7 +645,7 @@ function BookingForm({ handleSubmit }: any, ref) {
                                         }))}/>
                                 </Grid>
                                 <Grid item md={6}>
-                                    <CsTypography size={'extraSmall'}>Arrival Terminal</CsTypography>
+                                    <CsTypography size={'extraSmall'}>Arrival terminal</CsTypography>
                                     <Box mb={3}/>
                                     <CsBaseSelect
                                         value={secondArrivalTerminal}

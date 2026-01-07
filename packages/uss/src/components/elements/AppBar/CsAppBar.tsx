@@ -45,11 +45,11 @@ export default function Header() {
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}></Typography>
                 <Box sx={{ display: { xs: 'none', md: 'inherit' } }}>
                     <GButton variant="text" color={'white'} href={'/'}>header.home</GButton>
-                    <GButton variant="text" color={'white'} href={'/services'}>header.services</GButton>
+                    <GButton variant="text" color={'white'} href={'/services'}>GAC add-ons </GButton>
                     <GButton variant="text" color={'white'} href={'/faqs'}>FAQs</GButton>
                     <GButton variant="text" color={'white'} href={'/participating-airports'}>Participating
                         airports</GButton>
-                    <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>Sign Up</GButton>
+                    <GButton variant="text" color={'white'} href={'/register'} target={'_blank'}>Sign up</GButton>
                 </Box>
 
                 <Box sx={{ display: { xs: 'inherit', md: 'none' } }}>
@@ -67,13 +67,13 @@ export default function Header() {
                         onClose={handleClose}
                     >
                         <MenuItem onClick={handleClose} href={'/'}><CsTypography>header.home</CsTypography></MenuItem>
-                        <MenuItem onClick={handleClose} href={'/services'}><CsTypography>header.services</CsTypography></MenuItem>
+                        <MenuItem onClick={handleClose} href={'/services'}><CsTypography>GAC add-ons </CsTypography></MenuItem>
                         <MenuItem onClick={handleClose} href={'/faqs'}><CsTypography>FAQs</CsTypography></MenuItem>
                         <MenuItem onClick={handleClose} href={'/participating-airports'}
                                   target={'_blank'}><CsTypography>Participating
                             airports</CsTypography></MenuItem>
                         <MenuItem onClick={handleClose} href={'/register'} target={'_blank'}><CsTypography>Sign
-                            Up</CsTypography></MenuItem>
+                            up</CsTypography></MenuItem>
                     </Menu>
                 </Box>
                 <CsLocalization/>

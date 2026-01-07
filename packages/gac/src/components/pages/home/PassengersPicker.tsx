@@ -106,7 +106,7 @@ export default function PassengersPicker({
                             <Paper sx={{ borderRadius: '20px' }}>
                                 <ClickAwayListener onClickAway={handleClose}>
                                     <Box p={8} width={'390px'} textAlign={'left'}>
-                                        <CsTypography weight={'bold'} size={'small'}>passenger.title </CsTypography>
+                                        <CsTypography weight={'bold'} size={'small'}>Choose Passengers</CsTypography>
                                         <Box mb={5}/>
                                         <Grid container spacing={2}>
                                             <Grid item md={6} mt={1}>

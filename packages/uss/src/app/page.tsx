@@ -3,7 +3,7 @@
 import { Box } from '@mui/material';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import React from 'react';
-import BookingMini from 'gac/src/components/pages/home/BookingMini';
+import BookingMini from '@/components/pages/home/BookingMini';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Footer from '@/components/pages/home/Footer';
@@ -42,12 +42,12 @@ export default function Home() {
                     <Box mb={10}/>
                     <CsTypography size={'large'} color={'white.main'} align={'center'} weight={'extraBold'}
                                   component={'div'}>
-                        Seamless Travel, Defined
+                        Discover the world of United Signature Service
                     </CsTypography>
                     <Box mb={15}/>
                     <CsTypography size={'medium'} color={'white.main'} align={'center'} weight={'bold'}
                                   component={'div'}>
-                        Depart effortlessly. Arrive stylishly.
+                        {/* Depart effortlessly. Arrive stylishly. */}
                     </CsTypography>
                     <Box mb={7}/>
                     <CsTypography size={'small'} color={'white.main'} align={'center'} weight={'semiBold'}
@@ -70,38 +70,32 @@ export default function Home() {
               marginTop: '-135px',
               padding: '14px',
             }}>
-                <CsTypography color={'white.main'} size={'regular'}>Your journey. Your way.</CsTypography>
+                {/* <CsTypography color={'white.main'} size={'regular'}>Your journey. Your way.</CsTypography> */}
             </Box>
 
             <Grid container spacing={8}>
                 <Grid md={6} item>
-                    <Box sx={{
+                    {/* <Box sx={{
                       borderBottom: 'solid 2px', borderColor: '#005daa', display: 'inline-block', pb: '1rem',
                     }}>
                         <CsTypography size={'medium'} weight={'bold'} textTransform={'underline'}>
                             Discover the VIP world of United Signature Service
                         </CsTypography>
-                    </Box>
+                    </Box> */}
                     <br/><br/>
                     <CsTypography size={'medium'} color={'primary.main'} weight={'semiBold'}>
-                        Our goal is to eliminate any complications from your travel journey and make your time at the
-                        airport as seamless as possible – saving your time and energy.
+                       Make departures, arrivals and connections more seamless with United Signature Service.
                     </CsTypography><br/><br/>
                     <CsTypography size={'medium'}>
-                        United Signature Service, currently available at Chicago O’Hare, New York/Newark, LaGuardia,
-                        Washington Dulles, San Francisco, Houston, Los Angeles, London Heathrow, Frankfurt, Munich,
-                        Berlin, Paris, Amsterdam, Milan, Rome,Tel Aviv, Beijing, Hong Kong, Melbourne, Sydney and
-                        Toronto and provides a wide range of luxury concierge services that can help reduce the stress
-                        and hassle of air travel.
+                        Signature Service, provided by Global Airport Concierge, gives you access to United Clubs℠ whenever available, expedited security screening through the Premier Access® lane, and a personal concierge to escort you through the airport and coordinate special requests.
                     </CsTypography><br/><br/>
 
                     <CsTypography size={'medium'}>
-                        Our concierges coordinate your entire airport experience and provide the level of service you
-                        want or need, whether you have a complex travel itinerary, or need language assistance.
+                        Find us at 7 U.S. airports and 14 international airports:
                     </CsTypography><br/><br/>
 
-                    <CsTypography size={'mediumLarge'} color={'secondary.main'} weight={'semiBold'}>
-                        It’s time you traveled your way with United Signature Service.
+                    <CsTypography size={'medium'}>
+                        New York/Newark,LaGuardia,Washington Dulles,San Francisco,Houston,Los Angeles,London Heathrow,Frankfurt,Munich,Berlin,Paris,Amsterdam,Milan,Rome,Tel Aviv,Beijing,Hong Kong,Melbourne,Sydney,Toronto
                     </CsTypography><br/><br/>
                 </Grid>
                 <Grid md={6} item
