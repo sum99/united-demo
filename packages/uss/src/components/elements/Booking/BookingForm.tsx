@@ -17,7 +17,7 @@ import Footer from '@/components/pages/home/Footer';
 import Header from '@/components/elements/AppBar/CsAppBar';
 import CsTypography from 'gac/src/components/elements/CsTypography/CsTypography';
 import { styled } from '@/theme/proxy/style';
-import { Theme } from '@mui/system';
+import { margin, style, Theme } from '@mui/system';
 import Grid from '@mui/material/Grid';
 import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff';
 import FlightLandIcon from '@mui/icons-material/FlightLand';
@@ -26,7 +26,7 @@ import ConnectingAirportsIcon from '@mui/icons-material/ConnectingAirports';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import PassengersPicker from '@/components/pages/home/PassengersPicker';
 import GButton from 'gac/src/components/elements/GButton/GButton';
-import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect';
+import CsBaseSelect from 'gac/src/components/elements/CsSelect/CsBaseSelect'; 
 import ServiceList from '@/components/pages/booking/ServiceList';
 import PulsingBlob from 'gac/src/components/elements/PulseDot';
 import { Ticket, TicketContent } from 'gac/src/components/elements/GTicket';
@@ -393,6 +393,10 @@ function BookingForm({ handleSubmit }: any, ref) {
 
                             </Grid>
                         </Grid>
+                        <Box my={7}  p={5} 
+                     textAlign={'center'}>
+                    <CsTypography>hint.book_pax</CsTypography>
+                </Box>
                     </Box>
                     {firstFlightDetails && <><Ticket reflectColor={'white.main'} backgroundColor={'grey.100'}
                                                      sx={{ borderColor: 'grey.200' }}>
@@ -632,9 +636,9 @@ function BookingForm({ handleSubmit }: any, ref) {
                                 </Grid>
                             </TicketContent>
                         </Ticket>
-                            <Box mb={5}/>
-                            <Grid container spacing={10}>
-                                <Grid item md={6}>
+                            <Box />
+                            <Grid container spacing={10} >
+                                <Grid item md={6} >
                                     <CsTypography size={'extraSmall'}>Departure terminal</CsTypography>
                                     <Box mb={3}/>
                                     <CsBaseSelect
@@ -659,17 +663,14 @@ function BookingForm({ handleSubmit }: any, ref) {
                         </>}
                     </Box>
                 </>}
-                <Box my={7} bgcolor={'secondary.main'} color={'white.main'} p={5} borderRadius={2.5}
-                     textAlign={'center'}>
-                    <CsTypography>hint.book_pax</CsTypography>
-                </Box>
+                <br></br>
 
                 {firstFlightDetails && <ServiceList
                     type={'departure'}
                     terminal={firstDepartureTerminal}
                     defaultExpanded={stopType === 'departure'}
                     airport={firstFlightDetails.departureAirport}
-                    onAdd={(selectedServices: any) => addService('departure', selectedServices, 0)}
+                    onAdd={(selectedServices: any) => addService('departure', selectedServices, 0) }
                 />}
 
                 {firstFlightDetails && stopType !== 'connection' && <ServiceList

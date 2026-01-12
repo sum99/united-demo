@@ -8,13 +8,13 @@
     "contact_us": "Contact Us"
   },
   "flight_info": {
-    "placeholder": "Your flight number",
+    "placeholder": "Enter your flight number",
     "departure_date": "Travel date",
     "departure_date_info": "Original flight departure date"
   },
-  "adult": "Adult(s)",
-  "child": "Child",
-  "infant": "Infant",
+  "adult": "Adults",
+  "child": "Children",
+  "infant": "Infants",
   "bags": "Bag(s)",
   "search": "Search",
   "learn_more": "Learn More",
@@ -91,12 +91,12 @@
   "headings": {
     "service_box": "Add {{type}} Services For {{airportName}}",
     "discover_services": "Discover Services",
-    "itinerary": "GAC Service Itinerary",
-    "journey_ticket": "Services For {{flight}}",
+    "itinerary": "Signature Service Itinerary",
+    "journey_ticket": "Services for {{flight}}",
     "order_summary": "Order Summary"
   },
   "buttons": {
-    "add_service_cart": "Add Services To Cart",
+    "add_service_cart": "Add services to cart",
     "explore": "Explore",
     "remove": "Remove",
     "apply": "Apply",
@@ -157,6 +157,10 @@
   "electric_buggy": {
     "title": "Electric Buggy",
     "description": "Introducing our Electric Buggy Service by Global Airport Concierge, offering a convenient and comfortable way to navigate airports. Our electric buggies provide effortless mobility, allowing you to cover longer distances without walking. With professional drivers guiding you to your gate or desired location, personalized assistance is guaranteed. Wheelchair and stroller-friendly, our buggies ensure accessibility for all passengers. Please note that the Electric Buggy Service is subject to availability. We recommend pre-booking through our online platform or customer service team. Experience a stress-free airport journey with Global Airport Concierge's Electric Buggy Service."
+  },
+  "signature_service": {
+   
+    "description": "Signature Service, provided by Global Airport Concierge, gives you access to United Clubs℠ whenever available, expedited security screening through the Premier Access® lane, and a personal concierge to escort you through the airport and coordinate special requests."
   },
   "partnerships": {
     "united_experience": "We have been operating the United Signature Service on behalf of United Airlines for years and have supported their partnerships through package deals with Marriot and helicopter companies, as well as organized pop-up services for their major sponsored events.",

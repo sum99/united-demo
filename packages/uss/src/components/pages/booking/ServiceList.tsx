@@ -23,7 +23,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckCircle';
 import { useFormContext } from 'react-hook-form';
 import { JourneyType } from '@/types/booking';
 import { Help } from '@mui/icons-material';
-import ServiceHelpDialog from 'gac/src/components/pages/booking/ServiceHelpDialog';
+import ServiceHelpDialog from '@/components/pages/booking/ServiceHelpDialog';
 import { useTheme } from '@mui/material/styles';
 
 const Accordion = styled((props: AccordionProps) => (
@@ -192,7 +192,7 @@ export default function ServiceList({
                 }}
             >
                 <Box sx={{ flexGrow: 1 }}>
-                    <CsTypography weight={'bold'} size={'regular'}>Add {type} Services For {airport.name}</CsTypography>
+                    <CsTypography weight={'bold'} size={'regular'}>Add {type} services for {airport.name}</CsTypography>
                 </Box>
                 <Box>
                     {selectedServices.length > 0
@@ -278,7 +278,7 @@ export default function ServiceList({
                                     }
                                     <Box/>
                                     <CsTypography size={'small'} weight={'bold'} color={'white.main'}>
-                                        {item.service.serviceName}
+                                       GAC {item.service.serviceName}
                                     </CsTypography>
                                     <Box/>
                                     <CsTypography size={'extraSmall'} weight={'bold'}
@@ -295,7 +295,7 @@ export default function ServiceList({
                                 title={<CsTypography style={{ marginTop: '80%' }} textAlign={'center'}
                                                      component={'div'} size={'small'}
                                                      weight={'bold'}><CsTypography
-                                    color={'white.main'}>{item.service.serviceName}</CsTypography>
+                                    color={'white.main'}>GAC {item.service.serviceName}</CsTypography>
                                     {selectedServices.find((selectedService) => selectedService.serviceId === item.service.id)
                                         && <CheckBoxIcon color={'success'} sx={{ verticalAlign: 'middle' }}/>}
 

@@ -28,8 +28,7 @@ export default function Booking() {
                         </CsTypography>
                     </Box>
                     <CsTypography size={'small'} component={'div'} color={'primary.dark'}>
-                        We offer 24-hour support. Please email us at united@globalairportconcierge.com, complete the
-                        form or call +1-866-662-4952.
+                        To get in touch with us, email us at united@globalairportconcierge.com
                     </CsTypography>
                 </Box>
             </Box>

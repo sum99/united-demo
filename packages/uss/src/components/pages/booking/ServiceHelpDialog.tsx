@@ -19,6 +19,18 @@ const MeetAndAssist = () => (
         <p>{translate("meet_and_assist.description_2")}</p>
     </div>
 );
+const UnitedSignatureService = () => (
+    <div style={{
+      padding: '20px', maxWidth: '600px', margin: '0 auto', fontFamily: 'Arial, sans-serif',
+    }}>
+        <CsTypography size={'regular'} weight={'400'}>Providing a Hassle-Free Experience</CsTypography>
+ 
+        <p>{translate("signature_service.description")}</p>
+
+        
+    </div>
+);
+
 const PorterService = () => (
     <div style={{
       padding: '20px', maxWidth: '600px', margin: '0 auto', fontFamily: 'Arial, sans-serif',
@@ -90,6 +102,7 @@ function ServiceHelpDialog({ children, handleClose }: any, ref: React.Ref<unknow
   const getTheDescription = (service: any) => {
     switch (service?.service?.serviceName) {
       case 'United Signature Service':
+       return  <UnitedSignatureService/>
       case 'Meet & Assist':
         return <MeetAndAssist/>;
       case 'Porter Service':

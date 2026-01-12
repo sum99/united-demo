@@ -133,10 +133,12 @@ export default function BookingMini() {
                                         value="arrival"
                                         control={<BpRadio
                                             label={<>
-                                                <FlightTakeoffIcon sx={{
-                                                  verticalAlign: 'bottom',
-                                                  mr: 1,
-                                                }}/>
+                                            <FlightLandIcon
+                                                    sx={{
+                                                      verticalAlign: 'bottom',
+                                                      mr: 1,
+                                                    }}/>
+                                                
                                                 <CsTypography weight={'regular'}
                                                               size={'extraSmall'}>arrival</CsTypography>
                                             </>}/>}
@@ -147,11 +149,10 @@ export default function BookingMini() {
                                         control={<BpRadio
                                             value="departure"
                                             label={<>
-                                                <FlightLandIcon
-                                                    sx={{
-                                                      verticalAlign: 'bottom',
-                                                      mr: 1,
-                                                    }}/>
+                                                <FlightTakeoffIcon sx={{
+                                                  verticalAlign: 'bottom',
+                                                  mr: 1,
+                                                }}/>
                                                 <CsTypography weight={'regular'}
                                                               size={'extraSmall'}>departure</CsTypography>
                                             </>}/>} label={''}/>
@@ -171,13 +172,14 @@ export default function BookingMini() {
                             </FormControl>
                             <Box mb={4}/>
                             <Grid container spacing={6} pr={6}>
-                                <Grid md={8} item xs={12}>
+                                <Grid md={8} item xs={12}> 
                                     <TextField
                                         sx={{ input: { color: 'background.text' } }}
                                         label={translate('flight_info.placeholder')}
                                         fullWidth
                                         inputProps={{ maxLength: 8 }}
                                         size={'medium'}
+                                        placeholder={'e.g. UA1658'}
                                         value={flight1.number}
                                         onChange={(e) => handleFlight1('number', e.target.value.toUpperCase())}/>
                                 </Grid>

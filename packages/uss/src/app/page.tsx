@@ -8,6 +8,15 @@ import Header from '@/components/elements/AppBar/CsAppBar';
 import Grid from '@mui/material/Grid';
 import Footer from '@/components/pages/home/Footer';
 
+
+const cities = [
+  "New York/Newark", "LaGuardia", "Washington Dulles", "San Francisco", "Houston",
+  "Los Angeles", "London Heathrow", "Frankfurt", "Munich", "Berlin",
+  "Paris", "Amsterdam", "Milan", "Rome", "Tel Aviv",
+  "Beijing", "Hong Kong", "Melbourne", "Sydney", "Toronto"
+];
+
+
 export default function Home() {
   return <div style={{ width: '100%', height: '100%' }}>
         <Box
@@ -33,7 +42,7 @@ export default function Home() {
               backgroundColor: '#02151b66',
               position: 'absolute',
               top: 0,
-              height: '100vh;',
+              height: '110vh;',
               width: '100%',
             }}>
                 <Header/>
@@ -41,21 +50,13 @@ export default function Home() {
                     <BookingMini/>
                     <Box mb={10}/>
                     <CsTypography size={'large'} color={'white.main'} align={'center'} weight={'extraBold'}
-                                  component={'div'}>
+                                  component={'div'} >
                         Discover the world of United Signature Service
                     </CsTypography>
                     <Box mb={15}/>
-                    <CsTypography size={'medium'} color={'white.main'} align={'center'} weight={'bold'}
-                                  component={'div'}>
-                        {/* Depart effortlessly. Arrive stylishly. */}
-                    </CsTypography>
+                   
                     <Box mb={7}/>
-                    <CsTypography size={'small'} color={'white.main'} align={'center'} weight={'semiBold'}
-                                  component={'div'}>
-                        Welcome to the VIP world of United Signature Service . Our United Signature Service concierges
-                        help you every step of the way, from drop-off to departure gate, from one flight to another, or
-                        from arrival to exit. It’s your journey, your way.
-                    </CsTypography>
+                   
                 </Box>
             </Box>
         </Box>
@@ -70,7 +71,7 @@ export default function Home() {
               marginTop: '-135px',
               padding: '14px',
             }}>
-                {/* <CsTypography color={'white.main'} size={'regular'}>Your journey. Your way.</CsTypography> */}
+                <CsTypography color={'white.main'} size={'regular'}>Your journey. Your way.</CsTypography>
             </Box>
 
             <Grid container spacing={8}>
@@ -94,9 +95,19 @@ export default function Home() {
                         Find us at 7 U.S. airports and 14 international airports:
                     </CsTypography><br/><br/>
 
-                    <CsTypography size={'medium'}>
-                        New York/Newark,LaGuardia,Washington Dulles,San Francisco,Houston,Los Angeles,London Heathrow,Frankfurt,Munich,Berlin,Paris,Amsterdam,Milan,Rome,Tel Aviv,Beijing,Hong Kong,Melbourne,Sydney,Toronto
-                    </CsTypography><br/><br/>
+                    <Grid container spacing={1} mb={10}>
+                {cities.map((city, index) => (
+                    <Grid item xs={12} sm={4} key={index} >
+                        <ul style={{ margin: 0, paddingLeft: '15px' }}>
+                            <li >
+                                <CsTypography size={'small'} >
+                                    {city}
+                                </CsTypography>
+                            </li>
+                        </ul>
+                    </Grid>
+                ))}
+            </Grid>
                 </Grid>
                 <Grid md={6} item
                       sx={{

@@ -54,7 +54,7 @@ const accordionData1 = [
                 Click
                 <CsLink href="/booking" target="_self"
                         style={{ color: '#333399' }}>
-                    &nbsp;“Get a Quick Quote”
+                    &nbsp;“Book your next trip”
                 </CsLink>
                 &nbsp;in the Home Page. Complete the online booking form and receive a price specific to your itinerary.
             </CsTypography>
@@ -64,7 +64,7 @@ const accordionData1 = [
     title: 'What happens if I forget or lose my United Signature Service confirmation number?',
     content: (
             <CsTypography>
-                If you have misplaced or lost your confirmation number, please
+                If you have misplaced your confirmation number, please
                 <CsLink href="/contact-us" target="_self"
                         style={{ color: '#333399' }}>
                     &nbsp;contact us.
@@ -82,7 +82,7 @@ const accordionData1 = [
             <CsTypography>
                 The availability of electric cart service varies by airport. If you would like to request an electric
                 cart,
-                please mention this request in the special notes section of the booking form.
+                please note this in the GAC Add-ons section of your booking details.
             </CsTypography>
     ),
   },
@@ -90,12 +90,12 @@ const accordionData1 = [
     title: 'I am having problems making a booking online. What should I do?',
     content: (
             <CsTypography>
-                Please call us at +1-866-662-4952 listed on the
-                <CsLink href="/contact-us" target="_self"
+                Email 
+                <CsLink href="mailto:united@globalairportconcierge.com" target="_self"
                         style={{ color: '#333399' }}>
-                    &nbsp;Contact Us
+                    &nbsp;united@globalairportconcierge.com
                 </CsLink>
-                &nbsp;page, and one of our concierge team members will assist you.
+                &nbsp;and one of our concierge team members can assist you.
             </CsTypography>
     ),
   },
@@ -103,9 +103,9 @@ const accordionData1 = [
     title: 'My airport is not listed as an option. Where is this service available?',
     content: (
             <CsTypography>
-                United Signature Service, currently available at Chicago O’Hare (ORD), New York/Newark (EWR), Washington
+                United Signature Service is currently available at Chicago O’Hare (ORD), New York/Newark (EWR), Washington
                 Dulles
-                Intl (IAD), San Francisco (SFO), Houston (IAH), Los Angeles (LAX), London Heathrow (LHR), Frankfurt
+                International (IAD), San Francisco (SFO), Houston (IAH), Los Angeles (LAX), London Heathrow (LHR), Frankfurt
                 (FRA),
                 Munich (MUC), Berlin (TXL), Paris (CDG), Amsterdam (AMS), Milan (MXP), Rome (FCO), Tel Aviv (TLV),
                 Beijing
@@ -119,7 +119,7 @@ const accordionData1 = [
     title: 'How do I make a group booking for United Signature Service?',
     content: (
             <CsTypography>
-                For group bookings, please call us at +1-866-662-4952 listed on the
+                For group bookings, please call us at the number listed on our
                 <CsLink href="/contact-us" target="_self" style={{ color: '#333399' }}>
                     &nbsp;Contact Us
                 </CsLink>
@@ -130,7 +130,7 @@ const accordionData1 = [
   {
     title: 'Can I purchase United Signature Service when I am traveling on a Star Alliance™ member airline?',
     content: <CsTypography>At this time, United Signature Service is offered for itineraries with United and United
-            Express® flights only.</CsTypography>,
+            Express® flights.</CsTypography>,
   },
 ];
 export default function Booking() {
@@ -202,12 +202,11 @@ export default function Booking() {
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
-                                Yes. Children younger than 2 year of age will not be charged. Children older than 2
-                                years of age will be charged the full price.
+                                Yes. Children 2 years of age and younger are included in your own Signature Service reservation at no extra charge. Children older than 2 years of age will be charged the full price.
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
-                    <Accordion expanded={expanded2 === 'panel2'} onChange={handleChange2('panel2')}>
+                    {/* <Accordion expanded={expanded2 === 'panel2'} onChange={handleChange2('panel2')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
                             aria-controls="panel2a-content"
@@ -223,7 +222,7 @@ export default function Booking() {
                                 specific to your itinerary.
                             </CsTypography>
                         </AccordionDetails>
-                    </Accordion>
+                    </Accordion> */}
                     <Accordion expanded={expanded2 === 'panel3'} onChange={handleChange2('panel3')}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon/>}
@@ -235,8 +234,8 @@ export default function Booking() {
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
-                                If you requested this service for your flight departure at the start of your itinerary,
-                                the representative will call you or your driver before the travel date to arrange a
+                                If you requested departure service at the start of your itinerary,
+                                the representative will call your point of contact before your travel date to arrange a
                                 specific meeting point outside the terminal. If you requested this service for your
                                 flight arrival or at a connecting city, your United Signature Service concierge will
                                 meet you at the jet bridge, holding a sign with your name.
@@ -254,10 +253,10 @@ export default function Booking() {
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
-                                If you need to change your reservation, please call Global Airport Concierge at
-                                +1-866-662-4952 listed on the <CsLink href="/contact-us" target="_self"
-                                                                      style={{ color: '#333399' }}>Contact
-                                Us</CsLink> page. If you make a change at least 48 hours before the date of service,
+                                If you need to change your reservation, please email us at <CsLink href="mailto:united@globalairportconcierge.com" target="_self"
+                        style={{ color: '#333399' }}>
+                    &nbsp;united@globalairportconcierge.com
+                </CsLink> . If you make a change at least 48 hours before the date of service,
                                 there is no service charge. Please note that for any change made less than 48 hours
                                 before the date of service, there will be a service change, which varies by airport. For
                                 more details, refer to the terms and conditions listed at the bottom of your
@@ -275,9 +274,10 @@ export default function Booking() {
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
-                                All contact details are available on the <CsLink href="/contact-us" target="_self"
-                                                                                 style={{ color: '#333399' }}>Contact
-                                Us</CsLink> page.
+                               Get in touch with us by emailing  <CsLink href="mailto:united@globalairportconcierge.com" target="_self"
+                        style={{ color: '#333399' }}>
+                    &nbsp;united@globalairportconcierge.com
+                </CsLink>
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
@@ -292,9 +292,8 @@ export default function Booking() {
                         <AccordionDetails>
                             <CsTypography>
                                 Yes. Please have a copy of this email confirmation with you on the day of your service.
-                                If you have not received your email confirmation within 24 hours after booking,
-                                please <CsLink href="/contact-us" target="_self" style={{ color: '#333399' }}>contact
-                                us</CsLink>.
+                                If you have not received your email confirmation within 24 hours of booking,
+                                please notify us via email..
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
@@ -304,16 +303,14 @@ export default function Booking() {
                             aria-controls="panel7a-content"
                             id="panel7a-header"
                         >
-                            <CsTypography weight={'bold'}>What if I need special assistance (such as a
-                                wheelchair)?</CsTypography>
+                            <CsTypography weight={'bold'}>What if I need  a
+                                wheelchair?</CsTypography>
                         </AccordionSummary>
                         <AccordionDetails>
-                            <CsTypography>
-                                If you require special assistance, please make these arrangements directly with United
-                                and inform Global Airport Concierge in the special notes section of the United Signature
-                                Service booking form. For more information, visit the <CsLink
+                            <CsTypography>Wheelchairs are available upon request when booking your flight.
+                                 For more information, visit  <CsLink
                                 href="https://united.com/ual/en/us/fly/contact/special-needs.html" target="_blank"
-                                rel="noreferrer noopener" style={{ color: '#333399' }}>Special Travel Needs</CsLink> page.
+                                rel="noreferrer noopener" style={{ color: '#333399' }}>Wheelchair Accessibility</CsLink> page.
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
@@ -328,7 +325,21 @@ export default function Booking() {
                         </AccordionSummary>
                         <AccordionDetails>
                             <CsTypography>
-                                No. Tipping your concierge is optional.
+                             Tipping your concierge is optional.
+                            </CsTypography>
+                        </AccordionDetails>
+                    </Accordion>
+                    <Accordion expanded={expanded2 === 'panel9'} onChange={handleChange2('panel9')}>
+                        <AccordionSummary
+                            expandIcon={<ExpandMoreIcon/>}
+                            aria-controls="panel9a-content"
+                            id="panel9a-header"
+                        >
+                            <CsTypography weight={'bold'}>What are GAC add-ons?</CsTypography>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                            <CsTypography>
+                             Global Airport Concierge (GAC) add-ons are extras that aren’t included in Signature Service, including executive car transfer, hotel bookings, personal shopper services, gift services, and airport courier services. You can request them for an additional fee in the “GAC add-ons” section while booking.
                             </CsTypography>
                         </AccordionDetails>
                     </Accordion>
